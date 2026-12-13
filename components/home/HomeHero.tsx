@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { useReducedMotion } from "motion/react";
+import { useEffect, useRef } from "react";
 
 import { IMAGE_BLUR_DATA_URL } from "@/components/image/placeholder";
 import { useLanguage } from "./LanguageProvider";
@@ -10,6 +12,22 @@ import { useLanguage } from "./LanguageProvider";
 export function HomeHero() {
   const { dictionary } = useLanguage();
   const { hero } = dictionary.home;
+  const shouldReduceMotion = useReducedMotion();
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (shouldReduceMotion) {
+      video.pause();
+      return;
+    }
+
+    void video.play().catch(() => {
+      // Autoplay can be blocked by the browser; the poster remains visible.
+    });
+  }, [shouldReduceMotion]);
 
   return (
     <section className="home-hero" aria-labelledby="home-hero-title">
@@ -24,6 +42,20 @@ export function HomeHero() {
           sizes="100vw"
           className="home-hero__image"
         />
+        <video
+          ref={videoRef}
+          className="home-hero__video"
+          autoPlay={!shouldReduceMotion}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/hero-villa-la-angostura.webp"
+          aria-hidden="true"
+          tabIndex={-1}
+        >
+          <source src="/hero-home-summer-camp.webm" type="video/webm" />
+        </video>
         <div className="home-hero__scrim" aria-hidden="true" />
       </figure>
 
