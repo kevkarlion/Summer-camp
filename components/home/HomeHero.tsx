@@ -80,10 +80,9 @@ export function HomeHero() {
     <section className="home-hero" aria-labelledby="home-hero-title">
       <figure className="home-hero__media">
         <Image
-          src="/hero-villa-la-angostura.webp"
+          src="/hero-home-summer-camp-poster.webp"
           alt={hero.imageAlt}
           fill
-          priority
           placeholder="blur"
           blurDataURL={IMAGE_BLUR_DATA_URL}
           sizes="100vw"
@@ -96,7 +95,7 @@ export function HomeHero() {
           loop
           playsInline
           preload="auto"
-          poster="/hero-villa-la-angostura.webp"
+          poster="/hero-home-summer-camp-poster.webp"
           aria-hidden="true"
           tabIndex={-1}
         >
