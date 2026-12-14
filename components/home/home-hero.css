@@ -31,11 +31,22 @@
   pointer-events: none;
 }
 
-.home-hero__scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: rgba(11, 19, 32, 0.46);
+/* The footage plays at full strength: the copy carries its own shadow. */
+.home-hero {
+  --home-hero-shadow: 0 1px 2px rgba(7, 12, 22, 0.95), 0 0 8px rgba(7, 12, 22, 0.85), 0 0 22px rgba(7, 12, 22, 0.65);
+  --home-hero-shadow-display: 0 2px 6px rgba(7, 12, 22, 0.75), 0 8px 32px rgba(7, 12, 22, 0.6);
+}
+
+.home-hero .home-display,
+.home-hero__lead,
+.home-hero__secondary,
+.home-hero__fact dt,
+.home-hero__fact dd {
+  text-shadow: var(--home-hero-shadow);
+}
+
+.home-hero .home-display {
+  text-shadow: var(--home-hero-shadow-display);
 }
 
 .home-hero__inner {

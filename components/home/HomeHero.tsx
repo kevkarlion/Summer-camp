@@ -103,7 +103,6 @@ export function HomeHero() {
           <source src="/hero-home-final.webm" type="video/webm" />
           <source src="/hero-home-final.mp4" type="video/mp4" />
         </video>
-        <div className="home-hero__scrim" aria-hidden="true" />
       </figure>
 
       <div className="site-wrap home-hero__inner">
