@@ -8,6 +8,7 @@ export type ProgrammePhoto = {
 
 export type ProgrammeActivity = {
   title: string;
+  subtitle: string;
   text: string;
   photo: ProgrammePhoto;
 };
@@ -119,12 +120,13 @@ const en: ProgrammeCopy = {
     ],
   },
   activities: {
-    heading: "Trekking, kayak and workshops",
+    heading: "Trekking, kayak and local producers",
     lead: "The outdoors is where English finds a reason to be used.",
     items: [
       {
         title: "Trekking",
-        text: "Trails through the native forest and open ground, with the Patagonian mountains as the horizon of every stage.",
+        subtitle: "Connecting through the path",
+        text: "Walking together creates a natural space to talk, share stories and get to know each other better. Away from everyday distractions, every route becomes an opportunity to create friendships and strengthen the sense of belonging.",
         photo: {
           src: "/camp-media/senderismo-con-villa-al-fondo.webp",
           alt: "Real camp photograph: a forest trail with Villa La Angostura in the background",
@@ -133,7 +135,8 @@ const en: ProgrammeCopy = {
       },
       {
         title: "Kayak",
-        text: "On the water of Lake Nahuel Huapi, with the mountains behind: the lake is part of the everyday landscape of the experience.",
+        subtitle: "Building trust and working as a team",
+        text: "On the water, participants learn to coordinate, communicate and trust one another. It is an opportunity to develop cooperation, trust and personal safety while they share a new challenge.",
         photo: {
           src: "/camp-media/kayak-en-el-lago.webp",
           alt: "Real camp photograph: a group in kayaks on the lake with the mountains behind",
@@ -141,8 +144,9 @@ const en: ProgrammeCopy = {
         },
       },
       {
-        title: "Workshops and local producers",
-        text: "Sports and art workshops at the residence, and visits to local producers, so participants get to know the people who give life to the territory.",
+        title: "Local producers",
+        subtitle: "Connecting with the identity of the region",
+        text: "Meeting producers and entrepreneurs makes it possible to discover the story behind the local food, the crafts and the traditions. Through visits and encounters, participants can learn about regional production, value the work of the community and connect in an authentic way with the place that welcomes them.",
         photo: {
           src: "/camp-media/productores-locales.webp",
           alt: "Real camp photograph: a visit to local producers and their craft",
@@ -240,12 +244,13 @@ const es: ProgrammeCopy = {
     ],
   },
   activities: {
-    heading: "Trekking, kayak y talleres",
+    heading: "Trekking, kayak y productores locales",
     lead: "Al aire libre es donde el inglés encuentra una razón de uso.",
     items: [
       {
         title: "Trekking",
-        text: "Senderos por el bosque nativo y los espacios abiertos, con las montañas de la Patagonia como horizonte de cada etapa.",
+        subtitle: "Conectar a través del camino",
+        text: "Caminar juntos genera un espacio natural para conversar, compartir historias y conocerse mejor. Lejos de las distracciones cotidianas, cada recorrido se convierte en una oportunidad para crear amistades y fortalecer el sentido de pertenencia.",
         photo: {
           src: "/camp-media/senderismo-con-villa-al-fondo.webp",
           alt: "Fotografía real del campamento: sendero de bosque con Villa La Angostura al fondo",
@@ -254,7 +259,8 @@ const es: ProgrammeCopy = {
       },
       {
         title: "Kayak",
-        text: "Sobre el agua del lago Nahuel Huapi, con las montañas de fondo: el lago es parte del paisaje cotidiano de la experiencia.",
+        subtitle: "Construir confianza y trabajar en equipo",
+        text: "En el agua, los participantes aprenden a coordinarse, comunicarse y confiar unos en otros. Es una oportunidad para desarrollar la cooperación, la confianza y la seguridad personal mientras comparten un nuevo desafío.",
         photo: {
           src: "/camp-media/kayak-en-el-lago.webp",
           alt: "Fotografía real del campamento: grupo en kayaks sobre el lago con montañas de fondo",
@@ -262,8 +268,9 @@ const es: ProgrammeCopy = {
         },
       },
       {
-        title: "Talleres y productores locales",
-        text: "Talleres de deporte y arte en la residencia, y visitas a productores locales, para conocer a las personas que dan vida al territorio.",
+        title: "Productores locales",
+        subtitle: "Conectar con la identidad de la región",
+        text: "Conocer a productores y emprendedores permite descubrir la historia detrás de los alimentos, los oficios y las tradiciones locales. A través de visitas y encuentros, los participantes pueden aprender sobre la producción regional, valorar el trabajo de la comunidad y conectar de una manera auténtica con el lugar que los recibe.",
         photo: {
           src: "/camp-media/productores-locales.webp",
           alt: "Fotografía real del campamento: visita a productores locales y su oficio",

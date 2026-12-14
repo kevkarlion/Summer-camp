@@ -132,6 +132,7 @@ export function ProgramaView() {
                 <Reveal delay={0.1}>
                   <div className="programa-page__activity-copy">
                     <h3 className="programa-page__activity-title">{activity.title}</h3>
+                    <p className="programa-page__activity-subtitle">{activity.subtitle}</p>
                     <p className="programa-page__activity-text">{activity.text}</p>
                     <p className="programa-page__caption">{activity.photo.caption}</p>
                   </div>
