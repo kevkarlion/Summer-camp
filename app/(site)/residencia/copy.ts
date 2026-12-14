@@ -23,11 +23,13 @@ export type ResidenceCopy = {
     image: ResidenceImage;
     factsLabel: string;
     facts: { label: string; value: string }[];
+    action: string;
   };
   property: {
     heading: string;
     paragraphs: string[];
     image: ResidenceImage;
+    cta: { text: string; button: string };
   };
   amenities: {
     heading: string;
@@ -37,6 +39,7 @@ export type ResidenceCopy = {
       text: string;
       images: ResidenceImage[];
     }[];
+    cta: { text: string; button: string };
   };
   gallery: {
     heading: string;
@@ -70,6 +73,7 @@ const en: ResidenceCopy = {
       alt: "Aerial view of Residencia Inacayal among native forest, with Lake Nahuel Huapi and the Patagonian mountains behind",
     },
     factsLabel: "Key details of the residence",
+    action: "Request availability",
     facts: [
       { label: "Exclusive grounds", value: "26 hectares of park and native forest" },
       { label: "Direct access", value: "Private shore on Lake Nahuel Huapi" },
@@ -87,9 +91,17 @@ const en: ResidenceCopy = {
       src: "/residencia/aerea-residencia.webp",
       alt: "Aerial view of the Residencia Inacayal grounds: the modules, the park and the native forest around them",
     },
+    cta: {
+      text: "The residence is the base of the camp. A full day there is English sessions, time outdoors, the lake and the local territory.",
+      button: "See a full day",
+    },
   },
   amenities: {
     heading: "Comfort and infrastructure",
+    cta: {
+      text: "The dates are fixed: from 4 to 12 December 2027. Write to us to ask about availability.",
+      button: "Request availability",
+    },
     pillars: [
       {
         id: "rooms",
@@ -211,6 +223,7 @@ const es: ResidenceCopy = {
       alt: "Vista aérea de la Residencia Inacayal entre el bosque nativo, con el lago Nahuel Huapi y la cordillera patagónica al fondo",
     },
     factsLabel: "Datos clave de la residencia",
+    action: "Consultar disponibilidad",
     facts: [
       { label: "Predio exclusivo", value: "26 hectáreas de parque y bosque nativo" },
       { label: "Acceso directo", value: "Costa privada sobre el Lago Nahuel Huapi" },
@@ -228,9 +241,17 @@ const es: ResidenceCopy = {
       src: "/residencia/aerea-residencia.webp",
       alt: "Vista aérea del predio de la Residencia Inacayal: los módulos, el parque y el bosque nativo que los rodea",
     },
+    cta: {
+      text: "La residencia es la base del campamento. Un día completo ahí es inglés, tiempo al aire libre, el lago y el territorio local.",
+      button: "Ver un día completo",
+    },
   },
   amenities: {
     heading: "Comodidades e infraestructura",
+    cta: {
+      text: "Las fechas son fijas: del 4 al 12 de diciembre de 2027. Escribinos para consultar disponibilidad.",
+      button: "Consultar disponibilidad",
+    },
     pillars: [
       {
         id: "rooms",

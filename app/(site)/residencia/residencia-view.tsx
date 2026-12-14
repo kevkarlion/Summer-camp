@@ -17,14 +17,14 @@ export function ResidenciaView() {
     <main id="main-content" className="residencia-page">
       <section className="site-hero residencia-page__hero" aria-labelledby="residencia-title">
         <div className="site-hero__copy">
-          <div className="site-hero__intro">
+          <div className="site-hero__intro residencia-page__hero-intro">
             <p className="site-label residencia-page__eyebrow">{copy.hero.eyebrow}</p>
             <h1 id="residencia-title" className="site-display residencia-page__hero-title">
               {copy.hero.title}
             </h1>
             <p className="site-lead">{copy.hero.lead}</p>
           </div>
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className="residencia-page__hero-facts">
             <dl className="site-facts residencia-page__facts" aria-label={copy.hero.factsLabel}>
               {copy.hero.facts.map((fact) => (
                 <div key={fact.label} className="site-fact">
@@ -34,9 +34,9 @@ export function ResidenciaView() {
               ))}
             </dl>
           </Reveal>
-          <Reveal delay={0.16}>
-            <Link className="site-button site-button--primary residencia-page__hero-action" href="/programa">
-              {copy.cta.button}
+          <Reveal delay={0.16} className="residencia-page__hero-action">
+            <Link className="site-button site-button--primary" href="/contacto">
+              {copy.hero.action}
               <ArrowRight aria-hidden="true" size={18} />
             </Link>
           </Reveal>
@@ -86,6 +86,15 @@ export function ResidenciaView() {
               ))}
             </Reveal>
           </div>
+          <Reveal delay={0.08}>
+            <div className="residencia-page__bridge">
+              <p className="residencia-page__bridge-text">{copy.property.cta.text}</p>
+              <Link className="site-button site-button--secondary" href="/programa">
+                {copy.property.cta.button}
+                <ArrowRight aria-hidden="true" size={18} />
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -122,6 +131,15 @@ export function ResidenciaView() {
               </article>
             ))}
           </div>
+          <Reveal delay={0.08}>
+            <div className="residencia-page__bridge residencia-page__bridge--light">
+              <p className="residencia-page__bridge-text">{copy.amenities.cta.text}</p>
+              <Link className="site-button site-button--primary" href="/contacto">
+                {copy.amenities.cta.button}
+                <ArrowRight aria-hidden="true" size={18} />
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 

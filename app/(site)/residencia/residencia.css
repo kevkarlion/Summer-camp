@@ -228,6 +228,30 @@
   line-height: 1.62;
 }
 
+/* Contextual call to action: a tonal band that answers the question the
+   reader has at that point of the page. */
+.residencia-page__bridge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--home-paper-deep);
+}
+
+.residencia-page__bridge-text {
+  max-width: 62ch;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.62;
+}
+
+/* On the mineral ground the band takes the lighter tone of the paper. */
+.residencia-page__bridge--light {
+  background: var(--home-paper);
+}
+
 .residencia-page__cta-action {
   display: flex;
   justify-content: flex-start;
@@ -301,11 +325,47 @@
 }
 
 @media (max-width: 767px) {
+  /* On a phone the photograph opens the residence: the copy follows the
+     image instead of opening the page with a wall of text. */
+  .residencia-page__hero-media {
+    order: -1;
+  }
+
+  .residencia-page__hero .site-hero__media {
+    min-height: 42svh;
+  }
+
+  .residencia-page__hero .site-hero__copy {
+    padding-top: 1.75rem;
+  }
+
+  /* Title, promise, action, then the details: the action stays inside the
+     first screen instead of being pushed down by the four key figures. */
+  .residencia-page__hero-intro {
+    order: 0;
+  }
+
+  .residencia-page__hero-action {
+    order: 1;
+  }
+
+  .residencia-page__hero-facts {
+    order: 2;
+    margin-top: 1.75rem;
+  }
+
   .residencia-page__gallery {
     grid-template-columns: 1fr;
   }
 
   .residencia-page__figure--wide {
     grid-column: auto;
+  }
+
+  /* The contextual call to action stacks: the reason first, the action
+     under it. */
+  .residencia-page__bridge {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
