@@ -45,7 +45,7 @@ export function ProgramaView() {
             </Link>
           </Reveal>
         </div>
-        <Reveal delay={0.08}>
+        <Reveal delay={0.08} className="programa-page__hero-media">
           <figure className="site-hero__media">
             <Image
               src={copy.hero.image.src}
@@ -108,6 +108,15 @@ export function ProgramaView() {
               </li>
             ))}
           </ol>
+          <Reveal delay={0.08} className="programa-page__bridge-reveal">
+            <div className="programa-page__bridge programa-page__bridge--forest">
+              <p className="programa-page__bridge-text">{copy.rhythm.cta.text}</p>
+              <Link className="site-button site-button--paper" href="/contacto">
+                {copy.rhythm.cta.button}
+                <ArrowRight aria-hidden="true" size={18} />
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -146,6 +155,15 @@ export function ProgramaView() {
               </article>
             ))}
           </div>
+          <Reveal delay={0.08}>
+            <div className="programa-page__bridge">
+              <p className="programa-page__bridge-text">{copy.activities.cta.text}</p>
+              <Link className="site-button site-button--secondary" href="/residencia">
+                {copy.activities.cta.button}
+                <ArrowRight aria-hidden="true" size={18} />
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 

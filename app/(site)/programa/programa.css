@@ -283,6 +283,40 @@
   }
 }
 
+/* Contextual call to action: a tonal band that answers the question the
+   reader has at that point of the page. */
+.programa-page__bridge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--home-paper-deep);
+}
+
+.programa-page__bridge-text {
+  max-width: 62ch;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.62;
+}
+
+/* On the forest surface the band takes the darker tone of that field. */
+.programa-page__bridge--forest {
+  background: var(--home-forest-deep);
+}
+
+.programa-page__bridge--forest .programa-page__bridge-text {
+  color: var(--home-paper-ink);
+}
+
+/* The rhythm section is a two column grid: the band answers both of them
+   and takes the full measure. */
+.programa-page__bridge-reveal {
+  grid-column: 1 / -1;
+}
+
 @media (max-width: 767px) {
   .programa-page__rhythm,
   .programa-page__cta {
@@ -335,6 +369,20 @@
     font-size: 1rem;
   }
 
+  /* On a phone the photograph opens the programme: the copy follows the
+     image instead of opening the page with a wall of text. */
+  .programa-page__hero-media {
+    order: -1;
+  }
+
+  .programa-page__hero .site-hero__media {
+    min-height: 42svh;
+  }
+
+  .programa-page__hero .site-hero__copy {
+    padding-top: 1.75rem;
+  }
+
   /* The closing band closes the page without an empty stretch. */
   .programa-page__cta {
     gap: 1.75rem;
@@ -344,6 +392,13 @@
     min-height: 0;
     aspect-ratio: 16 / 9;
     margin-bottom: 1.75rem;
+  }
+
+  /* The contextual call to action stacks: the reason first, the action
+     under it. */
+  .programa-page__bridge {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 

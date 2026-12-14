@@ -36,11 +36,13 @@ export type ProgrammeCopy = {
     statement: string;
     lead: string;
     items: { label: string; text: string }[];
+    cta: { text: string; button: string };
   };
   activities: {
     heading: string;
     lead: string;
     items: ProgrammeActivity[];
+    cta: { text: string; button: string };
   };
   band: {
     heading: string;
@@ -118,10 +120,18 @@ const en: ProgrammeCopy = {
         text: "Spontaneous conversations and moments of meeting let English be used in a natural and respectful way.",
       },
     ],
+    cta: {
+      text: "English lives in the experience, not in the classroom. Write to us to ask about the dates and the availability.",
+      button: "Request availability",
+    },
   },
   activities: {
     heading: "Trekking, kayak and local producers",
     lead: "The outdoors is where English finds a reason to be used.",
+    cta: {
+      text: "Where we sleep, eat and play is a real residence in Villa La Angostura: 26 hectares of native forest, a private shore on the lake and courts to play on.",
+      button: "See the residence",
+    },
     items: [
       {
         title: "Trekking",
@@ -242,10 +252,18 @@ const es: ProgrammeCopy = {
         text: "Conversaciones espontáneas y momentos de encuentro permiten usar el inglés de manera natural y respetuosa.",
       },
     ],
+    cta: {
+      text: "El inglés vive en la experiencia, no en la clase. Escribinos para consultar las fechas y la disponibilidad.",
+      button: "Consultar disponibilidad",
+    },
   },
   activities: {
     heading: "Trekking, kayak y productores locales",
     lead: "Al aire libre es donde el inglés encuentra una razón de uso.",
+    cta: {
+      text: "Donde dormimos, comemos y jugamos es una residencia real en Villa La Angostura: 26 hectáreas de bosque nativo, costa privada sobre el lago y canchas para jugar.",
+      button: "Ver la residencia",
+    },
     items: [
       {
         title: "Trekking",
