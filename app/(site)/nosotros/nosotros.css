@@ -61,6 +61,21 @@
   background: var(--home-paper-deep);
 }
 
+.nosotros-page__hobbies {
+  display: grid;
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.nosotros-page__hobbies .site-heading {
+  max-width: 10ch;
+}
+
+.nosotros-page__hobbies .site-body {
+  margin-top: 0;
+}
+
 .nosotros-page__cta {
   display: grid;
   align-items: end;
@@ -167,6 +182,7 @@
 
 @media (max-width: 767px) {
   .nosotros-page__cta,
+  .nosotros-page__hobbies,
   .nosotros-page__story-gallery {
     grid-template-columns: 1fr;
   }

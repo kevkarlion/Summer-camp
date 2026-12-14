@@ -53,10 +53,10 @@ export function NosotrosView() {
           <Reveal className="nosotros-page__biography-copy" delay={0.1}>
             <div className="nosotros-page__biography">
               <p className="nosotros-page__biography-opening">
-                {copy.biography.paragraphs[0]}
+                {copy.biography.opening}
               </p>
               <div className="nosotros-page__biography-body">
-                {copy.biography.paragraphs.slice(1).map((paragraph) => (
+                {copy.biography.paragraphs.map((paragraph) => (
                   <p key={paragraph.slice(0, 32)}>{paragraph}</p>
                 ))}
               </div>
@@ -83,6 +83,19 @@ export function NosotrosView() {
         </div>
       </section>
 
+      <section className="site-section site-section--stone" aria-labelledby="nosotros-hobbies-title">
+        <div className="site-wrap nosotros-page__hobbies">
+          <Reveal>
+            <h2 id="nosotros-hobbies-title" className="site-heading">
+              {copy.hobbies.heading}
+            </h2>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="site-body">{copy.hobbies.text}</p>
+          </Reveal>
+        </div>
+      </section>
+
       <section className="site-section site-section--paper" aria-labelledby="nosotros-cta-title">
         <div className="site-wrap nosotros-page__cta">
           <Reveal>
@@ -90,7 +103,11 @@ export function NosotrosView() {
               <h2 id="nosotros-cta-title" className="site-heading">
                 {copy.cta.heading}
               </h2>
-              <p className="site-body">{copy.cta.text}</p>
+              {copy.cta.paragraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 32)} className="site-body">
+                  {paragraph}
+                </p>
+              ))}
             </div>
           </Reveal>
           <Reveal delay={0.1}>
