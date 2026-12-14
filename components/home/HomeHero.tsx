@@ -23,6 +23,8 @@ export function HomeHero() {
     // iOS only grants inline autoplay to muted videos: keep the property and the attribute in sync.
     video.muted = true;
     video.defaultMuted = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("webkit-playsinline", "true");
 
     void video.play().catch(() => {
       // Autoplay can still be refused (Low Data Mode, no gesture context).
@@ -41,6 +43,12 @@ export function HomeHero() {
 
     startVideo();
 
+    // The parse-time attempt is the one iOS refuses, so playback is driven from here.
+    // The media has to hold enough data before iOS accepts the request.
+    const onReady = () => startVideo();
+    video.addEventListener("canplay", onReady);
+    video.addEventListener("loadeddata", onReady);
+
     // iOS refuses autoplay fired while parsing, so the hero asks for it again once it is on screen.
     const observer = new IntersectionObserver(
       (entries) => {
@@ -58,6 +66,8 @@ export function HomeHero() {
     window.addEventListener("scroll", onInteraction, { passive: true });
 
     return () => {
+      video.removeEventListener("canplay", onReady);
+      video.removeEventListener("loadeddata", onReady);
       observer.disconnect();
       window.removeEventListener("pointerdown", onInteraction);
       window.removeEventListener("touchstart", onInteraction);
@@ -82,11 +92,10 @@ export function HomeHero() {
         <video
           ref={videoRef}
           className="home-hero__video"
-          autoPlay={!shouldReduceMotion}
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           poster="/hero-villa-la-angostura.webp"
           aria-hidden="true"
           tabIndex={-1}
