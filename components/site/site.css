@@ -354,7 +354,7 @@
 }
 
 .site-fact dt {
-  color: var(--home-paper-muted);
+  color: var(--home-paper-ink);
   font-size: 0.82rem;
   line-height: 1.3;
 }

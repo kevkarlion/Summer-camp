@@ -38,6 +38,12 @@ export function ProgramaView() {
               ))}
             </dl>
           </Reveal>
+          <Reveal delay={0.16}>
+            <Link className="site-button site-button--primary programa-page__hero-action" href="/contacto">
+              {copy.cta.button}
+              <ArrowRight aria-hidden="true" size={18} />
+            </Link>
+          </Reveal>
         </div>
         <Reveal delay={0.08}>
           <figure className="site-hero__media">
