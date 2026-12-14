@@ -17,14 +17,13 @@ export function ResidenciaView() {
     <main id="main-content" className="residencia-page">
       <section className="site-hero residencia-page__hero" aria-labelledby="residencia-title">
         <div className="site-hero__copy">
-            <div className="site-hero__intro">
-    <h1 id="residencia-title" className="site-display residencia-page__hero-title">
-      {copy.hero.titleLines.map((line) => (
-        <span key={line}>{line}</span>
-      ))}
-    </h1>
-    <p className="site-lead">{copy.hero.lead}</p>
-  </div>
+          <div className="site-hero__intro">
+            <p className="site-label residencia-page__eyebrow">{copy.hero.eyebrow}</p>
+            <h1 id="residencia-title" className="site-display residencia-page__hero-title">
+              {copy.hero.title}
+            </h1>
+            <p className="site-lead">{copy.hero.lead}</p>
+          </div>
           <Reveal delay={0.1}>
             <dl className="site-facts residencia-page__facts" aria-label={copy.hero.factsLabel}>
               {copy.hero.facts.map((fact) => (
@@ -35,8 +34,14 @@ export function ResidenciaView() {
               ))}
             </dl>
           </Reveal>
+          <Reveal delay={0.16}>
+            <Link className="site-button site-button--primary residencia-page__hero-action" href="/programa">
+              {copy.cta.button}
+              <ArrowRight aria-hidden="true" size={18} />
+            </Link>
+          </Reveal>
         </div>
-        <Reveal delay={0.08}>
+        <Reveal delay={0.08} className="residencia-page__hero-media">
           <figure className="site-hero__media">
             <Image
               src={copy.hero.image.src}
@@ -51,45 +56,72 @@ export function ResidenciaView() {
       </section>
 
       <section className="site-section site-section--paper" aria-labelledby="residencia-property-title">
-        <div className="site-wrap site-section__split">
-          <Reveal>
-            <div>
-              <h2 id="residencia-property-title" className="site-heading">
-                {copy.property.heading}
-              </h2>
-              <p className="site-lead site-lead--dark">{copy.property.lead}</p>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <div>
-              <p className="site-body">{copy.property.body}</p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="site-section site-section--forest" aria-labelledby="residencia-experiences-title">
         <div className="site-wrap">
           <Reveal>
             <div className="site-section__intro site-section__intro--wide">
               <div>
-                <h2 id="residencia-experiences-title" className="site-heading site-heading--light">
-                  {copy.experiences.heading}
+                <h2 id="residencia-property-title" className="site-heading">
+                  {copy.property.heading}
                 </h2>
-                <p className="site-lead site-lead--light">{copy.experiences.lead}</p>
               </div>
             </div>
           </Reveal>
-          <ol className="residencia-page__experiences">
-            {copy.experiences.items.map((experience, index) => (
-              <li key={experience.title} className="residencia-page__experience">
-                <Reveal className="residencia-page__experience-reveal" delay={index * 0.08}>
-                  <h3>{experience.title}</h3>
-                  <p>{experience.text}</p>
+          <div className="residencia-page__property">
+            <Reveal className="residencia-page__property-media">
+              <figure className="residencia-page__property-figure">
+                <Image
+                  src={copy.property.image.src}
+                  alt={copy.property.image.alt}
+                  fill
+                  sizes="(max-width: 899px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </figure>
+            </Reveal>
+            <Reveal className="residencia-page__property-copy" delay={0.1}>
+              {copy.property.paragraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 32)} className="site-body">
+                  {paragraph}
+                </p>
+              ))}
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section className="site-section site-section--stone" aria-labelledby="residencia-amenities-title">
+        <div className="site-wrap">
+          <Reveal>
+            <h2 id="residencia-amenities-title" className="site-heading">
+              {copy.amenities.heading}
+            </h2>
+          </Reveal>
+          <div className="residencia-page__pillars">
+            {copy.amenities.pillars.map((pillar, index) => (
+              <article key={pillar.id} className={`residencia-page__pillar residencia-page__pillar--${pillar.id}`}>
+                <Reveal delay={index * 0.06}>
+                  <div className={`residencia-page__pillar-media residencia-page__pillar-media--${pillar.images.length}`}>
+                    {pillar.images.map((image) => (
+                      <figure
+                        key={image.src}
+                        className={`residencia-page__pillar-figure residencia-page__pillar-figure--${image.orientation ?? "landscape"}`}
+                      >
+                        <Image
+                          src={image.src}
+                          alt={image.alt}
+                          fill
+                          sizes="(max-width: 899px) 100vw, (max-width: 1279px) 50vw, 34vw"
+                          className="object-cover"
+                        />
+                      </figure>
+                    ))}
+                  </div>
+                  <h3 className="residencia-page__pillar-title">{pillar.title}</h3>
+                  <p className="residencia-page__pillar-text">{pillar.text}</p>
                 </Reveal>
-              </li>
+              </article>
             ))}
-          </ol>
+          </div>
         </div>
       </section>
 
@@ -105,30 +137,54 @@ export function ResidenciaView() {
               </div>
             </div>
           </Reveal>
-          <Reveal>
-            <div className="residencia-page__gallery">
-              {copy.gallery.photos.map((photo) => (
-                <figure key={photo.src} className="residencia-page__figure">
+          <div className="residencia-page__gallery">
+            {copy.gallery.photos.map((photo, index) => (
+              <Reveal key={photo.src} delay={index * 0.05}>
+                <figure
+                  className={`residencia-page__figure residencia-page__figure--${index === copy.gallery.photos.length - 1 ? "wide" : "single"}`}
+                >
                   <div className="residencia-page__figure-media">
                     <Image
                       src={photo.src}
                       alt={photo.alt}
                       fill
-                      sizes="(max-width: 767px) 100vw, 33vw"
+                      sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
                       className="object-cover"
                     />
                   </div>
                   <figcaption>
                     <h3>{photo.caption}</h3>
-                    <p className="residencia-page__kind">{photo.kind}</p>
+                    <p className="residencia-page__figure-text">{photo.text}</p>
                   </figcaption>
                 </figure>
-              ))}
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="site-section site-section--forest" aria-labelledby="residencia-territory-title">
+        <div className="site-wrap">
+          <Reveal>
+            <div className="site-section__intro site-section__intro--wide">
+              <div>
+                <h2 id="residencia-territory-title" className="site-heading site-heading--light">
+                  {copy.territory.heading}
+                </h2>
+                <p className="site-lead site-lead--light">{copy.territory.lead}</p>
+              </div>
             </div>
           </Reveal>
-          <Reveal delay={0.08}>
-            <p className="residencia-page__disclaimer">{copy.gallery.disclaimer}</p>
-          </Reveal>
+          <ol className="residencia-page__territory">
+            {copy.territory.items.map((item, index) => (
+              <li key={item.title} className="residencia-page__territory-item">
+                <Reveal delay={index * 0.08}>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

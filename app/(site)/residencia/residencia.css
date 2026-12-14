@@ -4,51 +4,111 @@
   color: var(--home-ink);
 }
 
-.residencia-page__hero-title {
-  max-width: 16ch;
+.residencia-page__eyebrow {
+  margin: 0 0 1rem;
 }
 
-.residencia-page__hero-title span {
-  display: block;
+/* The residence title is a full statement, so it needs the whole measure of
+   the hero column to land on two lines. */
+.residencia-page__hero-title {
+  max-width: none;
+  font-size: clamp(1.9rem, 2.8vw, 2.5rem);
+  line-height: 1.02;
 }
 
 .residencia-page__facts {
   width: 100%;
 }
 
-.residencia-page__experiences {
+.residencia-page__hero-action {
+  margin-top: 1.75rem;
+}
+
+/* Property: the grounds on one side, the reading on the other. */
+.residencia-page__property {
   display: grid;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.residencia-page__property-media {
+  grid-column: 1 / 7;
+}
+
+.residencia-page__property-copy {
+  grid-column: 8 / 13;
+}
+
+.residencia-page__property-figure {
+  position: relative;
+  aspect-ratio: 4 / 3;
   margin: 0;
-  padding: 0;
-  list-style: none;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+  background: var(--home-paper-deep);
 }
 
-.residencia-page__experience {
+.residencia-page__property-copy .site-body {
+  margin-top: 0;
+}
+
+.residencia-page__property-copy .site-body + .site-body {
+  margin-top: 1rem;
+}
+
+/* The territory heading names the place, so it keeps a wider measure than
+   the section headings that open with a statement. */
+.residencia-page .site-section__intro--wide .site-heading {
+  max-width: 26ch;
+}
+
+/* Comfort and infrastructure: three pillars on an uneven grid, so the
+   photographs keep their own proportions instead of being cropped to fit. */
+.residencia-page__pillars {
   display: grid;
-  align-content: start;
-  gap: 1rem;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-  background: var(--home-forest-deep);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
 }
 
-.residencia-page__experience-reveal {
+.residencia-page__pillar--rooms {
+  grid-column: 1 / 6;
+}
+
+.residencia-page__pillar--dining {
+  grid-column: 7 / 13;
+}
+
+.residencia-page__pillar--sports {
+  grid-column: 1 / 13;
+}
+
+.residencia-page__pillar-media {
   display: grid;
-  align-content: start;
-  gap: 1rem;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  grid-template-columns: 1fr;
 }
 
-.residencia-page__experience:first-child {
-  padding-left: 0;
+.residencia-page__pillar-media--2 {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
 }
 
-.residencia-page__experience:last-child {
-  padding-right: 0;
-}
-
-.residencia-page__experience h3 {
+.residencia-page__pillar-figure {
+  position: relative;
+  aspect-ratio: 4 / 3;
   margin: 0;
-  color: var(--home-paper-ink);
+  overflow: hidden;
+  background: var(--home-paper);
+}
+
+.residencia-page__pillar-figure--portrait {
+  aspect-ratio: 3 / 4;
+}
+
+.residencia-page__pillar-title {
+  margin: 1.5rem 0 0;
   font-family: var(--font-home-display), "Arial Narrow", Arial, sans-serif;
   font-size: clamp(1.7rem, 2.6vw, 2.35rem);
   font-weight: 600;
@@ -57,17 +117,46 @@
   text-wrap: balance;
 }
 
-.residencia-page__experience p {
+.residencia-page__pillar-text {
   max-width: 68ch;
-  margin: 0;
-  color: var(--home-paper-muted);
+  margin: 1rem 0 0;
   font-size: 1rem;
   line-height: 1.62;
 }
 
+/* The sports pillar runs the width of the page: the photographs and the
+   reading share the row. */
+.residencia-page__pillar--sports .site-reveal {
+  display: grid;
+  align-items: start;
+  gap: 0.75rem clamp(1.5rem, 3vw, 3rem);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.residencia-page__pillar--sports .residencia-page__pillar-media {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  grid-template-columns: 1fr 1fr;
+}
+
+.residencia-page__pillar--sports .residencia-page__pillar-title {
+  grid-column: 2;
+  grid-row: 1;
+  margin-top: 0;
+  align-self: end;
+}
+
+.residencia-page__pillar--sports .residencia-page__pillar-text {
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: 0;
+}
+
+/* Gallery: three columns of real photographs, the last one double width. */
 .residencia-page__gallery {
   display: grid;
   gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
@@ -77,9 +166,13 @@
 
 .residencia-page__figure-media {
   position: relative;
-  min-height: 20rem;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   background: var(--home-paper-deep);
+}
+
+.residencia-page__figure--wide {
+  grid-column: span 2;
 }
 
 .residencia-page__figure h3 {
@@ -91,20 +184,48 @@
   line-height: 1.05;
 }
 
-.residencia-page__kind {
+.residencia-page__figure-text {
+  max-width: 46ch;
   margin: 0.5rem 0 0;
-  color: var(--home-muted);
-  font-size: 0.9rem;
-  font-weight: 700;
-  line-height: 1.4;
+  color: color-mix(in srgb, var(--home-ink) 78%, var(--home-paper));
+  font-size: 0.95rem;
+  line-height: 1.55;
 }
 
-.residencia-page__disclaimer {
-  max-width: 62ch;
-  margin: clamp(2rem, 4vw, 3rem) 0 0;
-  color: var(--home-muted);
-  font-size: 0.95rem;
-  line-height: 1.6;
+/* Territory: one field holding the three axes of the camp. */
+.residencia-page__territory {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin: clamp(2rem, 4vw, 3.5rem) 0 0;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--home-forest-deep);
+  list-style: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.residencia-page__territory-item {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.residencia-page__territory-item h3 {
+  margin: 0;
+  color: var(--home-paper-ink);
+  font-family: var(--font-home-display), "Arial Narrow", Arial, sans-serif;
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.residencia-page__territory-item p {
+  max-width: 68ch;
+  margin: 0;
+  color: color-mix(in srgb, var(--home-paper-ink) 92%, var(--home-forest-deep));
+  font-size: 1rem;
+  line-height: 1.62;
 }
 
 .residencia-page__cta-action {
@@ -119,15 +240,63 @@
 }
 
 @media (max-width: 899px) {
-  .residencia-page__experiences {
-    gap: 1.5rem;
+  /* The statement title needs the full width of the page on a tablet, so the
+     hero stops splitting into two columns. */
+  .residencia-page__hero {
+    min-height: 0;
     grid-template-columns: 1fr;
   }
 
-  .residencia-page__experience,
-  .residencia-page__experience:first-child,
-  .residencia-page__experience:last-child {
-    padding: 1.5rem 0;
+  .residencia-page__property {
+    gap: 1.75rem;
+    grid-template-columns: 1fr;
+  }
+
+  .residencia-page__property-media,
+  .residencia-page__property-copy {
+    grid-column: auto;
+  }
+
+  .residencia-page__pillars {
+    gap: 2.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  .residencia-page__pillar--rooms,
+  .residencia-page__pillar--dining,
+  .residencia-page__pillar--sports {
+    grid-column: auto;
+  }
+
+  .residencia-page__pillar--sports .site-reveal {
+    display: block;
+  }
+
+  .residencia-page__pillar--sports .residencia-page__pillar-title {
+    margin-top: 1.5rem;
+  }
+
+  .residencia-page__pillar--sports .residencia-page__pillar-text {
+    margin-top: 1rem;
+  }
+
+  .residencia-page__pillar-media--2 {
+    grid-template-columns: 1fr;
+  }
+
+  .residencia-page__territory {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* On a tablet the photograph opens the page and the statement follows it. */
+@media (min-width: 768px) and (max-width: 899px) {
+  .residencia-page__hero-media {
+    order: -1;
+  }
+
+  .residencia-page__hero .site-hero__media {
+    min-height: 56svh;
   }
 }
 
@@ -136,7 +305,7 @@
     grid-template-columns: 1fr;
   }
 
-  .residencia-page__figure-media {
-    min-height: 16rem;
+  .residencia-page__figure--wide {
+    grid-column: auto;
   }
 }
