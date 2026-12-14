@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useReducedMotion } from "motion/react";
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 import { IMAGE_BLUR_DATA_URL } from "@/components/image/placeholder";
 import { useLanguage } from "./LanguageProvider";
@@ -15,6 +15,21 @@ export function HomeHero() {
   const shouldReduceMotion = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
 
+  const startVideo = useCallback(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (!video.paused) return;
+
+    // iOS only grants inline autoplay to muted videos: keep the property and the attribute in sync.
+    video.muted = true;
+    video.defaultMuted = true;
+
+    void video.play().catch(() => {
+      // Autoplay can still be refused (Low Data Mode, no gesture context).
+      // The poster is the same photograph as the hero image, so the layout never breaks.
+    });
+  }, []);
+
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -24,10 +39,32 @@ export function HomeHero() {
       return;
     }
 
-    void video.play().catch(() => {
-      // Autoplay can be blocked by the browser; the poster remains visible.
-    });
-  }, [shouldReduceMotion]);
+    startVideo();
+
+    // iOS refuses autoplay fired while parsing, so the hero asks for it again once it is on screen.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) startVideo();
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(video);
+
+    // The first interaction provides the user-gesture context iOS requires.
+    const onInteraction = () => startVideo();
+    window.addEventListener("pointerdown", onInteraction, { passive: true });
+    window.addEventListener("touchstart", onInteraction, { passive: true });
+    window.addEventListener("keydown", onInteraction);
+    window.addEventListener("scroll", onInteraction, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("pointerdown", onInteraction);
+      window.removeEventListener("touchstart", onInteraction);
+      window.removeEventListener("keydown", onInteraction);
+      window.removeEventListener("scroll", onInteraction);
+    };
+  }, [shouldReduceMotion, startVideo]);
 
   return (
     <section className="home-hero" aria-labelledby="home-hero-title">
@@ -54,7 +91,9 @@ export function HomeHero() {
           aria-hidden="true"
           tabIndex={-1}
         >
+          {/* Safari on iOS only learned WebM/VP9 in 17.4, so the MP4 fallback carries older devices. */}
           <source src="/hero-home-summer-camp.webm" type="video/webm" />
+          <source src="/hero-home-summer-camp.mp4" type="video/mp4" />
         </video>
         <div className="home-hero__scrim" aria-hidden="true" />
       </figure>
