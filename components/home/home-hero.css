@@ -10,7 +10,9 @@
 
 .home-hero__media {
   position: absolute;
-  inset: 0;
+  /* The fixed header sits over the top of the hero, so the video starts right
+     below it instead of running underneath the navigation. */
+  inset: var(--home-header-h) 0 0 0;
   margin: 0;
 }
 
@@ -190,7 +192,9 @@
   }
 
   .home-hero__media {
-    min-height: 72svh;
+    /* Keep the previous floor, but never taller than the space the hero leaves
+       under the fixed header on notched phones. */
+    min-height: min(72svh, calc(88svh - var(--home-header-h)));
   }
 
   .home-hero__media figcaption {

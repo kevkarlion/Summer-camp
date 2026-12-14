@@ -80,7 +80,7 @@ export function HomeHero() {
     <section className="home-hero" aria-labelledby="home-hero-title">
       <figure className="home-hero__media">
         <Image
-          src="/hero-home-summer-camp-poster.webp"
+          src="/hero-home-final-poster.webp"
           alt={hero.imageAlt}
           fill
           placeholder="blur"
@@ -95,13 +95,13 @@ export function HomeHero() {
           loop
           playsInline
           preload="auto"
-          poster="/hero-home-summer-camp-poster.webp"
+          poster="/hero-home-final-poster.webp"
           aria-hidden="true"
           tabIndex={-1}
         >
           {/* Safari on iOS only learned WebM/VP9 in 17.4, so the MP4 fallback carries older devices. */}
-          <source src="/hero-home-summer-camp.webm" type="video/webm" />
-          <source src="/hero-home-summer-camp.mp4" type="video/mp4" />
+          <source src="/hero-home-final.webm" type="video/webm" />
+          <source src="/hero-home-final.mp4" type="video/mp4" />
         </video>
         <div className="home-hero__scrim" aria-hidden="true" />
       </figure>
