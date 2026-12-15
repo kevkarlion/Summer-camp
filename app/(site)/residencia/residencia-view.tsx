@@ -43,14 +43,16 @@ export function ResidenciaView() {
         </div>
         <Reveal delay={0.08} className="residencia-page__hero-media">
           <figure className="site-hero__media">
-            <Image
-              src={copy.hero.image.src}
-              alt={copy.hero.image.alt}
-              fill
-              priority
-              sizes="(max-width: 767px) 100vw, 54vw"
-              className="site-hero__image"
-            />
+            <div className="residencia-page__hero-image-frame">
+              <Image
+                src={copy.hero.image.src}
+                alt={copy.hero.image.alt}
+                fill
+                priority
+                sizes="(max-width: 767px) 100vw, 54vw"
+                className="site-hero__image"
+              />
+            </div>
           </figure>
         </Reveal>
       </section>

@@ -20,6 +20,11 @@
   width: 100%;
 }
 
+.residencia-page__hero-image-frame {
+  position: absolute;
+  inset: 0;
+}
+
 .residencia-page__hero-action {
   margin-top: 1.75rem;
 }
@@ -331,8 +336,19 @@
     order: -1;
   }
 
+  /* The fixed header occupies the top of the viewport. Give it its own
+     space, then show the full 4:3 aerial photograph in the remaining frame
+     instead of cropping its sides to fill a taller viewport. */
   .residencia-page__hero .site-hero__media {
-    min-height: 42svh;
+    min-height: calc(var(--home-header-h) + 75vw);
+  }
+
+  .residencia-page__hero .residencia-page__hero-image-frame {
+    top: var(--home-header-h);
+  }
+
+  .residencia-page__hero .site-hero__image {
+    object-fit: contain;
   }
 
   .residencia-page__hero .site-hero__copy {

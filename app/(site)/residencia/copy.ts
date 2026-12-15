@@ -67,7 +67,7 @@ const en: ResidenceCopy = {
   hero: {
     eyebrow: "RESIDENCIA INACAYAL · VILLA LA ANGOSTURA",
     title: "Your base between ancient forests and the shore of Lake Nahuel Huapi",
-    lead: "Two kilometres from the centre of Villa La Angostura, 26 hectares of private Patagonian nature become our home for nine days: our own beach on the lake, courts surrounded by trees, and all the space to explore, rest and practise English together.",
+    lead: "Two kilometres from Villa La Angostura, 26 hectares of Patagonian nature become our home: a private beach, courts in the woods and space to explore, rest and practise English together.",
     image: {
       src: "/residencia/aerea-lago.webp",
       alt: "Aerial view of Residencia Inacayal among native forest, with Lake Nahuel Huapi and the Patagonian mountains behind",
@@ -217,7 +217,7 @@ const es: ResidenceCopy = {
   hero: {
     eyebrow: "RESIDENCIA INACAYAL · VILLA LA ANGOSTURA",
     title: "Tu base entre bosques centenarios y la costa del Nahuel Huapi",
-    lead: "A solo 2 km del centro de Villa La Angostura, 26 hectáreas privadas de naturaleza patagónica se convierten en nuestro hogar durante nueve días: playa propia sobre el lago, canchas rodeadas de árboles y todo el espacio para explorar, descansar y practicar inglés en comunidad.",
+    lead: "A solo 2 km de Villa La Angostura, 26 hectáreas de naturaleza patagónica son nuestro hogar: playa privada, canchas en el bosque y espacio para explorar, descansar y practicar inglés.",
     image: {
       src: "/residencia/aerea-lago.webp",
       alt: "Vista aérea de la Residencia Inacayal entre el bosque nativo, con el lago Nahuel Huapi y la cordillera patagónica al fondo",
