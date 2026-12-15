@@ -70,8 +70,8 @@ export const metadata: Metadata = {
     follow: true,
   },
   icons: {
-    icon: [{ url: "/logo-navbar.png", type: "image/png" }],
-    shortcut: "/logo-navbar.png",
+    icon: [{ url: "/favicon.png", type: "image/png" }],
+    shortcut: "/favicon.png",
   },
   other: {
     "mobile-web-app-capable": "yes",
