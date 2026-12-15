@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 
 import { useLanguage } from "@/components/home/LanguageProvider";
+import { BrandLockup } from "@/components/layout/BrandLockup";
 
 export function SiteFooter() {
   const { dictionary } = useLanguage();
@@ -14,19 +14,7 @@ export function SiteFooter() {
       <div className="site-wrap">
         <div className="site-footer__grid">
           <div className="site-footer__brand">
-            <Link href="/" className="site-footer__brand-link" aria-label={nav.primaryLabel}>
-              <Image
-                src="/patagonia-summer-camp-mark-new.png"
-                alt=""
-                width={44}
-                height={44}
-                className="site-footer__mark"
-              />
-              <span className="site-footer__wordmark">
-                <span className="site-footer__wordmark-top">Patagonia</span>
-                <span className="site-footer__wordmark-bottom">Summer Camp</span>
-              </span>
-            </Link>
+            <BrandLockup ariaLabel={nav.primaryLabel} variant="footer" />
             <p className="site-footer__tagline">{footer.tagline}</p>
           </div>
 

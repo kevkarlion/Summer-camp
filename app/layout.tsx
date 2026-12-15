@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Condensed } from "next/font/google";
+import { Barlow_Condensed, Montserrat } from "next/font/google";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -7,10 +7,19 @@ import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvide
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 import "@/components/site/site.css";
+import "@/components/site/site-brand.css";
 import "@/components/site/site-responsive.css";
 import "@/components/site/site-sections.css";
 import "@/components/site/site-footer.css";
 import "@/components/site/site-header.css";
+
+const brandFont = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "700", "800"],
+  variable: "--font-brand",
+  display: "swap",
+  preload: true,
+});
 
 const homeDisplay = Barlow_Condensed({
   subsets: ["latin"],
@@ -60,6 +69,10 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  icons: {
+    icon: [{ url: "/logo-navbar.png", type: "image/png" }],
+    shortcut: "/logo-navbar.png",
+  },
   other: {
     "mobile-web-app-capable": "yes",
     "apple-mobile-web-app-capable": "yes",
@@ -71,7 +84,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
-      <body className={homeDisplay.variable}>
+      <body className={`${brandFont.variable} ${homeDisplay.variable}`}>
         <SmoothScrollProvider>
           <SiteHeader />
           {children}

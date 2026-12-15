@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description,
   keywords: [
     "Villa La Angostura summer camp",
-    "Residencia Inacayal",
+    "residencia en Villa La Angostura",
     "residencia campamento Patagonia",
     "residencia adolescentes Neuquén",
   ],
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
         url: "/residencia/aerea-lago.webp",
         width: 4032,
         height: 3024,
-        alt: "Vista aérea de la Residencia Inacayal entre el bosque nativo, con el lago Nahuel Huapi y la cordillera patagónica al fondo",
+        alt: "Vista aérea de la residencia entre el bosque nativo, con el lago Nahuel Huapi y la cordillera patagónica al fondo",
       },
     ],
   },
@@ -64,9 +64,9 @@ const schema = [
   {
     "@context": "https://schema.org",
     "@type": "Residence",
-    name: "Residencia Inacayal, Patagonia Summer Camp",
+    name: "Residence in Villa La Angostura, Patagonia Summer Camp",
     description:
-      "Residencia Inacayal, a residence 2 km from the centre of Villa La Angostura with 26 hectares of park and native forest, private shore on Lake Nahuel Huapi, rooms with private bathroom, panoramic dining room and sports courts.",
+      "A residence 2 km from the centre of Villa La Angostura with 26 hectares of park and native forest, private shore on Lake Nahuel Huapi, rooms with private bathroom, panoramic dining room and sports courts.",
     url: `${siteConfig.url}${pagePath}`,
     inLanguage: "en",
   },

@@ -60,17 +60,17 @@ export type ResidenceCopy = {
 
 const en: ResidenceCopy = {
   meta: {
-    title: "Residencia Inacayal | Patagonia Summer Camp 2027",
+    title: "Residence in Villa La Angostura | Patagonia Summer Camp 2027",
     description:
-      "Residencia Inacayal in Villa La Angostura: 26 hectares of native forest, private shore on Lake Nahuel Huapi, rooms with private bathrooms, panoramic dining room and sports courts, 2 km from the town centre.",
+      "A residence in Villa La Angostura with 26 hectares of native forest, private shore on Lake Nahuel Huapi, rooms with private bathrooms, panoramic dining room and sports courts, 2 km from the town centre.",
   },
   hero: {
-    eyebrow: "RESIDENCIA INACAYAL · VILLA LA ANGOSTURA",
+    eyebrow: "RESIDENCE IN VILLA LA ANGOSTURA",
     title: "Your base between ancient forests and the shore of Lake Nahuel Huapi",
     lead: "Two kilometres from Villa La Angostura, 26 hectares of Patagonian nature become our home: a private beach, courts in the woods and space to explore, rest and practise English together.",
     image: {
       src: "/residencia/aerea-lago.webp",
-      alt: "Aerial view of Residencia Inacayal among native forest, with Lake Nahuel Huapi and the Patagonian mountains behind",
+      alt: "Aerial view of the residence among native forest, with Lake Nahuel Huapi and the Patagonian mountains behind",
     },
     factsLabel: "Key details of the residence",
     action: "Request availability",
@@ -84,12 +84,12 @@ const en: ResidenceCopy = {
   property: {
     heading: "A property where nature is not looked at from afar: it is lived in",
     paragraphs: [
-      "Wake up to the fresh air of the mountains, have breakfast looking at the gardens and walk straight out to the forest or to the shore of the lake. Residencia Inacayal sits inside Nahuel Huapi National Park and offers a safe, contained setting, open to everyday adventure.",
+      "Wake up to the fresh air of the mountains, have breakfast looking at the gardens and walk straight out to the forest or to the shore of the lake. The residence sits inside Nahuel Huapi National Park and offers a safe, contained setting, open to everyday adventure.",
       "We do not depend on constant transfers to connect with Patagonia: the trails, the sports areas and the beach are part of the same place where we live together every day.",
     ],
     image: {
       src: "/residencia/aerea-residencia.webp",
-      alt: "Aerial view of the Residencia Inacayal grounds: the modules, the park and the native forest around them",
+      alt: "Aerial view of the residence grounds: the modules, the park and the native forest around them",
     },
     cta: {
       text: "The residence is the base of the camp. A full day there is English sessions, time outdoors, the lake and the local territory.",
@@ -110,7 +110,7 @@ const en: ResidenceCopy = {
         images: [
           {
             src: "/residencia/habitacion.webp",
-            alt: "A room at Residencia Inacayal with four beds in two bunk beds, a hallway and morning light",
+            alt: "A room in the residence with four beds in two bunk beds, a hallway and morning light",
           },
         ],
       },
@@ -121,11 +121,11 @@ const en: ResidenceCopy = {
         images: [
           {
             src: "/residencia/comedor-2.webp",
-            alt: "The panoramic wooden dining room at Residencia Inacayal, with long tables and windows onto the garden",
+            alt: "The panoramic wooden dining room at the residence, with long tables and windows onto the garden",
           },
           {
             src: "/residencia/comedor.webp",
-            alt: "Inside the dining room at Residencia Inacayal: wooden beams, set tables and tall windows onto the forest",
+            alt: "Inside the dining room at the residence: wooden beams, set tables and tall windows onto the forest",
             orientation: "portrait",
           },
         ],
@@ -137,11 +137,11 @@ const en: ResidenceCopy = {
         images: [
           {
             src: "/residencia/cancha-futbol.webp",
-            alt: "The grass football pitch at Residencia Inacayal, surrounded by cypresses and lenga trees",
+            alt: "The grass football pitch at the residence, surrounded by cypresses and lenga trees",
           },
           {
             src: "/residencia/aerea-tenis.webp",
-            alt: "Aerial view of the tennis court at Residencia Inacayal with Lake Nahuel Huapi and the mountains behind",
+            alt: "Aerial view of the tennis court at the residence with Lake Nahuel Huapi and the mountains behind",
           },
         ],
       },
@@ -159,7 +159,7 @@ const en: ResidenceCopy = {
       },
       {
         src: "/residencia/ala-izquierda.webp",
-        alt: "The left wing of Residencia Inacayal with its dark roof, set among lenga trees and cypresses",
+        alt: "The left wing of the residence with its dark roof, set among lenga trees and cypresses",
         caption: "Patagonian architecture",
         text: "Stone and wood modules integrated into the park.",
       },
@@ -171,13 +171,13 @@ const en: ResidenceCopy = {
       },
       {
         src: "/residencia/aerea-ala-derecha.webp",
-        alt: "Aerial view of the right wing of Residencia Inacayal and the lenga park that surrounds it",
+        alt: "Aerial view of the right wing of the residence and the lenga park that surrounds it",
         caption: "Gardens and open clearings",
         text: "A safe space to move around and share time outdoors.",
       },
       {
         src: "/residencia/aerea-tenis.webp",
-        alt: "Aerial view of the sports area at Residencia Inacayal with Lake Nahuel Huapi in the background",
+        alt: "Aerial view of the sports area at the residence with Lake Nahuel Huapi in the background",
         caption: "From the forest to the lake",
         text: "Aerial view of the sports area with Lake Nahuel Huapi behind.",
       },
@@ -210,17 +210,17 @@ const en: ResidenceCopy = {
 
 const es: ResidenceCopy = {
   meta: {
-    title: "Residencia Inacayal | Patagonia Summer Camp 2027",
+    title: "Residencia en Villa La Angostura | Patagonia Summer Camp 2027",
     description:
-      "Residencia Inacayal en Villa La Angostura: 26 hectáreas de bosque nativo, costa privada sobre el lago Nahuel Huapi, habitaciones con baño privado, comedor panorámico y canchas, a 2 km del centro.",
+      "Una residencia en Villa La Angostura con 26 hectáreas de bosque nativo, costa privada sobre el lago Nahuel Huapi, habitaciones con baño privado, comedor panorámico y canchas, a 2 km del centro.",
   },
   hero: {
-    eyebrow: "RESIDENCIA INACAYAL · VILLA LA ANGOSTURA",
+    eyebrow: "RESIDENCIA EN VILLA LA ANGOSTURA",
     title: "Tu base entre bosques centenarios y la costa del Nahuel Huapi",
     lead: "A solo 2 km de Villa La Angostura, 26 hectáreas de naturaleza patagónica son nuestro hogar: playa privada, canchas en el bosque y espacio para explorar, descansar y practicar inglés.",
     image: {
       src: "/residencia/aerea-lago.webp",
-      alt: "Vista aérea de la Residencia Inacayal entre el bosque nativo, con el lago Nahuel Huapi y la cordillera patagónica al fondo",
+      alt: "Vista aérea de la residencia entre el bosque nativo, con el lago Nahuel Huapi y la cordillera patagónica al fondo",
     },
     factsLabel: "Datos clave de la residencia",
     action: "Consultar disponibilidad",
@@ -234,12 +234,12 @@ const es: ResidenceCopy = {
   property: {
     heading: "Un predio donde la naturaleza no se mira de lejos: se habita",
     paragraphs: [
-      "Despertar con el aire fresco de la cordillera, desayunar mirando los jardines y salir caminando directo hacia el bosque o la orilla del lago. La Residencia Inacayal funciona dentro del Parque Nacional Nahuel Huapi y ofrece un entorno seguro, contenido y abierto a la aventura cotidiana.",
+      "Despertar con el aire fresco de la cordillera, desayunar mirando los jardines y salir caminando directo hacia el bosque o la orilla del lago. La residencia se encuentra dentro del Parque Nacional Nahuel Huapi y ofrece un entorno seguro, contenido y abierto a la aventura cotidiana.",
       "No dependemos de traslados constantes para conectar con la Patagonia: los senderos, las áreas deportivas y la playa forman parte del mismo lugar donde convivimos cada día.",
     ],
     image: {
       src: "/residencia/aerea-residencia.webp",
-      alt: "Vista aérea del predio de la Residencia Inacayal: los módulos, el parque y el bosque nativo que los rodea",
+      alt: "Vista aérea del predio de la residencia: los módulos, el parque y el bosque nativo que los rodea",
     },
     cta: {
       text: "La residencia es la base del campamento. Un día completo ahí es inglés, tiempo al aire libre, el lago y el territorio local.",
@@ -260,7 +260,7 @@ const es: ResidenceCopy = {
         images: [
           {
             src: "/residencia/habitacion.webp",
-            alt: "Habitación de la Residencia Inacayal con cuatro camas en base cuádruple, antesala y luz de la mañana",
+            alt: "Habitación de la residencia con cuatro camas en base cuádruple, antesala y luz de la mañana",
           },
         ],
       },
@@ -271,11 +271,11 @@ const es: ResidenceCopy = {
         images: [
           {
             src: "/residencia/comedor-2.webp",
-            alt: "Comedor panorámico de madera de la Residencia Inacayal con mesas largas y ventanales hacia el jardín",
+            alt: "Comedor panorámico de madera de la residencia con mesas largas y ventanales hacia el jardín",
           },
           {
             src: "/residencia/comedor.webp",
-            alt: "Interior del comedor de la Residencia Inacayal: vigas de madera, mesas con manteles y ventanales al bosque",
+            alt: "Interior del comedor de la residencia: vigas de madera, mesas con manteles y ventanales al bosque",
             orientation: "portrait",
           },
         ],
@@ -287,11 +287,11 @@ const es: ResidenceCopy = {
         images: [
           {
             src: "/residencia/cancha-futbol.webp",
-            alt: "Cancha de fútbol de césped de la Residencia Inacayal rodeada de cipreses y coihues",
+            alt: "Cancha de fútbol de césped de la residencia rodeada de cipreses y coihues",
           },
           {
             src: "/residencia/aerea-tenis.webp",
-            alt: "Vista aérea de la cancha de tenis de la Residencia Inacayal con el lago Nahuel Huapi y la cordillera al fondo",
+            alt: "Vista aérea de la cancha de tenis de la residencia con el lago Nahuel Huapi y la cordillera al fondo",
           },
         ],
       },
@@ -309,7 +309,7 @@ const es: ResidenceCopy = {
       },
       {
         src: "/residencia/ala-izquierda.webp",
-        alt: "El ala izquierda de la Residencia Inacayal con su techo de chapa, entre coihues y cipreses",
+        alt: "El ala izquierda de la residencia con su techo de chapa, entre coihues y cipreses",
         caption: "Arquitectura patagónica",
         text: "Módulos de piedra y madera integrados al parque.",
       },
@@ -321,13 +321,13 @@ const es: ResidenceCopy = {
       },
       {
         src: "/residencia/aerea-ala-derecha.webp",
-        alt: "Vista aérea del ala derecha de la Residencia Inacayal y del parque de coihues que la rodea",
+        alt: "Vista aérea del ala derecha de la residencia y del parque de coihues que la rodea",
         caption: "Jardines y claros abiertos",
         text: "Espacio seguro para moverse y compartir al aire libre.",
       },
       {
         src: "/residencia/aerea-tenis.webp",
-        alt: "Vista aérea del sector deportivo de la Residencia Inacayal con el lago Nahuel Huapi de fondo",
+        alt: "Vista aérea del sector deportivo de la residencia con el lago Nahuel Huapi de fondo",
         caption: "Del bosque al lago",
         text: "Vista aérea del sector deportivo con el Nahuel Huapi de fondo.",
       },

@@ -2,12 +2,12 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Menu, X } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { LanguageSwitcher } from "@/components/home/LanguageSwitcher";
 import { useLanguage } from "@/components/home/LanguageProvider";
+import { BrandLockup } from "@/components/layout/BrandLockup";
 import { Container } from "@/components/layout/Container";
 import { cn } from "@/lib/utils";
 
@@ -23,23 +23,7 @@ export function SiteHeader() {
   return (
     <header className="site-header fixed inset-x-0 top-0 z-50 w-full isolate bg-nav-field">
       <Container className="flex h-20 items-center justify-between gap-5 xl:gap-8">
-        <Link
-          href="/"
-          className="group flex shrink-0 items-center gap-3"
-          aria-label={dictionary.nav.primaryLabel}
-        >
-          <Image
-            src="/patagonia-summer-camp-mark-new.png"
-            alt=""
-            width={40}
-            height={40}
-            className="size-10 shrink-0 transition-transform duration-300 ease-expo group-hover:-translate-y-0.5"
-          />
-          <span className="leading-tight">
-            <span className="block text-[15px] font-bold tracking-[0.08em] text-main">PATAGONIA</span>
-            <span className="block text-[13px] font-semibold tracking-[0.2em] text-nav-accent">SUMMER CAMP</span>
-          </span>
-        </Link>
+        <BrandLockup ariaLabel={dictionary.nav.primaryLabel} priority variant="header" />
 
         <nav className="hidden min-w-0 flex-1 items-center justify-end gap-1 xl:flex" aria-label={dictionary.nav.primaryNavLabel}>
           {navigation.map((item) => {
