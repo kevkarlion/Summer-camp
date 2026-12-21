@@ -26,15 +26,15 @@ export function NosotrosView() {
     <p className="site-lead">{copy.hero.lead}</p>
   </div>
         </div>
-        <Reveal delay={0.08}>
-          <figure className="site-hero__media">
+        <Reveal className="nosotros-page__hero-media-reveal" delay={0.08}>
+          <figure className="site-hero__media nosotros-page__hero-media">
             <Image
               src={copy.hero.image.src}
               alt={copy.hero.image.alt}
               fill
               priority
               sizes="(max-width: 767px) 100vw, 54vw"
-              className="site-hero__image"
+              className="site-hero__image nosotros-page__hero-image"
             />
           </figure>
         </Reveal>

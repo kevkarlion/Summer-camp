@@ -4,12 +4,26 @@
   color: var(--home-ink);
 }
 
+.nosotros-page {
+  padding-top: var(--home-header-h);
+}
+
 .nosotros-page__hero-title {
   max-width: 16ch;
 }
 
+.nosotros-page .site-hero__copy {
+  padding-top: 1.5rem;
+}
+
 .nosotros-page__hero-title span {
   display: block;
+}
+
+/* The new founder portrait is nearly square. Keep the subject composed rather
+   than relying on the generic centre crop used by the other page heroes. */
+.nosotros-page__hero-image {
+  object-position: 44% 42%;
 }
 
 .nosotros-page__biography p {
@@ -180,7 +194,30 @@
   }
 }
 
+@media (min-width: 768px) {
+  .nosotros-page__hero-media {
+    min-height: calc(100svh - var(--home-header-h));
+  }
+}
+
 @media (max-width: 767px) {
+  .nosotros-page .site-hero__copy {
+    padding-top: 1.25rem;
+  }
+
+  .nosotros-page__hero-media-reveal {
+    order: -1;
+  }
+
+  .nosotros-page__hero-media {
+    min-height: min(48svh, 30rem);
+    aspect-ratio: 4 / 5;
+  }
+
+  .nosotros-page__hero-image {
+    object-position: 50% 26%;
+  }
+
   .nosotros-page__cta,
   .nosotros-page__hobbies,
   .nosotros-page__story-gallery {
@@ -189,5 +226,19 @@
 
   .nosotros-page__story-gallery > .nosotros-page__story-band:first-child {
     grid-column: auto;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nosotros-page__hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+
+  .nosotros-page__hero-media {
+    min-height: calc(100svh - var(--home-header-h));
+  }
+
+  .nosotros-page__hero-image {
+    object-position: 43% 38%;
   }
 }

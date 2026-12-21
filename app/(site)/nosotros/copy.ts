@@ -39,7 +39,7 @@ const en: NosotrosCopy = {
     lead: "Hi, I am Hernán Paulitti, founder of Patagonia Summer Camp, and I am glad you are here.",
     image: {
       src: "/camp-media/hernan-bajo-las-auroras.webp",
-      alt: "Real photograph of Hernán Paulitti under the northern lights in Lapland",
+      alt: "Portrait of Hernán Paulitti, founder of Patagonia Summer Camp",
     },
   },
   biography: {
@@ -99,7 +99,7 @@ const es: NosotrosCopy = {
     lead: "Hola, soy Hernán Paulitti, fundador de Patagonia Summer Camp, y me alegra que estés acá.",
     image: {
       src: "/camp-media/hernan-bajo-las-auroras.webp",
-      alt: "Fotografía real de Hernán Paulitti bajo las auroras boreales en Laponia",
+      alt: "Retrato de Hernán Paulitti, fundador de Patagonia Summer Camp",
     },
   },
   biography: {
