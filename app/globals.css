@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* The new campfire portrait is composed around the flames at its lower edge.
+   Wide crops should keep that anchor visible instead of centering on empty sky. */
+.object-cover[src*="fogata.webp"] {
+  object-position: center bottom;
+}
+
 @theme inline {
   --color-primary: var(--theme-primary);
   --color-primary-hover: var(--theme-primary-hover);

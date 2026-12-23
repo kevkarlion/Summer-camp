@@ -27,10 +27,10 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "/camp-media/grupo-caminando.webp",
+        url: "/caminata.webp",
         width: 1200,
         height: 630,
-        alt: "Real camp photograph: a group walking with backpacks along a forest trail",
+        alt: "Real camp photograph: a group pausing on a forest path overlooking the lake",
       },
     ],
   },
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/camp-media/grupo-caminando.webp"],
+    images: ["/caminata.webp"],
   },
 };
 

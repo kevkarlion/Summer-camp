@@ -106,17 +106,17 @@ export const en: Dictionary = {
       link: "See the programme",
       photos: [
         {
-          src: "/camp-media/fogata-en-el-bosque.webp",
-          alt: "Real camp photograph: a campfire with marshmallows in the woods",
+          src: "/fogata.webp",
+          alt: "Real camp photograph: a close-up of a campfire with flames and sparks rising at night",
           caption: "The campfire at the end of the day.",
         },
         {
-          src: "/camp-media/grupo-caminando.webp",
-          alt: "Real camp photograph: the group walking with backpacks along a forest trail",
+          src: "/caminata.webp",
+          alt: "Real camp photograph: the group pausing on a forest path overlooking the lake",
           caption: "Walking out in the morning.",
         },
         {
-          src: "/camp-media/kayak-en-el-lago.webp",
+          src: "/kayak-2.webp",
           alt: "Real camp photograph: a group kayaking on the lake with the mountains behind",
           caption: "The lake as a classroom.",
         },

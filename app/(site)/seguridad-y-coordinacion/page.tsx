@@ -28,10 +28,10 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "/camp-media/grupo-caminando.webp",
+        url: "/caminata.webp",
         width: 1200,
         height: 630,
-        alt: "Fotografía real del campamento: grupo caminando con mochilas por el bosque",
+        alt: "Fotografía real del campamento: grupo detenido en un sendero de bosque con vista al lago",
       },
     ],
   },
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/camp-media/grupo-caminando.webp"],
+    images: ["/caminata.webp"],
   },
 };
 
@@ -106,8 +106,8 @@ export default function SeguridadYCoordinacionPage() {
           eyebrow="Confianza y cuidado"
           title="Seguridad que se explica y se confirma"
           description="La coordinación del equipo, la evaluación de actividades y los procedimientos médicos se organizan con información clara para las familias."
-          image="/camp-media/grupo-caminando.webp"
-          imageAlt="Fotografía real del campamento: grupo caminando con mochilas por un sendero"
+          image="/caminata.webp"
+          imageAlt="Fotografía real del campamento: grupo detenido en un sendero de bosque con vista al lago"
         >
           <Button href="/guia-familias" size="lg">
             Ver la guía para familias <ArrowRight className="size-4" />

@@ -141,9 +141,9 @@ const en: AgendaCopy = {
     ],
     photos: [
       {
-        src: "/camp-media/senderismo-con-villa-al-fondo.webp",
-        alt: "A walk through the lenga forest with Villa La Angostura in the background",
-        caption: "Senderismo con Villa La Angostura al fondo",
+        src: "/sendero.webp",
+        alt: "A group on a trail above the lake",
+        caption: "Senderismo sobre el lago",
       },
       {
         src: "/camp-media/actividad-nocturna.jpg",
@@ -151,8 +151,8 @@ const en: AgendaCopy = {
         caption: "Actividad nocturna",
       },
       {
-        src: "/camp-media/almuerzo-camp.jpg",
-        alt: "Lunch at the camp",
+        src: "/almuerzo.webp",
+        alt: "A group sharing food in a forest clearing by the lake",
         caption: "Almuerzo en el campamento",
       },
       {
@@ -301,9 +301,9 @@ const es: AgendaCopy = {
     ],
     photos: [
       {
-        src: "/camp-media/senderismo-con-villa-al-fondo.webp",
-        alt: "Caminata por el bosque de lenga con Villa La Angostura al fondo",
-        caption: "Senderismo con Villa La Angostura al fondo",
+        src: "/sendero.webp",
+        alt: "Un grupo en un sendero sobre el lago",
+        caption: "Senderismo sobre el lago",
       },
       {
         src: "/camp-media/actividad-nocturna.jpg",
@@ -311,8 +311,8 @@ const es: AgendaCopy = {
         caption: "Actividad nocturna",
       },
       {
-        src: "/camp-media/almuerzo-camp.jpg",
-        alt: "Almuerzo en el campamento",
+        src: "/almuerzo.webp",
+        alt: "Un grupo compartiendo comida en un claro de bosque junto al lago",
         caption: "Almuerzo en el campamento",
       },
       {

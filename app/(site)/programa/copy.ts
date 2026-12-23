@@ -71,8 +71,8 @@ const en: ProgrammeCopy = {
     titleLines: ["Learning by doing"],
     lead: "An immersion methodology turns every activity, conversation and decision into a reason to learn English by doing it in the Patagonia.",
     image: {
-      src: "/camp-media/grupo-caminando.webp",
-      alt: "Real camp photograph: a group walking with backpacks along a forest trail",
+      src: "/caminata.webp",
+      alt: "Real camp photograph: a group pausing on a forest path overlooking the lake",
       caption: "The group on the trail.",
     },
     factsLabel: "Main programme details",
@@ -138,9 +138,9 @@ const en: ProgrammeCopy = {
         subtitle: "Connecting through the path",
         text: "Walking together creates a natural space to talk, share stories and get to know each other better. Away from everyday distractions, every route becomes an opportunity to create friendships and strengthen the sense of belonging.",
         photo: {
-          src: "/camp-media/senderismo-con-villa-al-fondo.webp",
-          alt: "Real camp photograph: a forest trail with Villa La Angostura in the background",
-          caption: "Trails with the town in the background.",
+          src: "/sendero.webp",
+          alt: "Real camp photograph: a group on a trail above the lake",
+          caption: "Trails above the lake.",
         },
       },
       {
@@ -148,8 +148,8 @@ const en: ProgrammeCopy = {
         subtitle: "Building trust and working as a team",
         text: "On the water, participants learn to coordinate, communicate and trust one another. It is an opportunity to develop cooperation, trust and personal safety while they share a new challenge.",
         photo: {
-          src: "/camp-media/kayak-en-el-lago.webp",
-          alt: "Real camp photograph: a group in kayaks on the lake with the mountains behind",
+          src: "/kayak-1.webp",
+          alt: "Real camp photograph: a group kayaking on a wide lake with the mountains behind",
           caption: "The water as a classroom.",
         },
       },
@@ -170,8 +170,8 @@ const en: ProgrammeCopy = {
     lead: "The camp day ends where the forest begins: star gazing, stories and games around the fire.",
     photos: [
       {
-        src: "/camp-media/fogata-en-el-bosque.webp",
-        alt: "Real camp photograph: a campfire with marshmallows in the forest",
+        src: "/fogata.webp",
+        alt: "Real camp photograph: a close-up of a campfire with flames and sparks rising at night",
         caption: "The big campfire is the last night.",
       },
       {
@@ -203,8 +203,8 @@ const es: ProgrammeCopy = {
     titleLines: ["Aprender haciendo"],
     lead: "Una metodología de inmersión convierte cada actividad, conversación y decisión en una razón para aprender inglés haciendo en la Patagonia.",
     image: {
-      src: "/camp-media/grupo-caminando.webp",
-      alt: "Fotografía real del campamento: grupo caminando con mochilas por un sendero de bosque",
+      src: "/caminata.webp",
+      alt: "Fotografía real del campamento: grupo detenido en un sendero de bosque con vista al lago",
       caption: "El grupo en el sendero.",
     },
     factsLabel: "Datos principales del programa",
@@ -270,9 +270,9 @@ const es: ProgrammeCopy = {
         subtitle: "Conectar a través del camino",
         text: "Caminar juntos genera un espacio natural para conversar, compartir historias y conocerse mejor. Lejos de las distracciones cotidianas, cada recorrido se convierte en una oportunidad para crear amistades y fortalecer el sentido de pertenencia.",
         photo: {
-          src: "/camp-media/senderismo-con-villa-al-fondo.webp",
-          alt: "Fotografía real del campamento: sendero de bosque con Villa La Angostura al fondo",
-          caption: "Senderos con el pueblo al fondo.",
+          src: "/sendero.webp",
+          alt: "Fotografía real del campamento: grupo en un sendero sobre el lago",
+          caption: "Senderos sobre el lago.",
         },
       },
       {
@@ -280,8 +280,8 @@ const es: ProgrammeCopy = {
         subtitle: "Construir confianza y trabajar en equipo",
         text: "En el agua, los participantes aprenden a coordinarse, comunicarse y confiar unos en otros. Es una oportunidad para desarrollar la cooperación, la confianza y la seguridad personal mientras comparten un nuevo desafío.",
         photo: {
-          src: "/camp-media/kayak-en-el-lago.webp",
-          alt: "Fotografía real del campamento: grupo en kayaks sobre el lago con montañas de fondo",
+          src: "/kayak-1.webp",
+          alt: "Fotografía real del campamento: grupo en kayaks en un lago en plano amplio con montañas de fondo",
           caption: "El agua como aula.",
         },
       },
@@ -302,8 +302,8 @@ const es: ProgrammeCopy = {
     lead: "El día de campamento termina donde empieza el bosque: observación de estrellas, relatos y juegos alrededor del fuego.",
     photos: [
       {
-        src: "/camp-media/fogata-en-el-bosque.webp",
-        alt: "Fotografía real del campamento: fogata con marshmallows en el bosque",
+        src: "/fogata.webp",
+        alt: "Fotografía real del campamento: primer plano de una fogata con llamas y chispas ascendiendo de noche",
         caption: "La gran fogata es la última noche.",
       },
       {

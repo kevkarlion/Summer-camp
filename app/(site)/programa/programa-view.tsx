@@ -238,11 +238,11 @@ export function ProgramaView() {
         </div>
         <figure className="programa-page__cta-media">
           <Image
-            src="/camp-media/fogata-en-el-bosque.webp"
+            src="/fogata.webp"
             alt={
               language === "es"
-                ? "Fotografía real del campamento: fogata con marshmallows en el bosque"
-                : "Real camp photograph: a campfire with marshmallows in the woods"
+                ? "Fotografía real del campamento: primer plano de una fogata con llamas y chispas ascendiendo de noche"
+                : "Real camp photograph: a close-up of a campfire with flames and sparks rising at night"
             }
             fill
             sizes="(max-width: 767px) 100vw, 92vw"

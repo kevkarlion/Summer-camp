@@ -57,14 +57,14 @@ const en: NosotrosCopy = {
     ],
     photos: [
       {
-        src: "/camp-media/grupo-caminando.webp",
-        alt: "Real camp photograph: a group walking with backpacks along a forest trail",
-        caption: "The group walking through the native forest.",
+        src: "/caminata.webp",
+        alt: "Real camp photograph: a group pausing on a forest path overlooking the lake",
+        caption: "The group pausing on a forest path.",
       },
       {
-        src: "/camp-media/senderismo-con-villa-al-fondo.webp",
-        alt: "Real camp photograph: a forest trail with Villa La Angostura visible below",
-        caption: "A trail through the forest above Villa La Angostura.",
+        src: "/sendero.webp",
+        alt: "Real camp photograph: a group on a trail above the lake",
+        caption: "A trail above the lake.",
       },
       {
         src: "/camp-media/mirando-el-valle.webp",
@@ -117,14 +117,14 @@ const es: NosotrosCopy = {
     ],
     photos: [
       {
-        src: "/camp-media/grupo-caminando.webp",
-        alt: "Fotografía real del campamento: grupo caminando con mochilas por un sendero de bosque",
-        caption: "El grupo caminando por el bosque nativo.",
+        src: "/caminata.webp",
+        alt: "Fotografía real del campamento: grupo detenido en un sendero de bosque con vista al lago",
+        caption: "El grupo detenido en un sendero de bosque.",
       },
       {
-        src: "/camp-media/senderismo-con-villa-al-fondo.webp",
-        alt: "Fotografía real del campamento: sendero de bosque con Villa La Angostura al fondo",
-        caption: "Un sendero por el bosque sobre Villa La Angostura.",
+        src: "/sendero.webp",
+        alt: "Fotografía real del campamento: grupo en un sendero sobre el lago",
+        caption: "Un sendero sobre el lago.",
       },
       {
         src: "/camp-media/mirando-el-valle.webp",

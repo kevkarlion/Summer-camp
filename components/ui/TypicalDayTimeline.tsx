@@ -54,8 +54,8 @@ const dayBlocks: DayBlock[] = [
     title: "Desayuno",
     description: "Desayuno completo en la residencia.",
     icon: Coffee,
-    src: "/camp-media/grupo-caminando.webp",
-    alt: "Fotografía real del campamento: el grupo con sus mochilas antes de salir",
+    src: "/caminata.webp",
+    alt: "Fotografía real del campamento: el grupo detenido en un sendero de bosque con vista al lago",
   },
   {
     time: "9:15",
@@ -72,7 +72,7 @@ const dayBlocks: DayBlock[] = [
     title: "Bloque de aventura",
     description: "Trekking o kayak en los días de aventura; deportes y arte en la residencia los demás días.",
     icon: Soup,
-    src: "/camp-media/kayak-en-el-lago.webp",
+    src: "/kayak-2.webp",
     alt: "Fotografía real del campamento: grupo en kayaks sobre el lago",
   },
   {
@@ -81,8 +81,8 @@ const dayBlocks: DayBlock[] = [
     title: "Almuerzo",
     description: "Picnic en el sendero o en la residencia.",
     icon: Utensils,
-    src: "/camp-media/senderismo-con-villa-al-fondo.webp",
-    alt: "Fotografía real del campamento: sendero con Villa La Angostura al fondo",
+    src: "/sendero.webp",
+    alt: "Fotografía real del campamento: grupo en un sendero sobre el lago",
   },
   {
     time: "15:00",
@@ -126,8 +126,8 @@ const dayBlocks: DayBlock[] = [
     title: "Actividad nocturna",
     description: "Observación de estrellas, relatos y juegos. La gran fogata es la última noche.",
     icon: Flame,
-    src: "/camp-media/fogata-en-el-bosque.webp",
-    alt: "Fotografía real del campamento: fogata con marshmallows en el bosque",
+    src: "/fogata.webp",
+    alt: "Fotografía real del campamento: primer plano de una fogata con llamas y chispas ascendiendo de noche",
   },
   {
     time: "22:30",

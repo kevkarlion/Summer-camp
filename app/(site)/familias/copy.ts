@@ -54,8 +54,8 @@ const en: FamiliasCopy = {
     titleLines: ["Trust before departure"],
     lead: "A concrete guide to organise the arrival, the health, the safety, the coexistence and the luggage of every participant.",
     image: {
-      src: "/camp-media/grupo-caminando.webp",
-      alt: "Real camp photograph: a group walking with backpacks along a forest trail",
+      src: "/caminata.webp",
+      alt: "Real camp photograph: a group pausing on a forest path overlooking the lake",
     },
     photos: [
       {
@@ -64,13 +64,13 @@ const en: FamiliasCopy = {
         caption: "An outdoor game with the mountains behind.",
       },
       {
-        src: "/camp-media/kayak-en-el-lago.webp",
-        alt: "Real camp photograph: four people paddling kayaks on Lake Nahuel Huapi",
+        src: "/kayak-2.webp",
+        alt: "Real camp photograph: a group kayaking on Lake Nahuel Huapi",
         caption: "Kayaking on Lake Nahuel Huapi.",
       },
       {
-        src: "/camp-media/fogata-en-el-bosque.webp",
-        alt: "Real camp photograph: people roasting marshmallows around a campfire",
+        src: "/fogata.webp",
+        alt: "Real camp photograph: a close-up of a campfire with flames and sparks rising at night",
         caption: "The campfire at the end of the day.",
       },
     ],
@@ -278,8 +278,8 @@ const es: FamiliasCopy = {
     titleLines: ["Confianza antes de partir"],
     lead: "Una guía concreta para organizar la llegada, la salud, la seguridad, la convivencia y el equipaje de cada participante.",
     image: {
-      src: "/camp-media/grupo-caminando.webp",
-      alt: "Fotografía real del campamento: grupo caminando con mochilas por un sendero de bosque",
+      src: "/caminata.webp",
+      alt: "Fotografía real del campamento: grupo detenido en un sendero de bosque con vista al lago",
     },
     photos: [
       {
@@ -288,13 +288,13 @@ const es: FamiliasCopy = {
         caption: "Un juego al aire libre con las montañas de fondo.",
       },
       {
-        src: "/camp-media/kayak-en-el-lago.webp",
-        alt: "Fotografía real del campamento: cuatro personas remando en kayaks sobre el lago Nahuel Huapi",
+        src: "/kayak-2.webp",
+        alt: "Fotografía real del campamento: grupo en kayaks sobre el lago Nahuel Huapi",
         caption: "Kayak sobre el lago Nahuel Huapi.",
       },
       {
-        src: "/camp-media/fogata-en-el-bosque.webp",
-        alt: "Fotografía real del campamento: personas tostando marshmallows alrededor de una fogata",
+        src: "/fogata.webp",
+        alt: "Fotografía real del campamento: primer plano de una fogata con llamas y chispas ascendiendo de noche",
         caption: "La fogata al final del día.",
       },
     ],

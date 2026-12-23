@@ -31,10 +31,10 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "/camp-media/senderismo-con-villa-al-fondo.webp",
+        url: "/sendero.webp",
         width: 1200,
         height: 630,
-        alt: "Fotografía real del campamento: grupo en un sendero con Villa La Angostura al fondo",
+        alt: "Fotografía real del campamento: grupo en un sendero sobre el lago",
       },
     ],
   },
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/camp-media/senderismo-con-villa-al-fondo.webp"],
+    images: ["/sendero.webp"],
   },
 };
 
@@ -50,7 +50,7 @@ const activities = [
   {
     title: "Kayak",
     description: "Una experiencia sobre el agua para compartir el día con trabajo en equipo y atención a la seguridad.",
-    src: "/camp-media/kayak-en-el-lago.webp",
+    src: "/kayak-2.webp",
     alt: "Fotografía real del campamento: grupo en kayaks sobre el lago con montañas de fondo",
     kind: "photo",
     sizes: "(max-width: 767px) 100vw, 34vw",
@@ -58,8 +58,8 @@ const activities = [
   {
     title: "Trekking",
     description: "Caminatas y observaciones del bosque en contacto con el entorno natural.",
-    src: "/camp-media/senderismo-con-villa-al-fondo.webp",
-    alt: "Fotografía real del campamento: grupo en un sendero con Villa La Angostura al fondo",
+    src: "/sendero.webp",
+    alt: "Fotografía real del campamento: grupo en un sendero sobre el lago",
     kind: "photo",
     sizes: "(max-width: 767px) 100vw, 34vw",
   },
@@ -76,8 +76,8 @@ const activities = [
     title: "Convivencia y naturaleza",
     description:
       "Tiempo para compartir experiencias, explorar el entorno natural y construir vínculos con el grupo.",
-    src: "/camp-media/fogata-en-el-bosque.webp",
-    alt: "Fotografía real del campamento: fogata con marshmallows en el bosque",
+    src: "/fogata.webp",
+    alt: "Fotografía real del campamento: primer plano de una fogata con llamas y chispas ascendiendo de noche",
     kind: "photo",
     sizes: "(max-width: 767px) 100vw, 34vw",
   },
@@ -124,8 +124,8 @@ export default function ItinerarioYActividadesPage() {
           eyebrow="Aventura al aire libre"
           title="Actividades en Patagonia"
           description="Kayak, trekking y encuentros con productores locales conectan movimiento, equipo, inglés y conocimiento del territorio."
-          image="/camp-media/senderismo-con-villa-al-fondo.webp"
-          imageAlt="Fotografía real del campamento: grupo en un sendero con Villa La Angostura al fondo"
+          image="/sendero.webp"
+          imageAlt="Fotografía real del campamento: grupo en un sendero sobre el lago"
         >
           <Button href="/seguridad-y-coordinacion" size="lg">
             Conocer la coordinación <ArrowRight className="size-4" />

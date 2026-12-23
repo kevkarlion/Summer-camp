@@ -97,8 +97,8 @@ const en: ContactoCopy = {
     lead: "The team, the territory and the shared experience that make a week in Villa La Angostura possible.",
     photos: [
       {
-        src: "/camp-media/grupo-caminando.webp",
-        alt: "Real camp photograph: a group walking with backpacks along a forest trail",
+        src: "/caminata.webp",
+        alt: "Real camp photograph: a group pausing on a forest path overlooking the lake",
         caption: "The group in the mountains",
       },
       {
@@ -107,7 +107,7 @@ const en: ContactoCopy = {
         caption: "Encounters with the territory",
       },
       {
-        src: "/camp-media/kayak-en-el-lago.webp",
+        src: "/kayak-2.webp",
         alt: "Real camp photograph: a group kayaking on the lake with mountains behind",
         caption: "The water as a classroom",
       },
@@ -188,8 +188,8 @@ const es: ContactoCopy = {
     lead: "El equipo, el territorio y la convivencia que hacen posible una semana en Villa La Angostura.",
     photos: [
       {
-        src: "/camp-media/grupo-caminando.webp",
-        alt: "Fotografía real del campamento: grupo caminando con mochilas por un sendero de bosque",
+        src: "/caminata.webp",
+        alt: "Fotografía real del campamento: grupo detenido en un sendero de bosque con vista al lago",
         caption: "El grupo en la montaña",
       },
       {
@@ -198,7 +198,7 @@ const es: ContactoCopy = {
         caption: "Encuentros con el territorio",
       },
       {
-        src: "/camp-media/kayak-en-el-lago.webp",
+        src: "/kayak-2.webp",
         alt: "Fotografía real del campamento: grupo en kayaks sobre el lago con montañas de fondo",
         caption: "El agua como aula",
       },
