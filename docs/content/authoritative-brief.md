@@ -17,6 +17,13 @@ Patagonia Summer Camp combines nature, local knowledge, outdoor activities, Engl
 - English is integrated into daily life, activities, conversations, and short participatory English sessions each morning.
 - The goal is to build autonomy, confidence, teamwork, and willingness to communicate.
 
+## Price and inclusions
+
+- Price: USD 1,240 per participant for the complete programme, from Saturday 4 to Sunday 12 December 2027 (8 nights).
+- Payment methods: to be confirmed.
+- Included: 8 nights at Residencia Inacayal in Villa La Angostura with full board; full-time English immersion with bilingual coordinators; English sessions every morning; a guided kayak outing with equipment and safety gear; sports and arts activities at the residence; coordinators and a nurse on site throughout the camp; insured activities led by qualified providers; and a visit to a local producer.
+- Not included: air travel; travel medical insurance (recommended); transport for occasional short local transfers; additional medical consultations and personal medication; and personal expenses.
+
 ## Philosophy
 
 Growing means exploring, expressing oneself, overcoming challenges, and connecting with others. The program offers a space to discover new possibilities through:
@@ -38,7 +45,7 @@ Knowing a place changes the way people care for it. Patagonia is nature, communi
 - It has a shoreline on Lake Nahuel Huapi and a sports area.
 - Its open spaces combine outdoor activities, rest, and shared experiences in contact with nature.
 - It has a large dining room used for meals and group gatherings.
-- Final room distribution, included services, and other operational details will be communicated with the definitive program.
+- Final room distribution and other operational details will be communicated with the definitive program.
 
 ## Activities
 
@@ -82,6 +89,8 @@ Hernán enjoys CrossFit, yoga, cycling, music production, the mountains, and out
 - Medication must arrive identified and accompanied by clear instructions.
 - The storage, administration, and supervision procedure will be communicated before the camp.
 - Activities will use appropriate providers and professionals whose qualifications, insurance, protocols, and operating conditions are verified.
+- All activities include insurance and are led by qualified providers.
+- Coordinators and a nurse are on site throughout the camp.
 - An emergency procedure covering family communication, access to medical assistance, and the responsibilities of coordinators and providers will be defined before the camp.
 - Families will be contacted as soon as possible when a medical or safety situation requires it.
 - Required medical coverage, insurance scope, and the procedure for medical consultations, accidents, and emergencies will be communicated before travel.
@@ -151,26 +160,24 @@ Recommendations:
 - When: 4–12 December 2027.
 - Where: a residential base in Villa La Angostura, minutes from the center.
 - English level: no fixed level is promised. The recommended level and support for different language levels will be communicated before enrollment.
-- English sessions: short participatory sessions each morning, with English also present throughout activities, conversation, and daily life.
+- English sessions: English is the language used throughout daily life, with a session every morning and real-life use throughout the rest of the day. Bilingual coordinators support each participant according to their level; Spanish remains available for safety, health, and wellbeing matters.
 - Activities: kayak, trekking, visits to local producers, coexistence, and natural exploration.
 - Outdoor experience: not generally required, subject to each activity's specific requirements.
-- Supervision: participants are accompanied by a coordination team; team organization, supervision, and coexistence rules will be provided before enrollment.
+- Supervision: participants are accompanied by a coordination team and a nurse is on site throughout the camp; team organization, supervision, and coexistence rules will be provided before enrollment.
 - Medical incident: emergency procedures, medical assistance measures, insurance conditions, and family communication channels will be communicated before enrollment.
-- Accommodation and meals: residential in Villa La Angostura; room distribution, meals, and included services will be provided with the definitive program.
+- Accommodation and meals: 8 nights at Residencia Inacayal with full board; final room distribution will be provided with the definitive program.
 - Travel: each family arranges and pays for travel to Villa La Angostura; group transfer information will be shared for planning.
 - Regions: open to adolescents from Buenos Aires and other provinces; interprovincial transport is not included.
-- Price: value and enrollment conditions will be communicated to families with included services and additional expenses.
+- Price: USD 1,240 per participant for the complete programme, with payment methods to be confirmed.
 - Interest: families may contact the organization to request the program and information about dates, activities, accommodation, costs, and enrollment.
 
 ## Information still pending
 
 Do not present the following as confirmed:
 
-- Price and payment conditions.
+- Payment methods and instalment conditions.
 - Exact staff-to-participant ratio.
-- Bilingual status of coordinators.
-- 24/7 medical or safety coverage.
-- Exact room assignments and included residence services.
+- Exact room assignments.
 - Final insurance coverage and medical procedure details.
 - Final emergency and device-custody procedures.
 - Group transfer availability and pricing.

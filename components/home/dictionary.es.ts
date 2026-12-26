@@ -116,8 +116,8 @@ export const es: Dictionary = {
           caption: "Salir a caminar por la mañana.",
         },
         {
-          src: "/kayak-2.webp",
-          alt: "Fotografía real del campamento: grupo en kayaks sobre el lago con montañas de fondo",
+          src: "/kayak-web.webp",
+          alt: "Fotografía real del campamento: dos kayaks sobre el lago con montañas de fondo",
           caption: "El lago como aula.",
         },
       ],

@@ -71,9 +71,9 @@ const en: ProgrammeCopy = {
     titleLines: ["Learning by doing"],
     lead: "An immersion methodology turns every activity, conversation and decision into a reason to learn English by doing it in the Patagonia.",
     image: {
-      src: "/caminata.webp",
-      alt: "Real camp photograph: a group pausing on a forest path overlooking the lake",
-      caption: "The group on the trail.",
+      src: "/hero-programa.webp",
+      alt: "Real camp photograph: a group of teenagers reading a map beside the lake with the mountains behind",
+      caption: "Reading the route by the lake.",
     },
     factsLabel: "Main programme details",
     facts: [
@@ -203,9 +203,9 @@ const es: ProgrammeCopy = {
     titleLines: ["Aprender haciendo"],
     lead: "Una metodología de inmersión convierte cada actividad, conversación y decisión en una razón para aprender inglés haciendo en la Patagonia.",
     image: {
-      src: "/caminata.webp",
-      alt: "Fotografía real del campamento: grupo detenido en un sendero de bosque con vista al lago",
-      caption: "El grupo en el sendero.",
+      src: "/hero-programa.webp",
+      alt: "Fotografía real del campamento: grupo de adolescentes leyendo un mapa junto al lago con las montañas de fondo",
+      caption: "Leyendo la ruta junto al lago.",
     },
     factsLabel: "Datos principales del programa",
     facts: [

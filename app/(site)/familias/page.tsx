@@ -51,7 +51,13 @@ const schema = {
   mainEntity: familiasCopy.en.faq.items.map((item) => ({
     "@type": "Question",
     name: item.question,
-    acceptedAnswer: { "@type": "Answer", text: item.answer },
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: [
+        item.answer,
+        ...(item.groups?.map((group) => `${group.title}: ${group.items.join(" ")}`) ?? []),
+      ].join(" "),
+    },
   })),
 };
 

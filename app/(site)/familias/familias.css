@@ -79,6 +79,44 @@
   line-height: 1.62;
 }
 
+.familias-page__answer > p {
+  margin: 0;
+}
+
+.familias-page__answer-group {
+  margin-top: 1.6rem;
+}
+
+.familias-page__answer-group h3 {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-home-display), "Arial Narrow", Arial, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.familias-page__answer-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.familias-page__answer-group li {
+  position: relative;
+  padding: 0.35rem 0 0.35rem 1rem;
+}
+
+.familias-page__answer-group li::before {
+  position: absolute;
+  top: 0.9rem;
+  left: 0;
+  width: 0.45rem;
+  height: 2px;
+  background: var(--home-lake);
+  content: "";
+}
+
 /* Packing: one tonal field with four categories composed side by side. */
 .familias-page__packing {
   display: grid;

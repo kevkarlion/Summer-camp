@@ -1,11 +1,8 @@
 /* Route composition for the canonical about page. */
 .nosotros-page {
+  padding-top: var(--home-header-h);
   background: var(--home-paper);
   color: var(--home-ink);
-}
-
-.nosotros-page {
-  padding-top: var(--home-header-h);
 }
 
 .nosotros-page__hero-title {
@@ -20,90 +17,45 @@
   display: block;
 }
 
-/* The new founder portrait is nearly square. Keep the subject composed rather
+/* The founder portrait is nearly square. Keep the subject composed rather
    than relying on the generic centre crop used by the other page heroes. */
 .nosotros-page__hero-image {
   object-position: 44% 42%;
 }
 
-.nosotros-page__biography p {
-  max-width: 68ch;
-  margin: 0 0 1.15rem;
-  font-size: 1rem;
-  line-height: 1.62;
+.nosotros-page__biography-intro h2 {
+  max-width: 8ch;
+  text-wrap: balance;
 }
 
-.nosotros-page__biography p:last-child {
-  margin-bottom: 0;
+.nosotros-page__biography-context {
+  max-width: 24ch;
+  margin: 1.5rem 0 0;
+  color: var(--home-muted);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.nosotros-page__biography-lead {
+  max-width: 34ch;
+  margin: 0 0 clamp(2rem, 4vw, 3.25rem);
+  font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.nosotros-page__biography-body p {
+  max-width: 62ch;
+  margin: 0 0 1.4rem;
+  font-size: 1rem;
+  line-height: 1.68;
 }
 
 .nosotros-page__biography-body p:last-child {
   margin-bottom: 0;
 }
-
-.nosotros-page__story-reveal {
-  grid-column: 1 / -1;
-  margin-top: clamp(2rem, 5vw, 4rem);
-}
-
-.nosotros-page__story-gallery {
-  display: grid;
-  gap: clamp(1rem, 2vw, 1.5rem);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.nosotros-page__story-band {
-  margin: 0;
-}
-
-.nosotros-page__story-gallery > .nosotros-page__story-band:first-child {
-  grid-column: 1 / -1;
-}
-
-.nosotros-page__story-band figcaption {
-  margin-top: 0.75rem;
-  color: var(--home-muted);
-  font-size: 0.9rem;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.nosotros-page__story-media {
-  position: relative;
-  min-height: clamp(20rem, 42vw, 34rem);
-  overflow: hidden;
-  background: var(--home-paper-deep);
-}
-
-.nosotros-page__hobbies {
-  display: grid;
-  align-items: start;
-  gap: clamp(1.5rem, 4vw, 3rem);
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-}
-
-.nosotros-page__hobbies .site-heading {
-  max-width: 10ch;
-}
-
-.nosotros-page__hobbies .site-body {
-  margin-top: 0;
-}
-
-.nosotros-page__cta {
-  display: grid;
-  align-items: end;
-  gap: clamp(2.5rem, 6vw, 6rem);
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-}
-
-.nosotros-page__cta-action {
-  display: flex;
-  justify-content: flex-start;
-}
-
-/* Desktop editorial spread: a fixed reading axis with the biography held in
-   two report columns. The phone keeps the original single-column flow. */
 
 @media (min-width: 1024px) {
   .nosotros-page__biography-layout {
@@ -120,77 +72,16 @@
   }
 
   .nosotros-page__biography-intro h2 {
-    max-width: 8ch;
-    font-size: clamp(3rem, 4.8vw, 5rem);
-  }
-
-  .nosotros-page__biography-intro .site-section__aside {
-    max-width: 26ch;
-    margin-top: 1.5rem;
+    max-width: 7ch;
+    font-size: clamp(3.5rem, 5.4vw, 5.5rem);
   }
 
   .nosotros-page__biography-copy {
-    grid-column: 5 / 13;
-  }
-
-  .nosotros-page__biography-opening {
-    max-width: 31ch;
-    margin-bottom: clamp(2.25rem, 4vw, 3.5rem) !important;
-    font-size: clamp(1.35rem, 1.8vw, 1.65rem);
-    font-weight: 600;
-    line-height: 1.42;
-    text-wrap: pretty;
-  }
-
-  .nosotros-page__biography-body {
-    display: grid;
-    gap: 0 clamp(2rem, 4vw, 4rem);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-column: 6 / 13;
   }
 
   .nosotros-page__biography-body p {
-    max-width: 43ch;
-    margin-bottom: 1.45rem;
     font-size: 1.02rem;
-    line-height: 1.68;
-  }
-
-  .nosotros-page__story-reveal {
-    margin-top: clamp(4rem, 7vw, 7rem);
-  }
-
-  .nosotros-page__story-gallery {
-    display: grid;
-    gap: 0.75rem;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-
-  .nosotros-page__story-gallery > .nosotros-page__story-band:first-child {
-    grid-column: 1 / 8;
-  }
-
-  .nosotros-page__story-gallery > .nosotros-page__story-band:nth-child(2) {
-    grid-column: 8 / 13;
-  }
-
-  .nosotros-page__story-gallery > .nosotros-page__story-band:nth-child(3) {
-    grid-column: 3 / 13;
-  }
-
-  .nosotros-page__story-gallery > .nosotros-page__story-band:first-child .nosotros-page__story-media {
-    min-height: clamp(30rem, 45vw, 42rem);
-  }
-
-  .nosotros-page__story-gallery > .nosotros-page__story-band:nth-child(2) .nosotros-page__story-media {
-    min-height: clamp(23rem, 31vw, 31rem);
-  }
-
-  .nosotros-page__story-gallery > .nosotros-page__story-band:nth-child(3) .nosotros-page__story-media {
-    min-height: clamp(26rem, 36vw, 36rem);
-  }
-
-  .nosotros-page__story-band figcaption {
-    max-width: 48ch;
   }
 }
 
@@ -212,6 +103,19 @@
     padding-top: 1.25rem;
   }
 
+  .nosotros-page__biography-intro h2 {
+    max-width: 8ch;
+    font-size: clamp(2.75rem, 12vw, 4rem);
+  }
+
+  .nosotros-page__biography-context {
+    margin-top: 1rem;
+  }
+
+  .nosotros-page__biography-lead {
+    margin-top: 2rem;
+  }
+
   .nosotros-page__hero-media-reveal {
     order: -1;
   }
@@ -224,16 +128,6 @@
   .nosotros-page__hero-image {
     object-position: 50% 26%;
   }
-
-  .nosotros-page__cta,
-  .nosotros-page__hobbies,
-  .nosotros-page__story-gallery {
-    grid-template-columns: 1fr;
-  }
-
-  .nosotros-page__story-gallery > .nosotros-page__story-band:first-child {
-    grid-column: auto;
-  }
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
@@ -243,6 +137,25 @@
 
   .nosotros-page__hero-image {
     object-position: 43% 38%;
+  }
+
+  .nosotros-page__biography-layout {
+    display: grid;
+    align-items: start;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .nosotros-page__biography-intro {
+    grid-column: 1 / 5;
+  }
+
+  .nosotros-page__biography-intro h2 {
+    font-size: clamp(3rem, 7vw, 4rem);
+  }
+
+  .nosotros-page__biography-copy {
+    grid-column: 6 / 13;
   }
 }
 

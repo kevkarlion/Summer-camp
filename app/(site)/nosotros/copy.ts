@@ -12,19 +12,8 @@ export type NosotrosCopy = {
   };
   biography: {
     heading: string;
-    aside: string;
-    opening: string;
+    subheading: string;
     paragraphs: string[];
-    photos: { src: string; alt: string; caption: string }[];
-  };
-  hobbies: {
-    heading: string;
-    text: string;
-  };
-  cta: {
-    heading: string;
-    paragraphs: string[];
-    button: string;
   };
 };
 
@@ -32,7 +21,7 @@ const en: NosotrosCopy = {
   meta: {
     title: "Hernán Paulitti | Patagonia Summer Camp 2027",
     description:
-      "The story of Hernán Paulitti, founder of Patagonia Summer Camp: English in Escobar and Bologna, Ireland and England, Lapland at -35 °C and El Chaltén.",
+      "The story behind Patagonia Summer Camp and Hernán Paulitti: English in Escobar and Bologna, study trips to Ireland and England, Lapland at -35 °C and El Chaltén.",
   },
   hero: {
     titleLines: ["From Lapland", "to the Patagonia"],
@@ -43,48 +32,18 @@ const en: NosotrosCopy = {
     },
   },
   biography: {
-    heading: "About me",
-    aside: "It all started with a promise.",
-    opening:
-      "After spending a week camping in El Chaltén, I made myself a promise. I will tell you what it was at the end, because life first took me far away from here.",
+    heading: "The story behind Patagonia Summer Camp",
+    subheading: "About Hernán",
     paragraphs: [
-      "In 2011 I studied English at the Instituto de Formación Docente y Técnica N° 55 in Escobar, Buenos Aires. After teaching English for many years in Argentina, I moved to Bologna, Italy, where I studied Italian at one of the loveliest schools in Bologna, Academia Lingue. Once I had learned the language, I worked with Italian design and agricultural technology companies, teaching English to architects, designers, operators and many other professions. I also organised language learning trips to Ireland and England with adults and teenagers, and I loved how quickly people open up when they travel as a group.",
-      "In northern Italy I worked at several summer camps, in some as a teacher and in others as an activity leader. There I learned what a good camp feels like: the laughter, the friendships that start on the first day, and how teenagers grow when they are far from home in a place where they feel safe. I also learned what a farewell means: long hugs, promises to meet again, and the bright eyes of the people who arrive as strangers and leave as friends.",
-      "Although it was an exciting stage, I still needed a more adventurous approach. So I decided to travel north, to Lapland in Finland, where I began collaborating with Finnish tourism companies. I learned about Finnish culture, its nature and even its food. I guided visitors from all over the world under the northern lights and walked huskies through snowy forests at -35 degrees.",
-      "But something kept calling me: the days of hiking and of enjoying Patagonia, my country.",
-      "And this is the promise. After that week camping in El Chaltén, I promised myself that I would one day return to Patagonia to share something that could help others venture out and get to know other worlds and experiences through language. Patagonia Summer Camp is how I keep that promise.",
-      "This is how Patagonia Summer Camp is born, with the goal of revaluing our place from a different perspective, through friendship, language, respect for what is local and curiosity about nature.",
+      "In 2011, Hernán studied English at the Instituto de Formación Docente y Técnica N° 55 in Escobar, Buenos Aires. He then taught English in Argentina for many years.",
+      "Later, he moved to Bologna, Italy, where he studied Italian at Academya Lingue and worked with Italian design and technology companies, teaching English to architects, designers, operators and other professionals.",
+      "Throughout his journey, he also organised English learning trips for adults and teenagers to Ireland and England, and worked as a teacher and activity leader at summer camps in northern Italy.",
+      "Since then, he has continued developing education and tourism projects in Italy, accompanying adolescents and adults on study trips to Ireland and England. These experiences allow him to combine language teaching with travel, cultural exchange and the discovery of new environments.",
+      "His path also led him to Lapland, Finland, where he collaborates with local tourism companies. There he guides visitors from around the world through northern lights experiences and accompanies husky activities through snowy forests, even at temperatures of -35 °C.",
+      "He also works alongside resorts and companies in Finland's tourism sector, closely familiarising himself with international standards of hospitality, attention to detail and service organisation. His experience in the Nordic environment has also shaped his approach to safety: through planning, prevention, responsibility and a special attention to people's wellbeing.",
+      "In 2015, after spending a week camping in the mountains of El Chaltén, he promised to return to Patagonia and share an experience that would enable others to explore new worlds through language, nature and meeting other cultures.",
+      "This is how Patagonia Summer Camp “Explore Beyond” was born: from the union of his journey through education, travel and tourism, and the desire to create meaningful experiences for new generations.",
     ],
-    photos: [
-      {
-        src: "/caminata.webp",
-        alt: "Real camp photograph: a group pausing on a forest path overlooking the lake",
-        caption: "The group pausing on a forest path.",
-      },
-      {
-        src: "/sendero.webp",
-        alt: "Real camp photograph: a group on a trail above the lake",
-        caption: "A trail above the lake.",
-      },
-      {
-        src: "/camp-media/mirando-el-valle.webp",
-        alt: "Real camp photograph: a participant on fallen trunks looking over Villa La Angostura",
-        caption: "A participant looking over Villa La Angostura from the forest.",
-      },
-    ],
-  },
-  hobbies: {
-    heading: "My hobbies",
-    text: "I like to always be on the move and creating. I do CrossFit and yoga, I ride my bike and I make music. But what I love most is being in the mountains and doing any outdoor activity. There I feel clear, with energy and more like myself, and that is what I want to share with every teenager who joins us.",
-  },
-  cta: {
-    heading: "Aprender haciendo / Learning by doing",
-    paragraphs: [
-      "Everything I lived, from the classroom to the trails, taught me the same thing: a language is learned best when we really need it. That is why, at Patagonia Summer Camp, English is not a subject. It is the way we do things together.",
-      "Living English in real situations, communicating ideas and discovering new perspectives.",
-      "On a trail, on the water or around the table, every teenager will have a real reason to speak, to listen and to make themselves understood.",
-    ],
-    button: "Know our methodology",
   },
 };
 
@@ -92,7 +51,7 @@ const es: NosotrosCopy = {
   meta: {
     title: "Hernán Paulitti | Patagonia Summer Camp 2027",
     description:
-      "La historia de Hernán Paulitti, fundador de Patagonia Summer Camp: inglés en Escobar y Bolonia, Irlanda e Inglaterra, Laponia a -35 °C y El Chaltén.",
+      "La historia detrás de Patagonia Summer Camp y de Hernán Paulitti: inglés en Escobar y Bolonia, viajes de estudio a Irlanda e Inglaterra, Laponia a -35 °C y El Chaltén.",
   },
   hero: {
     titleLines: ["De Laponia", "a la Patagonia"],
@@ -103,48 +62,18 @@ const es: NosotrosCopy = {
     },
   },
   biography: {
-    heading: "Sobre mí",
-    aside: "Todo empezó con una promesa.",
-    opening:
-      "Después de pasar una semana acampando en El Chaltén, me hice una promesa. Te cuento cuál fue al final, porque antes la vida me llevó muy lejos de acá.",
+    heading: "La historia detrás de Patagonia Summer Camp",
+    subheading: "Sobre Hernán",
     paragraphs: [
-      "En 2011 estudié inglés en el Instituto de Formación Docente y Técnica N° 55 de Escobar, Buenos Aires. Después de enseñar inglés durante muchos años en Argentina, me mudé a Bolonia, Italia, donde estudié italiano en una de las escuelas más lindas de Bolonia, Academia Lingue. Luego de aprender el idioma, trabajé con empresas italianas de diseño y tecnología agropecuaria dictando cursos de inglés a arquitectos, diseñadores, operarios, entre muchas otras profesiones. También organicé viajes de aprendizaje de idiomas a Irlanda e Inglaterra, con adultos y adolescentes, y me encantaba ver lo rápido que la gente se abre cuando viaja en grupo.",
-      "En el norte de Italia, trabajé en varios campamentos de verano, en algunos como profe y en otros como activity leader. Ahí aprendí cómo se siente un buen campamento: las risas, las amistades que empiezan el primer día y cómo crecen los adolescentes cuando están lejos de casa en un lugar donde se sienten seguros. Y también aprendí lo que significa una despedida: los abrazos largos, las promesas de volver a verse y esos ojos brillantes de quienes llegaron siendo desconocidos y se van como amigos.",
-      "Aunque fue una etapa emocionante, yo seguía necesitando un enfoque más aventurero. Así que decidí viajar hacia el norte, a Laponia, Finlandia, donde empecé a colaborar con empresas turísticas finlandesas. Aprendí sobre la cultura finlandesa, su naturaleza y hasta su cocina. Guié a turistas de varias partes del mundo bajo las auroras boreales y paseé con huskies a -35 grados en bosques nevados.",
-      "Pero había algo que seguía llamándome: los días de caminatas y de disfrutar la Patagonia, mi país.",
-      "Y esta es la promesa. Después de esa semana acampando en El Chaltén, me prometí que algún día volvería a la Patagonia para compartir algo que pudiera ayudar a otros a aventurarse a conocer otros mundos y experiencias a través del idioma. Patagonia Summer Camp es mi manera de cumplir esa promesa.",
-      "Así nace Patagonia Summer Camp con el objetivo de revalorizar nuestro lugar desde otra mirada, a través de la amistad, el idioma, el respeto por lo local y la curiosidad por la naturaleza.",
+      "En 2011, Hernán estudió inglés en el Instituto de Formación Docente y Técnica N° 55 de Escobar, Buenos Aires. Después enseñó inglés en Argentina durante muchos años.",
+      "Más adelante, se mudó a Bolonia, Italia, donde estudió italiano en Academya Lingue y trabajó con empresas italianas de diseño y tecnología, enseñando inglés a arquitectos, diseñadores, operadores y otros profesionales.",
+      "A lo largo de su recorrido, también organizó viajes de aprendizaje de inglés para adultos y adolescentes a Irlanda e Inglaterra, y trabajó como profesor y responsable de actividades en campamentos de verano en el norte de Italia.",
+      "Desde entonces, continúa desarrollando proyectos de educación y turismo en Italia, acompañando a adolescentes y adultos en viajes de estudio a Irlanda e Inglaterra. Estas experiencias le permiten combinar la enseñanza de idiomas con los viajes, el intercambio cultural y el descubrimiento de nuevos entornos.",
+      "Su camino también lo llevó hasta Laponia, Finlandia, donde colabora con empresas de turismo locales. Allí guía a visitantes de todo el mundo en experiencias para descubrir las auroras boreales y acompaña actividades con huskies a través de bosques nevados, incluso a temperaturas de -35 °C.",
+      "También trabaja junto a resorts y empresas del sector turístico en Finlandia, conociendo de cerca estándares internacionales de hospitalidad, atención al detalle y organización de servicios turísticos. Su experiencia en el entorno nórdico ha influido además en su manera de entender la seguridad: a través de la planificación, la prevención, la responsabilidad y una atención especial al bienestar de las personas.",
+      "En 2015, después de pasar una semana acampando en las montañas de El Chaltén, se prometió volver a la Patagonia y compartir una experiencia que permitiera a otros explorar nuevos mundos a través del idioma, la naturaleza y el encuentro con otras culturas.",
+      "Así nace Patagonia Summer Camp “Explore Beyond”: de la unión entre su recorrido por la educación, los viajes y el turismo, y el deseo de crear experiencias significativas para las nuevas generaciones.",
     ],
-    photos: [
-      {
-        src: "/caminata.webp",
-        alt: "Fotografía real del campamento: grupo detenido en un sendero de bosque con vista al lago",
-        caption: "El grupo detenido en un sendero de bosque.",
-      },
-      {
-        src: "/sendero.webp",
-        alt: "Fotografía real del campamento: grupo en un sendero sobre el lago",
-        caption: "Un sendero sobre el lago.",
-      },
-      {
-        src: "/camp-media/mirando-el-valle.webp",
-        alt: "Fotografía real del campamento: participante sobre troncos caídos mirando Villa La Angostura",
-        caption: "Un participante mira Villa La Angostura desde el bosque.",
-      },
-    ],
-  },
-  hobbies: {
-    heading: "Mis hobbies",
-    text: "Me gusta estar siempre en movimiento y creando. Practico Crossfit y yoga, ando en bicicleta y produzco música. Pero lo que más amo es estar en la montaña y hacer cualquier actividad al aire libre. Ahí me siento claro, con energía y más yo mismo, y es lo que quiero compartir con cada adolescente que se sume.",
-  },
-  cta: {
-    heading: "Aprender haciendo / Learning by doing",
-    paragraphs: [
-      "Todo lo que viví, desde el aula hasta los senderos, me enseñó lo mismo: un idioma se aprende mejor cuando realmente lo necesitamos. Por eso, en Patagonia Summer Camp, el inglés no es una materia. Es la forma de hacer las cosas juntos.",
-      "Vivir el inglés en situaciones reales, comunicar ideas y descubrir nuevas perspectivas.",
-      "En un sendero, sobre el agua o alrededor de la mesa, cada adolescente va a tener una razón real para hablar, escuchar y hacerse entender.",
-    ],
-    button: "Conocer nuestra metodología",
   },
 };
 

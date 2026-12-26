@@ -37,7 +37,7 @@ export const en: Dictionary = {
   },
   home: {
     hero: {
-      titleLines: ["English immersion", "in the Patagonia"],
+      titleLines: ["English immersion", "in Patagonia"],
       subtitle:
         "A residential English immersion camp for teenagers aged 13 to 17, in Villa La Angostura, Patagonia.",
       badges: [
@@ -116,8 +116,8 @@ export const en: Dictionary = {
           caption: "Walking out in the morning.",
         },
         {
-          src: "/kayak-2.webp",
-          alt: "Real camp photograph: a group kayaking on the lake with the mountains behind",
+          src: "/kayak-web.webp",
+          alt: "Real camp photograph: two kayaks on the lake with the mountains behind",
           caption: "The lake as a classroom.",
         },
       ],

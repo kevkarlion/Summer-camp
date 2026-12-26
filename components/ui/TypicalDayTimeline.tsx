@@ -45,8 +45,6 @@ const dayBlocks: DayBlock[] = [
     title: "Despertar",
     description: "Un comienzo tranquilo: camas, mochilas y un poco de estiramiento.",
     icon: Sunrise,
-    src: "/camp-media/grupo-jugando.webp",
-    alt: "Fotografía real del campamento: el grupo en el patio de la residencia",
   },
   {
     time: "8:30",

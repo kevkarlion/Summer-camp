@@ -91,7 +91,19 @@ export function FamiliasView() {
                     <span className="familias-page__question">{item.question}</span>
                     <span className="familias-page__marker" aria-hidden="true" />
                   </summary>
-                  <p className="familias-page__answer">{item.answer}</p>
+                  <div className="familias-page__answer">
+                    <p>{item.answer}</p>
+                    {item.groups?.map((group) => (
+                      <section key={group.title} className="familias-page__answer-group">
+                        <h3>{group.title}</h3>
+                        <ul>
+                          {group.items.map((groupItem) => (
+                            <li key={groupItem}>{groupItem}</li>
+                          ))}
+                        </ul>
+                      </section>
+                    ))}
+                  </div>
                 </details>
               ))}
             </div>

@@ -18,7 +18,7 @@ const en: DayBlock[] = [
   { time: "15:00", period: "Afternoon", title: "Free time", description: "An hour of calm, games, reading and calls home.", src: "/tiempo-libre.webp", alt: "Participants relaxing and talking together by the lake" },
   { time: "16:00", period: "Afternoon", title: "English in action", description: "Real challenges: ordering, orienting and working as a team.", src: "/camp-media/productores-locales.webp", alt: "Real camp photograph: a visit to local producers and their craft" },
   { time: "18:00", period: "Afternoon", title: "Showers", description: "A good shower after a full day outdoors.", src: "/residencia/ala-izquierda.webp", alt: "Aerial view of the residence surrounded by native forest" },
-  { time: "19:30", period: "Evening", title: "Dinner", description: "Everyone together around the table.", src: "/residencia/comedor-2.webp", alt: "The residence dining room set with tables and chairs" },
+  { time: "19:30", period: "Evening", title: "Dinner", description: "Everyone together around the table.", src: "/cena-residencia.webp", alt: "The residence dining room prepared for dinner" },
   { time: "21:00", period: "Evening", title: "Night activity", description: "Stories and games around the fire, and stargazing when the sky is clear.", src: "/fogata-grupal.webp", alt: "The group sitting together around a campfire at night" },
   { time: "22:30", period: "Night", title: "Lights out", description: "Everyone sleeps after a full day. Sweet dreams!", src: "/camp-media/noche-estrellada-cordillera.jpg", alt: "Illustrative photo: the Milky Way over the mountain range at night" },
 ];
@@ -32,7 +32,7 @@ const es: DayBlock[] = [
   { time: "15:00", period: "Tarde", title: "Descanso y tiempo libre", description: "Una hora de calma, juegos, lectura y llamadas a casa.", src: "/tiempo-libre.webp", alt: "Participantes relajándose y conversando juntos junto al lago" },
   { time: "16:00", period: "Tarde", title: "Inglés en acción", description: "Desafíos reales: pedir, orientarse y trabajar en equipo.", src: "/camp-media/productores-locales.webp", alt: "Fotografía real del campamento: visita a productores locales y su oficio" },
   { time: "18:00", period: "Tarde", title: "Duchas", description: "Un buen baño después de un día entero al aire libre.", src: "/residencia/ala-izquierda.webp", alt: "Vista aérea de la residencia rodeada de bosque nativo" },
-  { time: "19:30", period: "Noche", title: "Cena", description: "Todos juntos, alrededor de la mesa.", src: "/residencia/comedor-2.webp", alt: "El comedor de la residencia preparado con mesas y sillas" },
+  { time: "19:30", period: "Noche", title: "Cena", description: "Todos juntos, alrededor de la mesa.", src: "/cena-residencia.webp", alt: "El comedor de la residencia preparado para la cena" },
   { time: "21:00", period: "Noche", title: "Actividad nocturna", description: "Relatos y juegos alrededor del fuego, y observación de estrellas cuando el cielo acompaña.", src: "/fogata-grupal.webp", alt: "El grupo sentado alrededor de una fogata por la noche" },
   { time: "22:30", period: "Noche", title: "A dormir", description: "Todos a dormir después de un día completo. ¡Dulces sueños!", src: "/camp-media/noche-estrellada-cordillera.jpg", alt: "Imagen ilustrativa: la Vía Láctea sobre la cordillera de noche" },
 ];

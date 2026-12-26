@@ -84,7 +84,7 @@ const en: ContactoCopy = {
   },
   body: {
     titleLines: ["Tell us what you need", "to know."],
-    text: "You can ask us about any aspect of the experience. Pending details —such as price, cover, rooms and final organisation— are confirmed before enrolment.",
+    text: "You can ask us about any aspect of the experience. The programme price is USD 1,240 per participant. Details about cover, rooms and final organisation are confirmed before enrolment.",
     facts: [
       "Questions about the English programme and the experiences",
       "Planned dates: 4 to 12 December 2027",
@@ -148,7 +148,7 @@ const en: ContactoCopy = {
       ],
       message: "Message",
       messagePlaceholder: "Tell us what information you need",
-      messageHelp: "Price, cover and logistics details are confirmed before enrolment.",
+      messageHelp: "The programme price is USD 1,240 per participant. Cover and logistics details are confirmed before enrolment.",
     },
     submit: {
       consent: "By sending, you agree that the organisation will use these details only to answer your inquiry.",
@@ -175,7 +175,7 @@ const es: ContactoCopy = {
   },
   body: {
     titleLines: ["Contanos qué necesitás", "saber."],
-    text: "Podés preguntarnos por cualquier aspecto de la experiencia. Los datos pendientes —como precio, cobertura, habitaciones y organización final— se confirman antes de la inscripción.",
+    text: "Podés preguntarnos por cualquier aspecto de la experiencia. El precio del programa es USD 1.240 por participante. Los detalles de cobertura, habitaciones y organización final se confirman antes de la inscripción.",
     facts: [
       "Consultas sobre el programa de inglés y las experiencias",
       "Fechas previstas: 4 al 12 de diciembre de 2027",
@@ -239,7 +239,7 @@ const es: ContactoCopy = {
       ],
       message: "Mensaje",
       messagePlaceholder: "Contanos qué información necesitás",
-      messageHelp: "Los detalles de precio, cobertura y logística se confirman antes de la inscripción.",
+      messageHelp: "El precio del programa es USD 1.240 por participante. Los detalles de cobertura y logística se confirman antes de la inscripción.",
     },
     submit: {
       consent: "Al enviar, aceptás que la organización use estos datos únicamente para responder tu consulta.",

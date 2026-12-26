@@ -17,7 +17,11 @@ export type FamiliasCopy = {
     heading: string;
     lead: string;
     aside: string;
-    items: { question: string; answer: string }[];
+    items: {
+      question: string;
+      answer: string;
+      groups?: { title: string; items: string[] }[];
+    }[];
   };
   packing: {
     heading: string;
@@ -59,8 +63,8 @@ const en: FamiliasCopy = {
     },
     photos: [
       {
-        src: "/camp-media/grupo-jugando.webp",
-        alt: "Real camp photograph: camp participants playing volleyball outdoors",
+        src: "/juegos-montaña.webp",
+        alt: "Real camp photograph: camp participants playing football outdoors with the mountains behind",
         caption: "An outdoor game with the mountains behind.",
       },
       {
@@ -104,9 +108,9 @@ const en: FamiliasCopy = {
           "No fixed level is promised. The recommended level and the support for different levels will be communicated before enrolment.",
       },
       {
-        question: "How is English used?",
+        question: "How does English work at the camp?",
         answer:
-          "Every morning there are short, participatory English sessions. The language is also present in the activities, the conversations and daily life.",
+          "English is the language we live in, from breakfast to bedtime. Every morning there is an English session, and throughout the rest of the day teenagers use English in real-life situations. The coordinators are bilingual, so each teenager receives support according to their level. Spanish is always available for safety, health and wellbeing matters.",
       },
       {
         question: "What activities are included?",
@@ -124,6 +128,11 @@ const en: FamiliasCopy = {
           "Participants are accompanied by a coordination team. The organisation, the supervision and the rules of living together will be provided before enrolment.",
       },
       {
+        question: "How is safety and insurance handled?",
+        answer:
+          "All activities include insurance and are led by qualified providers. Coordinators and a nurse are on site throughout the camp.",
+      },
+      {
         question: "How is a medical incident handled?",
         answer:
           "The emergency procedures, the medical assistance measures, the insurance conditions and the family communication channels will be communicated before enrolment.",
@@ -131,7 +140,7 @@ const en: FamiliasCopy = {
       {
         question: "What are the accommodation and the meals like?",
         answer:
-          "The experience is residential in Villa La Angostura. The room distribution, the meals, the included services and other details will be provided with the definitive programme.",
+          "The programme includes 8 nights at Residencia Inacayal in Villa La Angostura, with full board. The room distribution and other final details will be provided with the definitive programme.",
       },
       {
         question: "Is the travel included?",
@@ -139,9 +148,42 @@ const en: FamiliasCopy = {
           "Each family arranges and pays for its own transport to Villa La Angostura. Transport from other provinces is not included in the programme price.",
       },
       {
-        question: "Which regions can take part and what is the price?",
+        question: "What is the programme price and what does it include?",
         answer:
-          "The programme is open to teenagers from Buenos Aires and other provinces. The value and the enrolment conditions will be communicated to families, with the included services and the additional costs.",
+          "USD 1,240 per participant for the complete programme, from Saturday 4 December to Sunday 12 December 2027 (8 nights).",
+        groups: [
+          {
+            title: "Included",
+            items: [
+              "8 nights at Residencia Inacayal in Villa La Angostura, with full board",
+              "Full-time English immersion, 24 hours a day, with bilingual coordinators",
+              "English sessions every morning (\"Learning by doing\": English used in real-life situations)",
+              "A guided kayak outing on the lake, with equipment and safety gear",
+              "Sports and arts activities at the residence",
+              "Coordinators and a nurse on site throughout the camp",
+              "All activities insured and led by qualified providers",
+              "A visit to a local producer",
+            ],
+          },
+          {
+            title: "Not included",
+            items: [
+              "Air travel",
+              "Travel medical insurance (recommended)",
+              "Transport for occasional short local transfers",
+              "Additional medical consultations and personal medication",
+              "Personal expenses",
+            ],
+          },
+        ],
+      },
+      {
+        question: "Which regions can take part?",
+        answer: "The programme is open to teenagers from Buenos Aires and other provinces.",
+      },
+      {
+        question: "How is payment made?",
+        answer: "Payment methods: to be confirmed.",
       },
       {
         question: "How do I request the programme?",
@@ -283,8 +325,8 @@ const es: FamiliasCopy = {
     },
     photos: [
       {
-        src: "/camp-media/grupo-jugando.webp",
-        alt: "Fotografía real del campamento: participantes jugando al voleibol al aire libre",
+        src: "/juegos-montaña.webp",
+        alt: "Fotografía real del campamento: participantes jugando al fútbol al aire libre con las montañas de fondo",
         caption: "Un juego al aire libre con las montañas de fondo.",
       },
       {
@@ -328,9 +370,9 @@ const es: FamiliasCopy = {
           "No se promete un nivel fijo. El nivel recomendado y el apoyo para distintos niveles se comunicarán antes de la inscripción.",
       },
       {
-        question: "¿Cómo se usa el inglés?",
+        question: "¿Cómo funciona el inglés en el campamento?",
         answer:
-          "Cada mañana hay sesiones breves y participativas de inglés. El idioma también está presente en las actividades, las conversaciones y la vida cotidiana.",
+          "El inglés es el idioma en el que vivimos, desde el desayuno hasta la hora de dormir. Todas las mañanas hay una sesión de inglés, y durante el resto del día los adolescentes usan el inglés en situaciones reales. Los coordinadores son bilingües, por lo que cada adolescente recibe apoyo según su nivel, y el español siempre está disponible para temas de seguridad, salud y bienestar.",
       },
       {
         question: "¿Qué actividades incluye?",
@@ -348,6 +390,11 @@ const es: FamiliasCopy = {
           "Los participantes están acompañados por un equipo de coordinación. La organización, supervisión y reglas de convivencia se proporcionarán antes de la inscripción.",
       },
       {
+        question: "¿Cómo se maneja la seguridad y el seguro?",
+        answer:
+          "Todas las actividades cuentan con seguro y están a cargo de proveedores habilitados. Hay coordinadores y enfermera en el lugar durante todo el campamento.",
+      },
+      {
         question: "¿Cómo se atiende una incidencia médica?",
         answer:
           "Los procedimientos de emergencia, las medidas de asistencia médica, las condiciones del seguro y los canales de comunicación familiar se comunicarán antes de la inscripción.",
@@ -355,7 +402,7 @@ const es: FamiliasCopy = {
       {
         question: "¿Cómo son el alojamiento y las comidas?",
         answer:
-          "La experiencia es residencial en Villa La Angostura. La distribución de habitaciones, las comidas, los servicios incluidos y otros detalles se proporcionarán con el programa definitivo.",
+          "El programa incluye 8 noches en la Residencia Inacayal, en Villa La Angostura, con pensión completa. La distribución de habitaciones y otros detalles finales se proporcionarán con el programa definitivo.",
       },
       {
         question: "¿El viaje está incluido?",
@@ -363,9 +410,42 @@ const es: FamiliasCopy = {
           "Cada familia organiza y paga su transporte a Villa La Angostura. El transporte desde otras provincias no está incluido en el precio del programa.",
       },
       {
-        question: "¿Desde qué regiones se puede participar y cuál es el precio?",
+        question: "¿Cuál es el precio y qué incluye?",
         answer:
-          "El programa está abierto a adolescentes de Buenos Aires y otras provincias. El valor y las condiciones de inscripción se comunicarán a las familias, con los servicios incluidos y los gastos adicionales.",
+          "USD 1.240 por participante por el programa completo, del sábado 4 al domingo 12 de diciembre de 2027 (8 noches).",
+        groups: [
+          {
+            title: "Incluye",
+            items: [
+              "8 noches en la Residencia Inacayal, Villa La Angostura, con pensión completa",
+              "Inmersión total en inglés, las 24 horas, con coordinadores bilingües",
+              "Sesiones de inglés todas las mañanas (\"Aprender haciendo\": el inglés usado en situaciones reales)",
+              "Una salida guiada de kayak en el lago, con equipo y elementos de seguridad",
+              "Actividades deportivas y de arte en la residencia",
+              "Coordinadores y enfermera en el lugar durante el campamento",
+              "Todas las actividades aseguradas, a cargo de proveedores habilitados",
+              "Visita a un productor local de la zona",
+            ],
+          },
+          {
+            title: "No incluye",
+            items: [
+              "Pasajes aereos",
+              "Seguro médico de viaje (recomendado)",
+              "Pasajes para eventuales traslados locales breves",
+              "Consultas médicas adicionales y medicamentos personales",
+              "Gastos personales",
+            ],
+          },
+        ],
+      },
+      {
+        question: "¿Desde qué regiones se puede participar?",
+        answer: "El programa está abierto a adolescentes de Buenos Aires y otras provincias.",
+      },
+      {
+        question: "¿Cómo se paga?",
+        answer: "Métodos de pago: a confirmar.",
       },
       {
         question: "¿Cómo se solicita el programa?",
