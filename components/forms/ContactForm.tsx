@@ -6,12 +6,13 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
-type FieldErrors = Partial<Record<"name" | "email" | "message", string>>;
+type FieldErrors = Partial<Record<"name" | "email" | "interest" | "message", string>>;
 
 type ContactFormCopy = {
   errors: {
     name: string;
     email: string;
+    interest: string;
     message: string;
   };
   success: {
@@ -37,7 +38,10 @@ type ContactFormCopy = {
     consent: string;
     sending: string;
     button: string;
+    error: string;
+    emailFallback: string;
   };
+  contactEmail: string;
 };
 
 const interestValues = [
@@ -62,13 +66,15 @@ export function ContactForm({ copy }: { copy: ContactFormCopy }) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
+    const interest = String(data.get("interest") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
     const nextErrors: FieldErrors = {};
 
@@ -78,21 +84,50 @@ export function ContactForm({ copy }: { copy: ContactFormCopy }) {
     if (!/^\S+@\S+\.\S+$/.test(email)) {
       nextErrors.email = copy.errors.email;
     }
+    if (!interest) {
+      nextErrors.interest = copy.errors.interest;
+    }
     if (message.length < 10) {
       nextErrors.message = copy.errors.message;
     }
 
     setErrors(nextErrors);
+    setSubmitError("");
     if (Object.keys(nextErrors).length > 0) {
+      window.requestAnimationFrame(() => {
+        form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+      });
       return;
     }
 
     setIsSubmitting(true);
-    window.setTimeout(() => {
-      setIsSubmitting(false);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          phone: String(data.get("phone") ?? "").trim(),
+          interest,
+          message,
+          website: String(data.get("website") ?? ""),
+        }),
+      });
+      const result = (await response.json().catch(() => null)) as { ok?: boolean } | null;
+
+      if (!response.ok || !result?.ok) {
+        throw new Error("Contact request failed");
+      }
+
       setIsSubmitted(true);
       form.reset();
-    }, 650);
+    } catch {
+      setSubmitError(copy.submit.error);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   if (isSubmitted) {
@@ -119,6 +154,10 @@ export function ContactForm({ copy }: { copy: ContactFormCopy }) {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="contacto-form p-6 sm:p-9 lg:p-10">
+      <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
+        <label htmlFor="contact-website">Website</label>
+        <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       <div className="grid gap-6 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <label htmlFor="contact-name" className={labelClassName}>
@@ -135,7 +174,7 @@ export function ContactForm({ copy }: { copy: ContactFormCopy }) {
             className={cn(inputClassName, "mt-2", errors.name && "border-[#a3261f]")}
             placeholder={copy.fields.namePlaceholder}
           />
-          {errors.name ? <p id="contact-name-error" className={errorClassName}>{errors.name}</p> : null}
+          {errors.name ? <p id="contact-name-error" className={errorClassName} role="alert">{errors.name}</p> : null}
         </div>
 
         <div>
@@ -154,7 +193,7 @@ export function ContactForm({ copy }: { copy: ContactFormCopy }) {
             className={cn(inputClassName, "mt-2", errors.email && "border-[#a3261f]")}
             placeholder={copy.fields.emailPlaceholder}
           />
-          {errors.email ? <p id="contact-email-error" className={errorClassName}>{errors.email}</p> : null}
+          {errors.email ? <p id="contact-email-error" className={errorClassName} role="alert">{errors.email}</p> : null}
         </div>
 
         <div>
@@ -180,7 +219,10 @@ export function ContactForm({ copy }: { copy: ContactFormCopy }) {
           <select
             id="contact-interest"
             name="interest"
-            className={cn(inputClassName, "mt-2")}
+            required
+            aria-invalid={Boolean(errors.interest)}
+            aria-describedby={errors.interest ? "contact-interest-error" : undefined}
+            className={cn(inputClassName, "mt-2", errors.interest && "border-[#a3261f]")}
             defaultValue=""
           >
             <option value="" disabled>{copy.fields.interestPlaceholder}</option>
@@ -194,6 +236,7 @@ export function ContactForm({ copy }: { copy: ContactFormCopy }) {
               );
             })}
           </select>
+          {errors.interest ? <p id="contact-interest-error" className={errorClassName} role="alert">{errors.interest}</p> : null}
         </div>
 
         <div className="sm:col-span-2">
@@ -211,12 +254,23 @@ export function ContactForm({ copy }: { copy: ContactFormCopy }) {
             placeholder={copy.fields.messagePlaceholder}
           />
           {errors.message ? (
-            <p id="contact-message-error" className={errorClassName}>{errors.message}</p>
+            <p id="contact-message-error" className={errorClassName} role="alert">{errors.message}</p>
           ) : (
             <p id="contact-message-help" className={hintClassName}>{copy.fields.messageHelp}</p>
           )}
         </div>
       </div>
+
+      {submitError ? (
+        <div className="mt-6 rounded-[0.2rem] bg-[#a3261f]/10 px-4 py-3 text-[0.95rem] leading-6 text-[#a3261f]" role="alert">
+          <p>
+            {submitError} {copy.submit.emailFallback}{" "}
+            <a className="font-bold underline underline-offset-2" href={`mailto:${copy.contactEmail}`}>
+              {copy.contactEmail}
+            </a>
+          </p>
+        </div>
+      ) : null}
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-md text-[0.95rem] leading-6 text-[var(--home-muted)]">

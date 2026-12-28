@@ -10,6 +10,7 @@ export type ContactoFormCopy = {
   errors: {
     name: string;
     email: string;
+    interest: string;
     message: string;
   };
   success: {
@@ -35,7 +36,10 @@ export type ContactoFormCopy = {
     consent: string;
     sending: string;
     button: string;
+    error: string;
+    emailFallback: string;
   };
+  contactEmail: string;
 };
 
 export type ContactoCopy = {
@@ -122,11 +126,12 @@ const en: ContactoCopy = {
     errors: {
       name: "Enter the family name.",
       email: "Enter a valid email address.",
+      interest: "Select what you would like to know about.",
       message: "Tell us briefly what information you need.",
     },
     success: {
-      title: "Message prepared",
-      text: "The form has been completed. Sending will be enabled when the real contact channel is connected.",
+      title: "Message sent",
+      text: "Thank you. We received your inquiry and will reply to the email address you provided.",
       button: "Write another message",
     },
     fields: {
@@ -154,7 +159,10 @@ const en: ContactoCopy = {
       consent: "By sending, you agree that the organisation will use these details only to answer your inquiry.",
       sending: "Sending",
       button: "Send inquiry",
+      error: "We could not send your message. Please try again.",
+      emailFallback: "You can also email us at",
     },
+    contactEmail: "patagoniacamp2027@gmail.com",
   },
 };
 
@@ -213,11 +221,12 @@ const es: ContactoCopy = {
     errors: {
       name: "Ingresá el nombre de la familia.",
       email: "Ingresá un correo electrónico válido.",
+      interest: "Elegí sobre qué querés saber.",
       message: "Contanos brevemente qué información necesitás.",
     },
     success: {
-      title: "Mensaje preparado",
-      text: "La interfaz quedó completada. El envío se habilitará cuando se conecte el canal real de contacto.",
+      title: "Mensaje enviado",
+      text: "Gracias. Recibimos tu consulta y vamos a responder al correo que dejaste.",
       button: "Escribir otro mensaje",
     },
     fields: {
@@ -245,7 +254,10 @@ const es: ContactoCopy = {
       consent: "Al enviar, aceptás que la organización use estos datos únicamente para responder tu consulta.",
       sending: "Enviando",
       button: "Enviar consulta",
+      error: "No pudimos enviar tu mensaje. Probá de nuevo.",
+      emailFallback: "También podés escribirnos a",
     },
+    contactEmail: "patagoniacamp2027@gmail.com",
   },
 };
 
