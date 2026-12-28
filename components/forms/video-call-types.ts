@@ -30,16 +30,21 @@ export type AgendaFormCopy = {
     email: string;
     topic: string;
     slot: string;
+    slotUnavailable: string;
   };
   submit: {
     button: string;
     sending: string;
     note: string;
+    error: string;
   };
   success: {
     title: string;
     text: string;
     summaryLabel: string;
+    meetingLinkLabel: string;
+    emailConfirmation: string;
+    emailWarning: string;
     again: string;
   };
 };
@@ -55,4 +60,6 @@ export type SlotsCopy = {
   nextMonth: string;
   available: string;
   reserved: string;
+  loading: string;
+  unavailable: string;
 };

@@ -41,6 +41,66 @@ npm run typecheck  # TypeScript sin emitir
 - `/preguntas-frecuentes`
 - `/guia-familias`
 - `/sobre-nosotros`
+- `/contacto`
+- `/agenda`
+
+## Contacto por correo
+
+El formulario de `/contacto` usa Gmail SMTP mediante `POST /api/contact`. Las variables de configuración son:
+
+```bash
+GMAIL_USER=cuenta@gmail.com
+GMAIL_APP_PASSWORD=app-password-de-16-caracteres
+CONTACT_TO_EMAIL=cuenta-destino@gmail.com
+CONTACT_FROM_NAME="Patagonia Summer Camp 2027"
+```
+
+`CONTACT_TO_EMAIL` es opcional; si se omite, el mensaje se envía a `GMAIL_USER`. `CONTACT_FROM_NAME` también es opcional. La app password de Google requiere verificación en dos pasos y no debe versionarse.
+
+Para desarrollo local, copiá esas variables a `.env.local` (ya está ignorada por Git). Para producción, configuralas como variables de entorno de Vercel:
+
+```bash
+vercel env add GMAIL_USER production
+vercel env add GMAIL_APP_PASSWORD production
+vercel env add CONTACT_TO_EMAIL production
+vercel env add CONTACT_FROM_NAME production
+```
+
+El endpoint público está protegido por una regla WAF de Vercel que limita las solicitudes por IP. Para recrearla:
+
+```bash
+vercel firewall rules add "Contact form rate limit" \
+  --condition '{"type":"path","op":"eq","value":"/api/contact"}' \
+  --action rate_limit \
+  --rate-limit-requests 5 \
+  --rate-limit-window 600 \
+  --rate-limit-keys ip \
+  --rate-limit-action rate_limit \
+  --yes
+vercel firewall publish
+```
+
+## Google Calendar
+
+La agenda de `/agenda` usa una cuenta de servicio de Google Calendar. La cuenta de servicio debe tener permiso para modificar eventos sobre el calendario configurado:
+
+```bash
+GOOGLE_CALENDAR_ID=patagoniacamp2027@gmail.com
+GOOGLE_SERVICE_ACCOUNT_EMAIL=agenda-web@static-concept-519119-e0.iam.gserviceaccount.com
+GOOGLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
+```
+
+`GOOGLE_PRIVATE_KEY` conserva los `\n` escapados; el servidor los restaura con `.replace(/\\n/g, "\n")` antes de firmar el token. La cuenta de servicio debe estar compartida con el calendario con permiso **Make changes to events**. No se usa `calendarList.list()`: la integración apunta directamente a `GOOGLE_CALENDAR_ID`.
+
+La disponibilidad usa `freebusy.query` y la reserva crea un evento con los datos de la familia en el calendario. Los turnos se ofrecen de lunes a viernes, dentro de una ventana móvil de 365 días. Este calendario personal no anuncia tipos de conferencia compatibles (`allowedConferenceSolutionTypes` vacío), por lo que la aplicación no intenta crear un enlace automático de Meet ni invitar asistentes desde la cuenta de servicio —Google exige Domain-Wide Delegation para eso—. El evento queda en el calendario y la aplicación envía por email los datos de la reserva; el equipo comparte el enlace de la videollamada por separado. `sendUpdates=none` evita notificaciones duplicadas. Si el correo falla, la reserva sigue existiendo y la respuesta `emailSent=false` permite mostrar una advertencia honesta. Las variables se configuran en `.env.local` y en Vercel:
+
+```bash
+vercel env add GOOGLE_CALENDAR_ID production
+vercel env add GOOGLE_SERVICE_ACCOUNT_EMAIL production
+vercel env add GOOGLE_PRIVATE_KEY production
+```
+
+Las APIs de calendario también tienen límites WAF por IP: 5 reservas cada 10 minutos y 60 consultas de disponibilidad por minuto.
 
 ## SEO
 

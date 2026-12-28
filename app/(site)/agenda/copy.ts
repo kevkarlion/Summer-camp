@@ -74,6 +74,8 @@ const en: AgendaCopy = {
     nextMonth: "Next month",
     available: "Available",
     reserved: "Reserved",
+    loading: "Checking calendar availability…",
+    unavailable: "Calendar availability is temporarily unavailable. Please try again later.",
   },
   form: {
     fields: {
@@ -101,16 +103,22 @@ const en: AgendaCopy = {
       email: "Check the email address.",
       topic: "Pick a topic.",
       slot: "Pick a day and time before sending.",
+      slotUnavailable: "That slot was just booked. Please choose another time.",
     },
     submit: {
       button: "Request the slot",
-      sending: "Preparing the request…",
-      note: "This is the front end: the request does not travel to a server yet.",
+      sending: "Checking the calendar…",
+      note: "The slot is reserved in Google Calendar.",
+      error: "We could not reserve the slot. Please try again.",
     },
     success: {
-      title: "Slot ready",
-      text: "Your request is assembled on this device. When the form is connected to the server, it leaves with exactly this shape.",
+      title: "Slot booked",
+      text: "Your request is now in Google Calendar.",
       summaryLabel: "Request summary",
+      meetingLinkLabel: "Video call link",
+      emailConfirmation: "We sent the booking details by email. The team will send the call link separately.",
+      emailWarning:
+        "The booking was created, but we could not send the confirmation email. Please email patagoniacamp2027@gmail.com.",
       again: "Pick another slot",
     },
   },
@@ -234,6 +242,8 @@ const es: AgendaCopy = {
     nextMonth: "Mes siguiente",
     available: "Disponible",
     reserved: "Reservado",
+    loading: "Consultando la disponibilidad…",
+    unavailable: "La disponibilidad no se puede consultar en este momento. Probá de nuevo más tarde.",
   },
   form: {
     fields: {
@@ -261,16 +271,22 @@ const es: AgendaCopy = {
       email: "Revisá el email.",
       topic: "Elegí un motivo.",
       slot: "Elegí día y hora antes de enviar.",
+      slotUnavailable: "Ese turno acaba de ser reservado. Elegí otro horario.",
     },
     submit: {
       button: "Pedir el turno",
-      sending: "Preparando el pedido…",
-      note: "Esta es la parte de front: el pedido todavía no viaja a ningún servidor.",
+      sending: "Consultando el calendario…",
+      note: "El turno quedó reservado en Google Calendar.",
+      error: "No pudimos reservar el turno. Probá de nuevo.",
     },
     success: {
-      title: "Turno preparado",
-      text: "Tu pedido quedó armado en este dispositivo. Cuando el formulario se conecte al servidor, se envía con esta misma forma.",
+      title: "Turno reservado",
+      text: "Tu pedido ya está en Google Calendar.",
       summaryLabel: "Resumen del pedido",
+      meetingLinkLabel: "Enlace de la videollamada",
+      emailConfirmation: "Te enviamos los detalles por email. El equipo te enviará el enlace de la videollamada por separado.",
+      emailWarning:
+        "La reserva se creó, pero no pudimos enviar el email de confirmación. Escribinos a patagoniacamp2027@gmail.com.",
       again: "Elegir otro turno",
     },
   },

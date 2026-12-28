@@ -7,6 +7,7 @@ build/
 npm-debug.log*
 .env*
 !.env.example
+.secrets/
 .vercel
 *.tsbuildinfo
 next-env.d.ts

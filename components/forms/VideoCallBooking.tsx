@@ -9,37 +9,22 @@ import {
   Clock,
   LoaderCircle,
 } from "lucide-react";
-import { useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+} from "react";
 
 import type { AgendaFormCopy, SlotsCopy } from "./video-call-types";
+import {
+  getBookingDateBounds,
+  isWeekday,
+  VIDEO_CALL_TIME_SLOTS,
+} from "@/lib/calendar-slots";
 import { cn } from "@/lib/utils";
-
-const TIME_SLOTS = [
-  "17:00",
-  "17:30",
-  "18:00",
-  "18:30",
-  "19:00",
-  "19:30",
-  "20:00",
-  "20:30",
-  "21:00",
-  "21:30",
-  "22:00",
-];
-
-/**
- * The front-end demo needs a real reserved state so the interaction can be
- * understood without a booking service. A production API can replace this
- * map without changing the calendar or its public controls.
- */
-const RESERVED_TIMES_BY_WEEKDAY: Record<number, string[]> = {
-  1: ["18:30"],
-  2: ["17:00", "20:30"],
-  3: ["19:00"],
-  4: ["17:30", "21:30"],
-  5: ["18:00"],
-};
 
 type DayOption = {
   iso: string;
@@ -66,6 +51,8 @@ type RequestSummary = {
   topic: string;
   language: string;
   message: string;
+  meetingLink?: string;
+  emailSent: boolean;
 };
 
 /** The day sheet is read on the client only: the server cannot know the visitor's day. */
@@ -91,16 +78,12 @@ function buildCalendarMonth(month: Date, locale: string): DayOption[] {
   const mondayOffset = (firstDay.getUTCDay() + 6) % 7;
   const gridStart = new Date(firstDay);
   gridStart.setUTCDate(firstDay.getUTCDate() - mondayOffset);
-  const today = new Date();
-  const todayIso = toIso(
-    new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate(), 12)),
-  );
+  const { todayIso, maximumIso } = getBookingDateBounds();
 
   return Array.from({ length: 42 }, (_, index) => {
     const date = new Date(gridStart);
     date.setUTCDate(gridStart.getUTCDate() + index);
     const iso = toIso(date);
-    const weekdayIndex = date.getUTCDay();
 
     return {
       iso,
@@ -110,9 +93,9 @@ function buildCalendarMonth(month: Date, locale: string): DayOption[] {
       isCurrentMonth: date.getUTCMonth() === month.getUTCMonth(),
       isBookable:
         date.getUTCMonth() === month.getUTCMonth() &&
-        weekdayIndex >= 1 &&
-        weekdayIndex <= 5 &&
-        iso >= todayIso,
+        isWeekday(iso) &&
+        iso >= todayIso &&
+        iso <= maximumIso,
     };
   });
 }
@@ -131,6 +114,11 @@ export function VideoCallBooking({
   const [errors, setErrors] = useState<FieldErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [summary, setSummary] = useState<RequestSummary | null>(null);
+  const [submitError, setSubmitError] = useState("");
+  const [busySlots, setBusySlots] = useState<Set<string>>(() => new Set());
+  const [availabilityStatus, setAvailabilityStatus] = useState<"loading" | "ready" | "error">(
+    "loading",
+  );
   const formRef = useRef<HTMLFormElement>(null);
 
   const isClient = useSyncExternalStore(
@@ -138,6 +126,54 @@ export function VideoCallBooking({
     () => true,
     () => false,
   );
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const year = visibleMonth.getUTCFullYear();
+    const month = visibleMonth.getUTCMonth();
+    const start = new Date(Date.UTC(year, month, 1, 12)).toISOString().slice(0, 10);
+    const end = new Date(Date.UTC(year, month + 1, 0, 12)).toISOString().slice(0, 10);
+
+    async function loadAvailability() {
+      try {
+        const response = await fetch(
+          `/api/calendar/availability?start=${encodeURIComponent(start)}&end=${encodeURIComponent(end)}`,
+          { signal: controller.signal },
+        );
+        const result = (await response.json().catch(() => null)) as {
+          ok?: boolean;
+          busySlots?: Array<{ date: string; time: string }>;
+        } | null;
+
+        if (!response.ok || !result?.ok || !result.busySlots) {
+          throw new Error("Calendar availability failed");
+        }
+
+        setBusySlots(new Set(result.busySlots.map((slot) => `${slot.date}T${slot.time}`)));
+        setAvailabilityStatus("ready");
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") {
+          return;
+        }
+
+        setAvailabilityStatus("error");
+      }
+    }
+
+    void loadAvailability();
+
+    return () => controller.abort();
+  }, [visibleMonth]);
+
+  const changeMonth = (offset: number) => {
+    setAvailabilityStatus("loading");
+    setBusySlots(new Set());
+    setSlot(null);
+    setVisibleMonth(
+      (current) =>
+        new Date(Date.UTC(current.getUTCFullYear(), current.getUTCMonth() + offset, 1, 12)),
+    );
+  };
 
   const days = useMemo(
     () => (isClient ? buildCalendarMonth(visibleMonth, locale) : []),
@@ -173,7 +209,7 @@ export function VideoCallBooking({
     ? slotsCopy.chosen.replace("{day}", slot.longLabel).replace("{time}", slot.time)
     : slotsCopy.empty;
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -191,15 +227,56 @@ export function VideoCallBooking({
     if (!slot) nextErrors.slot = copy.errors.slot;
 
     setErrors(nextErrors);
+    setSubmitError("");
     if (Object.keys(nextErrors).length > 0) {
       const firstError = Object.keys(nextErrors)[0];
-      form.querySelector<HTMLElement>(`[data-error="${firstError}"]`)?.focus();
+      document.querySelector<HTMLElement>(`[data-error="${firstError}"]`)?.focus();
       return;
     }
 
     setIsSubmitting(true);
-    window.setTimeout(() => {
-      setIsSubmitting(false);
+
+    try {
+      const response = await fetch("/api/calendar/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          topic,
+          language,
+          message,
+          date: slot?.iso,
+          time: slot?.time,
+          website: String(data.get("website") ?? ""),
+        }),
+      });
+      const result = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+        meetingLink?: string;
+        emailSent?: boolean;
+      } | null;
+
+      if (response.status === 409) {
+        setErrors({ slot: copy.errors.slotUnavailable });
+        setSlot(null);
+        return;
+      }
+
+      if (!response.ok || !result?.ok) {
+        throw new Error("Calendar booking failed");
+      }
+
+      if (slot) {
+        setBusySlots((current) => {
+          const next = new Set(current);
+          next.add(`${slot.iso}T${slot.time}`);
+          return next;
+        });
+      }
+
       setSummary({
         slot: slot ? `${slot.longLabel} · ${slot.time}` : "",
         name,
@@ -208,9 +285,16 @@ export function VideoCallBooking({
         topic,
         language,
         message,
+        meetingLink: result.meetingLink,
+        emailSent: result.emailSent === true,
       });
+      setSlot(null);
       form.reset();
-    }, 650);
+    } catch {
+      setSubmitError(copy.submit.error);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const focusForm = () => {
@@ -220,12 +304,7 @@ export function VideoCallBooking({
     }, 420);
   };
 
-  const selectedWeekday = slot
-    ? new Date(`${slot.iso}T12:00:00Z`).getUTCDay()
-    : null;
-  const reservedTimes = selectedWeekday
-    ? (RESERVED_TIMES_BY_WEEKDAY[selectedWeekday] ?? [])
-    : [];
+  const isSlotBusy = (date: string, time: string) => busySlots.has(`${date}T${time}`);
 
   const slotsPanel = (
     <div className="agenda-slots">
@@ -240,12 +319,7 @@ export function VideoCallBooking({
               type="button"
               className="agenda-calendar__nav-button"
               aria-label={slotsCopy.previousMonth}
-              onClick={() =>
-                setVisibleMonth(
-                  (current) =>
-                    new Date(Date.UTC(current.getUTCFullYear(), current.getUTCMonth() - 1, 1, 12)),
-                )
-              }
+              onClick={() => changeMonth(-1)}
             >
               <ChevronLeft aria-hidden="true" size={18} />
             </button>
@@ -254,12 +328,7 @@ export function VideoCallBooking({
               type="button"
               className="agenda-calendar__nav-button"
               aria-label={slotsCopy.nextMonth}
-              onClick={() =>
-                setVisibleMonth(
-                  (current) =>
-                    new Date(Date.UTC(current.getUTCFullYear(), current.getUTCMonth() + 1, 1, 12)),
-                )
-              }
+              onClick={() => changeMonth(1)}
             >
               <ChevronRight aria-hidden="true" size={18} />
             </button>
@@ -277,6 +346,9 @@ export function VideoCallBooking({
           <div className="agenda-calendar__grid">
             {days.map((day) => {
               const isSelected = slot?.iso === day.iso;
+              const hasOpenSlot = VIDEO_CALL_TIME_SLOTS.some((time) => !isSlotBusy(day.iso, time));
+              const isDisabled =
+                !day.isBookable || availabilityStatus !== "ready" || !hasOpenSlot;
               return (
                 <button
                   key={day.iso}
@@ -284,37 +356,40 @@ export function VideoCallBooking({
                   className={cn(
                     "agenda-calendar__day",
                     !day.isCurrentMonth && "agenda-calendar__day--outside",
-                    !day.isBookable && "agenda-calendar__day--unavailable",
+                    isDisabled && "agenda-calendar__day--unavailable",
                     isSelected && "agenda-calendar__day--selected",
                   )}
                   aria-label={day.longLabel}
                   aria-pressed={isSelected}
-                  aria-disabled={!day.isBookable}
-                  disabled={!day.isBookable}
-                  onClick={() =>
-                    setSlot((current) =>
-                      current?.iso === day.iso
-                        ? current
-                        : {
-                            iso: day.iso,
-                            time:
-                              (current?.time &&
-                              !RESERVED_TIMES_BY_WEEKDAY[
-                                new Date(`${day.iso}T12:00:00Z`).getUTCDay()
-                              ]?.includes(current.time)
-                                ? current.time
-                                : null) ??
-                              TIME_SLOTS.find(
-                                (time) =>
-                                  !RESERVED_TIMES_BY_WEEKDAY[
-                                    new Date(`${day.iso}T12:00:00Z`).getUTCDay()
-                                  ]?.includes(time),
-                              ) ??
-                              TIME_SLOTS[0],
-                            longLabel: day.longLabel,
-                          },
-                    )
-                  }
+                  aria-disabled={isDisabled}
+                  disabled={isDisabled}
+                  onClick={() => {
+                    if (isDisabled) {
+                      return;
+                    }
+
+                    setSlot((current) => {
+                      if (current?.iso === day.iso) {
+                        return current;
+                      }
+
+                      const firstOpenSlot = VIDEO_CALL_TIME_SLOTS.find(
+                        (time) => !isSlotBusy(day.iso, time),
+                      );
+                      if (!firstOpenSlot) {
+                        return current;
+                      }
+
+                      return {
+                        iso: day.iso,
+                        time:
+                          current?.time && !isSlotBusy(day.iso, current.time)
+                            ? current.time
+                            : firstOpenSlot,
+                        longLabel: day.longLabel,
+                      };
+                    });
+                  }}
                 >
                   <span className="agenda-calendar__day-number">{day.dayNumber}</span>
                   <span className="agenda-calendar__day-month">{day.month}</span>
@@ -334,6 +409,18 @@ export function VideoCallBooking({
             {slotsCopy.reserved}
           </span>
         </div>
+        {availabilityStatus !== "ready" ? (
+          <p
+            className={cn(
+              "agenda-slots__availability",
+              availabilityStatus === "error" && "agenda-slots__availability--error",
+            )}
+            role="status"
+            aria-live="polite"
+          >
+            {availabilityStatus === "loading" ? slotsCopy.loading : slotsCopy.unavailable}
+          </p>
+        ) : null}
       </div>
 
       <div className="agenda-slots__group">
@@ -342,10 +429,10 @@ export function VideoCallBooking({
           {slotsCopy.timeLabel}
         </p>
         <div className="agenda-times" role="group" aria-label={slotsCopy.timeLabel}>
-          {TIME_SLOTS.map((time) => {
+          {VIDEO_CALL_TIME_SLOTS.map((time) => {
             const isSelected = slot?.time === time;
-            const isReserved = reservedTimes.includes(time);
-            const isDisabled = !slot || isReserved;
+            const isReserved = slot ? isSlotBusy(slot.iso, time) : false;
+            const isDisabled = !slot || isReserved || availabilityStatus !== "ready";
             return (
               <button
                 key={time}
@@ -381,7 +468,7 @@ export function VideoCallBooking({
         <span className="agenda-slots__zone">{slotsCopy.timezoneNote}</span>
       </p>
       {errors.slot ? (
-        <p className="agenda-field__error" data-error="slot" tabIndex={-1}>
+        <p className="agenda-field__error" data-error="slot" tabIndex={-1} role="alert">
           {errors.slot}
         </p>
       ) : null}
@@ -431,8 +518,25 @@ export function VideoCallBooking({
                 <dd>{summary.message}</dd>
               </div>
             ) : null}
+            {summary.meetingLink ? (
+              <div>
+                <dt>{copy.success.meetingLinkLabel}</dt>
+                <dd>
+                  <a className="agenda-stub__link" href={summary.meetingLink} target="_blank" rel="noreferrer">
+                    {summary.meetingLink}
+                  </a>
+                </dd>
+              </div>
+            ) : null}
           </dl>
           <p className="agenda-stub__note">{copy.submit.note}</p>
+          {summary.emailSent ? (
+            <p className="agenda-stub__note">{copy.success.emailConfirmation}</p>
+          ) : (
+            <p className="agenda-field__error" role="alert">
+              {copy.success.emailWarning}
+            </p>
+          )}
           <button
             type="button"
             className="agenda-stub__again"
@@ -454,6 +558,10 @@ export function VideoCallBooking({
       {slotsPanel}
 
       <form ref={formRef} className="agenda-form" onSubmit={handleSubmit} noValidate>
+        <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
+          <label htmlFor="agenda-website">Website</label>
+          <input id="agenda-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        </div>
         <div className="agenda-field">
           <label className="agenda-field__label" htmlFor="agenda-name">
             {copy.fields.name}
@@ -462,6 +570,8 @@ export function VideoCallBooking({
             id="agenda-name"
             name="name"
             type="text"
+            required
+            data-error="name"
             className="agenda-field__input"
             placeholder={copy.fields.namePlaceholder}
             autoComplete="name"
@@ -483,6 +593,8 @@ export function VideoCallBooking({
             id="agenda-email"
             name="email"
             type="email"
+            required
+            data-error="email"
             className="agenda-field__input"
             placeholder={copy.fields.emailPlaceholder}
             autoComplete="email"
@@ -519,6 +631,8 @@ export function VideoCallBooking({
             <select
               id="agenda-topic"
               name="topic"
+              required
+              data-error="topic"
               className="agenda-field__input agenda-field__select"
               defaultValue=""
               aria-invalid={Boolean(errors.topic)}
@@ -566,6 +680,12 @@ export function VideoCallBooking({
             placeholder={copy.fields.messagePlaceholder}
           />
         </div>
+
+        {submitError ? (
+          <p className="agenda-field__error" role="alert">
+            {submitError}
+          </p>
+        ) : null}
 
         <button type="submit" className="agenda-submit" disabled={isSubmitting}>
           {isSubmitting ? (
