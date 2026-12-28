@@ -115,7 +115,7 @@ const en: FamiliasCopy = {
       {
         question: "What activities are included?",
         answer:
-          "The programme confirms kayak, trekking, visits to local producers, living together and exploring the natural surroundings.",
+          "The programme confirms kayak, trekking, a visit to a local producer, living together and exploring the natural surroundings.",
       },
       {
         question: "Is previous outdoor experience needed?",
@@ -140,12 +140,12 @@ const en: FamiliasCopy = {
       {
         question: "What are the accommodation and the meals like?",
         answer:
-          "The programme includes 8 nights at Residencia Inacayal in Villa La Angostura, with full board. The room distribution and other final details will be provided with the definitive programme.",
+          "The programme includes 8 nights at the residence in Villa La Angostura, with full board. The room distribution and other final details will be provided with the definitive programme.",
       },
       {
         question: "Is the travel included?",
         answer:
-          "Each family arranges and pays for its own transport to Villa La Angostura. Transport from other provinces is not included in the programme price.",
+          "Transport from the Bariloche bus terminal or airport to Villa La Angostura is included. Transport from other provinces is not included in the programme price.",
       },
       {
         question: "What is the programme price and what does it include?",
@@ -156,6 +156,7 @@ const en: FamiliasCopy = {
             title: "Included",
             items: [
               "8 nights at Residencia Inacayal in Villa La Angostura, with full board",
+              "Transport from the Bariloche bus terminal or airport to Villa La Angostura",
               "Full-time English immersion, 24 hours a day, with bilingual coordinators",
               "English sessions every morning (\"Learning by doing\": English used in real-life situations)",
               "A guided kayak outing on the lake, with equipment and safety gear",
@@ -289,7 +290,7 @@ const en: FamiliasCopy = {
         title: "Preparing the trip",
         items: [
           "The coordination team receives participants at the place and time communicated in advance. On arrival, the team organises the luggage, introduces the coordinators and the facilities and explains the coexistence rules.",
-          "Each family arranges and pays for its own transport to Villa La Angostura. The coordination of the return journeys will be communicated before the camp.",
+          "Transport from the Bariloche bus terminal or airport to Villa La Angostura is included. Each family arranges and pays for transport from other provinces. The coordination of the return journeys will be communicated before the camp.",
           "The coordination centralises the updates and the communication channels will be communicated before the experience.",
           "The emergency procedure will cover family communication, access to medical assistance and the responsibilities of coordinators and providers.",
         ],
@@ -377,7 +378,7 @@ const es: FamiliasCopy = {
       {
         question: "¿Qué actividades incluye?",
         answer:
-          "El programa confirma kayak, trekking, visitas a productores locales, convivencia y exploración del entorno natural.",
+          "El programa confirma kayak, trekking, una visita a un productor local, convivencia y exploración del entorno natural.",
       },
       {
         question: "¿Se necesita experiencia outdoor previa?",
@@ -402,12 +403,12 @@ const es: FamiliasCopy = {
       {
         question: "¿Cómo son el alojamiento y las comidas?",
         answer:
-          "El programa incluye 8 noches en la Residencia Inacayal, en Villa La Angostura, con pensión completa. La distribución de habitaciones y otros detalles finales se proporcionarán con el programa definitivo.",
+          "El programa incluye 8 noches en Residencia, en Villa La Angostura, con pensión completa. La distribución de habitaciones y otros detalles finales se proporcionarán con el programa definitivo.",
       },
       {
         question: "¿El viaje está incluido?",
         answer:
-          "Cada familia organiza y paga su transporte a Villa La Angostura. El transporte desde otras provincias no está incluido en el precio del programa.",
+          "El traslado desde la terminal o el aeropuerto de Bariloche hasta Villa La Angostura está incluido. El transporte desde otras provincias no está incluido en el precio del programa.",
       },
       {
         question: "¿Cuál es el precio y qué incluye?",
@@ -418,6 +419,7 @@ const es: FamiliasCopy = {
             title: "Incluye",
             items: [
               "8 noches en la Residencia Inacayal, Villa La Angostura, con pensión completa",
+              "Traslado desde la terminal o el aeropuerto de Bariloche hasta Villa La Angostura",
               "Inmersión total en inglés, las 24 horas, con coordinadores bilingües",
               "Sesiones de inglés todas las mañanas (\"Aprender haciendo\": el inglés usado en situaciones reales)",
               "Una salida guiada de kayak en el lago, con equipo y elementos de seguridad",
@@ -551,7 +553,7 @@ const es: FamiliasCopy = {
         title: "Preparación del viaje",
         items: [
           "La coordinación recibe a los participantes en el lugar y horario que se comuniquen previamente. Al llegar, el equipo organiza el equipaje, presenta a los coordinadores y las instalaciones y explica las reglas de convivencia.",
-          "Cada familia arregla y paga su transporte a Villa La Angostura. La coordinación de los viajes de regreso se comunicará antes del campamento.",
+          "El traslado desde la terminal o el aeropuerto de Bariloche hasta Villa La Angostura está incluido. Cada familia arregla y paga su transporte desde otras provincias. La coordinación de los viajes de regreso se comunicará antes del campamento.",
           "La coordinación centraliza las novedades y los canales de comunicación se comunicarán antes de la experiencia.",
           "El procedimiento de emergencia cubrirá la comunicación familiar, el acceso a asistencia médica y las responsabilidades de coordinadores y proveedores.",
         ],

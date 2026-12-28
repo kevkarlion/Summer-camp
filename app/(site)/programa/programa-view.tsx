@@ -168,34 +168,28 @@ export function ProgramaView() {
       </section>
 
       <section className="site-section site-section--lake" aria-labelledby="programa-band-title">
-        <div className="site-wrap">
-          <Reveal>
-            <div className="site-section__intro site-section__intro--wide">
-              <div>
-                <h2 id="programa-band-title" className="site-heading site-heading--light">
-                  {copy.band.heading}
-                </h2>
-                <p className="site-lead site-lead--light">{copy.band.lead}</p>
-              </div>
+        <div className="site-wrap programa-page__band-layout">
+          <Reveal className="programa-page__band-intro">
+            <div>
+              <h2 id="programa-band-title" className="site-heading site-heading--light">
+                {copy.band.heading}
+              </h2>
+              <p className="site-lead site-lead--light">{copy.band.lead}</p>
             </div>
           </Reveal>
-          <Reveal>
-            <div className="programa-page__band">
-              {copy.band.photos.map((photo) => (
-                <figure key={photo.src} className="programa-page__band-item">
-                  <div className="programa-page__band-media">
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      fill
-                      sizes="(max-width: 767px) 100vw, 50vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <figcaption>{photo.caption}</figcaption>
-                </figure>
-              ))}
-            </div>
+          <Reveal className="programa-page__band-media-reveal" delay={0.08}>
+            <figure className="programa-page__band-media">
+              <div className="programa-page__band-media-frame">
+                <Image
+                  src={copy.band.photo.src}
+                  alt={copy.band.photo.alt}
+                  fill
+                  sizes="(max-width: 899px) 100vw, 42vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption>{copy.band.photo.caption}</figcaption>
+            </figure>
           </Reveal>
         </div>
       </section>

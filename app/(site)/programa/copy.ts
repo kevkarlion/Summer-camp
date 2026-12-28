@@ -47,7 +47,7 @@ export type ProgrammeCopy = {
   band: {
     heading: string;
     lead: string;
-    photos: ProgrammePhoto[];
+    photo: ProgrammePhoto;
   };
   day: {
     heading: string;
@@ -168,18 +168,11 @@ const en: ProgrammeCopy = {
   band: {
     heading: "The evening belongs to the group.",
     lead: "The camp day ends where the forest begins: star gazing, stories and games around the fire.",
-    photos: [
-      {
-        src: "/fogata.webp",
-        alt: "Real camp photograph: a close-up of a campfire with flames and sparks rising at night",
-        caption: "The big campfire is the last night.",
-      },
-      {
-        src: "/camp-media/mirando-el-valle.webp",
-        alt: "Real camp photograph: a teenager on a fallen log looking at the valley",
-        caption: "A pause to look at the valley.",
-      },
-    ],
+    photo: {
+      src: "/fogata.webp",
+      alt: "Real camp photograph: a close-up of a campfire with flames and sparks rising at night",
+      caption: "The big campfire is the last night.",
+    },
   },
   day: {
     heading: "A typical day",
@@ -300,18 +293,11 @@ const es: ProgrammeCopy = {
   band: {
     heading: "La noche es del grupo.",
     lead: "El día de campamento termina donde empieza el bosque: observación de estrellas, relatos y juegos alrededor del fuego.",
-    photos: [
-      {
-        src: "/fogata.webp",
-        alt: "Fotografía real del campamento: primer plano de una fogata con llamas y chispas ascendiendo de noche",
-        caption: "La gran fogata es la última noche.",
-      },
-      {
-        src: "/camp-media/mirando-el-valle.webp",
-        alt: "Fotografía real del campamento: adolescente sobre un tronco caído contemplando el valle",
-        caption: "Una pausa para mirar el valle.",
-      },
-    ],
+    photo: {
+      src: "/fogata.webp",
+      alt: "Fotografía real del campamento: primer plano de una fogata con llamas y chispas ascendiendo de noche",
+      caption: "La gran fogata es la última noche.",
+    },
   },
   day: {
     heading: "Un día típico",

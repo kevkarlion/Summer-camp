@@ -194,25 +194,42 @@
   line-height: 1.4;
 }
 
-/* Band: two photographs of the territory. */
-.programa-page__band {
+/* Band: one portrait campfire held against the evening copy. */
+.programa-page__band-layout {
   display: grid;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(3rem, 7vw, 6rem);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
 }
 
-.programa-page__band-item {
-  margin: 0;
+.programa-page__band-intro {
+  grid-column: 1 / 6;
+}
+
+.programa-page__band-intro .site-lead {
+  max-width: 38ch;
+}
+
+.programa-page__band-media-reveal {
+  grid-column: 7 / 12;
 }
 
 .programa-page__band-media {
+  margin: 0;
+}
+
+.programa-page__band-media-frame {
   position: relative;
-  min-height: 20rem;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   background: var(--home-paper-deep);
 }
 
-.programa-page__band-item figcaption {
+.programa-page__band-media-frame img {
+  object-position: 50% 48%;
+}
+
+.programa-page__band-media figcaption {
   margin-top: 0.85rem;
   color: var(--home-paper-muted);
   font-size: 0.95rem;
@@ -261,6 +278,20 @@
      at the full width of the screen. */
   .programa-page__steps {
     grid-template-columns: 1fr;
+  }
+
+  .programa-page__band-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .programa-page__band-intro,
+  .programa-page__band-media-reveal {
+    grid-column: auto;
+  }
+
+  .programa-page__band-media-reveal {
+    width: min(100%, 38rem);
+    justify-self: center;
   }
 
   .programa-page__activity,
@@ -332,13 +363,8 @@
     grid-template-columns: 1fr;
   }
 
-  .programa-page__band {
-    grid-template-columns: 1fr;
-  }
-
-  .programa-page__band-media {
-    min-height: 0;
-    aspect-ratio: 16 / 9;
+  .programa-page__band-media-frame {
+    aspect-ratio: 4 / 5;
   }
 
   .programa-page__cta-title {

@@ -21,7 +21,7 @@ Patagonia Summer Camp combines nature, local knowledge, outdoor activities, Engl
 
 - Price: USD 1,240 per participant for the complete programme, from Saturday 4 to Sunday 12 December 2027 (8 nights).
 - Payment methods: to be confirmed.
-- Included: 8 nights at Residencia Inacayal in Villa La Angostura with full board; full-time English immersion with bilingual coordinators; English sessions every morning; a guided kayak outing with equipment and safety gear; sports and arts activities at the residence; coordinators and a nurse on site throughout the camp; insured activities led by qualified providers; and a visit to a local producer.
+- Included: 8 nights at Residencia Inacayal in Villa La Angostura with full board; transport from the Bariloche bus terminal or airport to Villa La Angostura; full-time English immersion with bilingual coordinators; English sessions every morning; a guided kayak outing with equipment and safety gear; sports and arts activities at the residence; coordinators and a nurse on site throughout the camp; insured activities led by qualified providers; and a visit to a local producer.
 - Not included: air travel; travel medical insurance (recommended); transport for occasional short local transfers; additional medical consultations and personal medication; and personal expenses.
 
 ## Philosophy
@@ -76,9 +76,8 @@ Hernán enjoys CrossFit, yoga, cycling, music production, the mountains, and out
 
 ## Family logistics
 
-- Each family arranges and pays for transportation to Villa La Angostura.
-- Transportation from other provinces is not included in the program price.
-- If a family contracts group transportation from Bariloche airport, it must provide the required travel information.
+- Transport from the Bariloche bus terminal or airport to Villa La Angostura is included.
+- Transportation from other provinces is not included in the program price; each family arranges and pays for that transport.
 - The coordination team receives participants at a previously communicated place and time, organizes luggage, presents the coordinators and facilities, and explains coexistence rules.
 - Before arrival, families provide guardian contacts, travel information and estimated arrival time, participation and transfer authorizations, and medical, dietary, and emergency contact information.
 - Final pickup and return arrangements will be communicated before the camp.
@@ -161,12 +160,12 @@ Recommendations:
 - Where: a residential base in Villa La Angostura, minutes from the center.
 - English level: no fixed level is promised. The recommended level and support for different language levels will be communicated before enrollment.
 - English sessions: English is the language used throughout daily life, with a session every morning and real-life use throughout the rest of the day. Bilingual coordinators support each participant according to their level; Spanish remains available for safety, health, and wellbeing matters.
-- Activities: kayak, trekking, visits to local producers, coexistence, and natural exploration.
+- Activities: kayak, trekking, a visit to a local producer, coexistence, and natural exploration.
 - Outdoor experience: not generally required, subject to each activity's specific requirements.
 - Supervision: participants are accompanied by a coordination team and a nurse is on site throughout the camp; team organization, supervision, and coexistence rules will be provided before enrollment.
 - Medical incident: emergency procedures, medical assistance measures, insurance conditions, and family communication channels will be communicated before enrollment.
-- Accommodation and meals: 8 nights at Residencia Inacayal with full board; final room distribution will be provided with the definitive program.
-- Travel: each family arranges and pays for travel to Villa La Angostura; group transfer information will be shared for planning.
+- Accommodation and meals: 8 nights at the residence in Villa La Angostura with full board; final room distribution will be provided with the definitive program.
+- Travel: transport from the Bariloche bus terminal or airport to Villa La Angostura is included; transport from other provinces is not included in the programme price.
 - Regions: open to adolescents from Buenos Aires and other provinces; interprovincial transport is not included.
 - Price: USD 1,240 per participant for the complete programme, with payment methods to be confirmed.
 - Interest: families may contact the organization to request the program and information about dates, activities, accommodation, costs, and enrollment.
