@@ -19,10 +19,10 @@ export const en: Dictionary = {
     mobileNavLabel: "Mobile navigation",
   },
   footer: {
-    tagline: "English immersion in the Patagonia for teenagers aged 13 to 17.",
+    tagline: "English immersion in Patagonia for teenagers aged 13 to 17.",
     exploreTitle: "Explore",
     campTitle: "The camp",
-    actionTitle: "Ready for the Patagonia?",
+    actionTitle: "Ready for Patagonia?",
     actionBody: "Ask us about dates, activities, accommodation and how to enrol.",
     actionCta: "Request information",
     facts: [

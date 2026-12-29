@@ -57,8 +57,8 @@ const en: AgendaCopy = {
     primaryCta: "Choose your slot",
     secondaryCta: "See the programme",
     image: {
-      src: "/camp-media/residencia-y-parque.png",
-      alt: "The camp residence in Villa La Angostura with the park and the lenga forest behind it",
+      src: "/residencia/lago.webp",
+      alt: "Aerial view of Lake Nahuel Huapi, the forested shoreline and the Patagonian mountains",
     },
   },
   slots: {
@@ -225,8 +225,8 @@ const es: AgendaCopy = {
     primaryCta: "Elegí tu turno",
     secondaryCta: "Ver el programa",
     image: {
-      src: "/camp-media/residencia-y-parque.png",
-      alt: "La residencia del campamento en Villa La Angostura, con el parque y el bosque de lenga detrás",
+      src: "/residencia/lago.webp",
+      alt: "Vista aérea del lago Nahuel Huapi, la costa boscosa y la cordillera patagónica",
     },
   },
   slots: {

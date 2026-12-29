@@ -69,7 +69,7 @@ const en: ProgrammeCopy = {
   },
   hero: {
     titleLines: ["Learning by doing"],
-    lead: "An immersion methodology turns every activity, conversation and decision into a reason to learn English by doing it in the Patagonia.",
+    lead: "An immersion methodology turns every activity, conversation and decision into a reason to learn English by doing it in Patagonia.",
     image: {
       src: "/hero-programa.webp",
       alt: "Real camp photograph: a group of teenagers reading a map beside the lake with the mountains behind",

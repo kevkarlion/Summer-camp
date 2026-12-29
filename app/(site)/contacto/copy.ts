@@ -82,13 +82,13 @@ const en: ContactoCopy = {
     lead: "Ask us about Patagonia Summer Camp 2027. We will help you understand the programme, the dates and the next steps for your family.",
     cta: "Write to us",
     image: {
-      src: "/hero-villa-la-angostura.webp",
-      alt: "Panoramic view of Villa La Angostura: turquoise lake, native forest and mountains",
+      src: "/residencia/aerea-residencia.webp",
+      alt: "Aerial view of the residence grounds surrounded by native forest, with the mountains behind",
     },
   },
   body: {
     titleLines: ["Tell us what you need", "to know."],
-    text: "You can ask us about any aspect of the experience. The programme price is USD 1,240 per participant. Details about cover, rooms and final organisation are confirmed before enrolment.",
+    text: "You can ask us about any aspect of the experience. Details about cover, rooms and final organisation are confirmed before enrolment.",
     facts: [
       "Questions about the English programme and the experiences",
       "Planned dates: 4 to 12 December 2027",
@@ -153,7 +153,7 @@ const en: ContactoCopy = {
       ],
       message: "Message",
       messagePlaceholder: "Tell us what information you need",
-      messageHelp: "The programme price is USD 1,240 per participant. Cover and logistics details are confirmed before enrolment.",
+      messageHelp: "Cover and logistics details are confirmed before enrolment.",
     },
     submit: {
       consent: "By sending, you agree that the organisation will use these details only to answer your inquiry.",
@@ -177,13 +177,13 @@ const es: ContactoCopy = {
     lead: "Consultanos por Patagonia Summer Camp 2027. Te ayudaremos a entender el programa, las fechas y los próximos pasos para tu familia.",
     cta: "Escribinos",
     image: {
-      src: "/hero-villa-la-angostura.webp",
-      alt: "Vista panorámica de Villa La Angostura: lago turquesa, bosque nativo y montañas",
+      src: "/residencia/aerea-residencia.webp",
+      alt: "Vista aérea de la residencia rodeada de bosque nativo, con las montañas de fondo",
     },
   },
   body: {
     titleLines: ["Contanos qué necesitás", "saber."],
-    text: "Podés preguntarnos por cualquier aspecto de la experiencia. El precio del programa es USD 1.240 por participante. Los detalles de cobertura, habitaciones y organización final se confirman antes de la inscripción.",
+    text: "Podés preguntarnos por cualquier aspecto de la experiencia. Los detalles de cobertura, habitaciones y organización final se confirman antes de la inscripción.",
     facts: [
       "Consultas sobre el programa de inglés y las experiencias",
       "Fechas previstas: 4 al 12 de diciembre de 2027",
@@ -248,7 +248,7 @@ const es: ContactoCopy = {
       ],
       message: "Mensaje",
       messagePlaceholder: "Contanos qué información necesitás",
-      messageHelp: "El precio del programa es USD 1.240 por participante. Los detalles de cobertura y logística se confirman antes de la inscripción.",
+      messageHelp: "Los detalles de cobertura y logística se confirman antes de la inscripción.",
     },
     submit: {
       consent: "Al enviar, aceptás que la organización use estos datos únicamente para responder tu consulta.",

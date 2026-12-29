@@ -16,10 +16,10 @@ export function ContactoView() {
 
   return (
     <main id="main-content" className="contacto-page">
-      <section className="contacto-hero" aria-labelledby="contacto-title">
-        <div className="site-wrap contacto-hero__grid">
-          <div className="contacto-hero__copy">
-            <h1 id="contacto-title" className="site-display contacto-title">
+      <section className="site-hero contacto-page__hero" aria-labelledby="contacto-title">
+        <div className="site-hero__copy">
+          <div className="site-hero__intro">
+            <h1 id="contacto-title" className="site-display contacto-page__hero-title">
               {copy.hero.titleLines.map((line) => (
                 <span key={line}>{line}</span>
               ))}
@@ -29,17 +29,19 @@ export function ContactoView() {
               {copy.hero.cta}
             </a>
           </div>
-          <figure className="contacto-hero__media">
+        </div>
+        <Reveal delay={0.08}>
+          <figure className="site-hero__media">
             <Image
               src={copy.hero.image.src}
               alt={copy.hero.image.alt}
               fill
               priority
-              sizes="(max-width: 959px) 100vw, 46vw"
-              className="object-cover"
+              sizes="(max-width: 767px) 100vw, 54vw"
+              className="site-hero__image"
             />
           </figure>
-        </div>
+        </Reveal>
       </section>
 
       <section className="site-section contacto-body" aria-labelledby="contacto-body-title">
