@@ -385,13 +385,13 @@
   padding-bottom: calc(clamp(1.5rem, 3vw, 2.25rem) + var(--home-safe-bottom));
 }
 
-/* Mobile compositing: elements that animate on scroll get their own layer so
-   the first frame does not stall. Desktop keeps the browser default. */
-@media (max-width: 767px) {
-  .site-reveal {
-    will-change: transform, opacity;
-  }
-}
+/* No `will-change` on the reveals.
+   The animation library already promotes the element to its own layer while
+   the effect runs and drops it when the effect ends. Forcing it from CSS
+   kept every revealed section alive as a GPU layer for the whole visit: a
+   phone ends up with twenty or more full width layers competing for its
+   graphics memory, and the compositor starts dropping frames instead of
+   animating them. */
 
 /* Without scripting the reveal never runs, so its initial state would keep
    the content invisible. Scripting-capable browsers ignore this rule. */
