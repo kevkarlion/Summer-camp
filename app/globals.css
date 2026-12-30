@@ -94,7 +94,10 @@
     position: relative;
     min-height: 100dvh;
     overflow-x: hidden;
-    overscroll-behavior-y: contain;
+    /* No `overscroll-behavior-y: contain` here: with `overflow-x: hidden` the body
+       becomes a scroll container of its own, and containing its overscroll
+       swallows the touch gesture before it reaches the viewport, so the page
+       stops scrolling on phones. The viewport keeps the containment on `html`. */
     background: var(--bg-main);
     color: var(--text-main);
     font-family: Arial, Helvetica, sans-serif;
