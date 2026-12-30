@@ -17,6 +17,7 @@ export type NosotrosCopy = {
   camp: {
     heading: string;
     paragraphs: string[];
+    cta: string;
   };
 };
 
@@ -47,6 +48,7 @@ const en: NosotrosCopy = {
   },
   camp: {
     heading: "The story behind Patagonia Summer Camp",
+    cta: "Request availability",
     paragraphs: [
       "In 2015, after spending a week camping in the mountains of El Chaltén, he promised to return to Patagonia and share an experience that would enable others to explore new worlds through language, nature and meeting other cultures.",
       "This is how Patagonia Summer Camp “Explore Beyond” was born: from the union of his journey through education, travel and tourism, and the desire to create meaningful experiences for new generations.",
@@ -84,6 +86,7 @@ const es: NosotrosCopy = {
   },
   camp: {
     heading: "La historia detrás de Patagonia Summer Camp",
+    cta: "Consultar disponibilidad",
     paragraphs: [
       "En 2015, después de pasar una semana acampando en las montañas de El Chaltén, se prometió volver a la Patagonia y compartir una experiencia que permitiera a otros explorar nuevos mundos a través del idioma, la naturaleza y el encuentro con otras culturas.",
       "Así nace Patagonia Summer Camp “Explore Beyond”: de la unión entre su recorrido por la educación, los viajes y el turismo, y el deseo de crear experiencias significativas para las nuevas generaciones.",

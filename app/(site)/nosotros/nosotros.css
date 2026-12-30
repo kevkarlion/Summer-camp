@@ -56,6 +56,16 @@
   color: var(--home-paper-ink);
 }
 
+/* The story ends with the next step: a parent who just read the founder's
+   path has to find the action inside the page, not five screens down in the
+   footer. */
+.nosotros-page__camp-action {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
 @media (min-width: 1024px) {
   .nosotros-page__biography-layout {
     display: grid;
@@ -108,7 +118,7 @@
   }
 
   .nosotros-page__hero-media-reveal {
-    order: -1;
+    order: 0;
   }
 
   .nosotros-page__hero-media {

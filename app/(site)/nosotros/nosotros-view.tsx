@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 
 import { useLanguage } from "@/components/home/LanguageProvider";
 import { IMAGE_BLUR_DATA_URL } from "@/components/image/placeholder";
@@ -77,6 +78,11 @@ export function NosotrosView() {
               {copy.camp.paragraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 32)}>{paragraph}</p>
               ))}
+              <div className="nosotros-page__camp-action">
+                <Link href="/contacto" className="site-button site-button--paper">
+                  {copy.camp.cta}
+                </Link>
+              </div>
             </div>
           </Reveal>
         </div>
