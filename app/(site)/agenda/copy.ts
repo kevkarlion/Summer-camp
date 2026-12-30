@@ -44,13 +44,13 @@ const en: AgendaCopy = {
   meta: {
     title: "Book your video call | Patagonia Summer Camp 2027",
     description:
-      "Book a 30-minute video call with the Patagonia Summer Camp team: programme, residence, daily life and every question you have.",
+      "Book a 45-minute video call with the Patagonia Summer Camp team: programme, residence, daily life and every question you have.",
   },
   hero: {
     titleLines: ["Book your video call"],
-    lead: "Thirty minutes with the camp team to settle, live, everything you want to know about the programme, the residence and life in the Patagonia.",
+    lead: "Forty-five minutes with the camp team to settle, live, everything you want to know about the programme, the residence and life in the Patagonia.",
     facts: [
-      { value: "30 minutes", note: "A short, concrete call." },
+      { value: "45 minutes", note: "A short, concrete call." },
       { value: "UTC−3", note: "Every slot is Argentina time." },
       { value: "English or Spanish", note: "You choose the language of the call." },
     ],
@@ -63,7 +63,7 @@ const en: AgendaCopy = {
   },
   slots: {
     headingLines: ["Pick a day", "and time"],
-    lead: "Every slot lasts 30 minutes, Monday to Friday, between 17:00 and 22:00. Once you pick one, the team sends the call link by email.",
+    lead: "Every slot lasts 45 minutes, Monday to Friday, between 17:00 and 22:15. Once you pick one, the team sends the call link by email.",
     dayLabel: "Day",
     timeLabel: "Time",
     timezoneNote: "Argentina time (UTC−3)",
@@ -176,7 +176,7 @@ const en: AgendaCopy = {
     items: [
       {
         question: "How long is the video call?",
-        answer: "Thirty minutes. If topics are left, we keep going by email.",
+        answer: "Forty-five minutes. If topics are left, we keep going by email.",
       },
       {
         question: "Which language do we speak?",
@@ -188,7 +188,7 @@ const en: AgendaCopy = {
       },
       {
         question: "Is the call recorded?",
-        answer: "No. It is a thirty-minute conversation.",
+        answer: "No. It is a forty-five-minute conversation.",
       },
       {
         question: "What if that time does not work?",
@@ -212,13 +212,13 @@ const es: AgendaCopy = {
   meta: {
     title: "Agenda tu videollamada | Patagonia Summer Camp 2027",
     description:
-      "Pedí una videollamada de 30 minutos con el equipo de Patagonia Summer Camp 2027: programa, residencia, día a día y todas tus preguntas.",
+      "Pedí una videollamada de 45 minutos con el equipo de Patagonia Summer Camp 2027: programa, residencia, día a día y todas tus preguntas.",
   },
   hero: {
     titleLines: ["Agenda tu videollamada"],
-    lead: "Treinta minutos con el equipo del campamento para resolver, en vivo, todo lo que quieras saber del programa, la residencia y la vida en la Patagonia.",
+    lead: "Cuarenta y cinco minutos con el equipo del campamento para resolver, en vivo, todo lo que quieras saber del programa, la residencia y la vida en la Patagonia.",
     facts: [
-      { value: "30 minutos", note: "Una llamada corta y concreta." },
+      { value: "45 minutos", note: "Una llamada corta y concreta." },
       { value: "UTC−3", note: "Todos los horarios son de Argentina." },
       { value: "Español o inglés", note: "Elegís el idioma de la llamada." },
     ],
@@ -231,7 +231,7 @@ const es: AgendaCopy = {
   },
   slots: {
     headingLines: ["Elegí día", "y hora"],
-    lead: "Los turnos son de 30 minutos, de lunes a viernes, entre las 17:00 y las 22:00. Cuando elijas uno, el equipo te manda el enlace de la videollamada por email.",
+    lead: "Los turnos son de 45 minutos, de lunes a viernes, entre las 17:00 y las 22:15. Cuando elijas uno, el equipo te manda el enlace de la videollamada por email.",
     dayLabel: "Día",
     timeLabel: "Horario",
     timezoneNote: "Horarios de Argentina (UTC−3)",
@@ -344,7 +344,7 @@ const es: AgendaCopy = {
     items: [
       {
         question: "¿Cuánto dura la videollamada?",
-        answer: "Treinta minutos. Si quedan temas, los seguimos por email.",
+        answer: "Cuarenta y cinco minutos. Si quedan temas, los seguimos por email.",
       },
       {
         question: "¿En qué idioma la hacemos?",
@@ -356,7 +356,7 @@ const es: AgendaCopy = {
       },
       {
         question: "¿Se graba la llamada?",
-        answer: "No. Es una conversación de treinta minutos.",
+        answer: "No. Es una conversación de cuarenta y cinco minutos.",
       },
       {
         question: "¿Y si ese horario no me sirve?",

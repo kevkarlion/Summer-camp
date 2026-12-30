@@ -1,19 +1,15 @@
 export const CALENDAR_TIME_ZONE = "America/Argentina/Buenos_Aires";
-export const VIDEO_CALL_DURATION_MINUTES = 30;
+export const VIDEO_CALL_DURATION_MINUTES = 45;
 export const BOOKING_WINDOW_DAYS = 365;
 
 export const VIDEO_CALL_TIME_SLOTS = [
   "17:00",
-  "17:30",
-  "18:00",
+  "17:45",
   "18:30",
-  "19:00",
-  "19:30",
+  "19:15",
   "20:00",
-  "20:30",
-  "21:00",
+  "20:45",
   "21:30",
-  "22:00",
 ] as const;
 
 export type CalendarSlot = {
