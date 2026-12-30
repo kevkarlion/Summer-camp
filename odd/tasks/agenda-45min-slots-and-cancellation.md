@@ -59,3 +59,12 @@ L7 — Evidence (implementer): `npm test` (17 tests), `npm run typecheck`, `npm 
 booking `201` with `emailSent: true`, cancel page shows the booking details, a tampered token
 renders the invalid state, cancelling deletes the event with `emailSent: true`, the page then
 renders "already cancelled" and a second cancellation is idempotent (`cancelled: false`).
+
+L8 — Bug (reported by the user): clicking the cancellation link in the email opened
+"No se puede acceder a este sitio". Cause: the email links were built from `siteConfig.url`, and
+`www.patagoniasummercamp.com` has no DNS, so the link pointed to a domain that does not exist.
+Fix (commit `e593b04`): `resolveSiteOrigin(request)` in `lib/site.ts` sends local bookings to the
+origin that served them and every other host to the configured domain, so a spoofed `Host` cannot
+redirect a family's link. `NEXT_PUBLIC_SITE_URL` was added to the Vercel production environment
+pointing at `https://summer-camp-alpha.vercel.app`, the URL that is actually public today; it
+takes effect on the next deploy and must be switched to the final domain when its DNS exists.
