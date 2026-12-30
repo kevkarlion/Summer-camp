@@ -1001,3 +1001,49 @@
     width: 100%;
   }
 }
+
+/* The cancellation receipt: the confirmation email links to this sheet. */
+
+.agenda-cancel__button {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 1.75rem;
+  padding: 0.85rem 1.15rem;
+  border: 0;
+  border-radius: 0.2rem;
+  background: var(--home-nav-field);
+  color: var(--home-paper-ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+}
+
+.agenda-cancel__button:hover {
+  background: var(--home-nav-field-deep);
+}
+
+.agenda-cancel__button:active {
+  transform: scale(0.98);
+}
+
+.agenda-cancel__button:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.agenda-cancel__state {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.agenda-cancel__state .agenda-stub__title {
+  margin-top: 0;
+}
+
+.agenda-cancel__link {
+  display: inline-block;
+  margin-top: 1.75rem;
+}

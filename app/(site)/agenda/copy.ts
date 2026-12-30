@@ -3,6 +3,28 @@ import type { AgendaFormCopy, AgendaPhoto, SlotsCopy } from "@/components/forms/
 
 export type { AgendaFormCopy, AgendaPhoto } from "@/components/forms/video-call-types";
 
+export type AgendaCancelCopy = {
+  title: string;
+  lead: string;
+  detailsTitle: string;
+  nameLabel: string;
+  emailLabel: string;
+  dateLabel: string;
+  timeLabel: string;
+  timezoneNote: string;
+  cancelCta: string;
+  cancellingCta: string;
+  backToAgenda: string;
+  states: {
+    active: { title: string; text: string };
+    cancelled: { title: string; text: string };
+    alreadyCancelled: { title: string; text: string };
+    expired: { title: string; text: string };
+    invalid: { title: string; text: string };
+    error: { title: string; text: string };
+  };
+};
+
 export type AgendaCopy = {
   meta: {
     title: string;
@@ -21,6 +43,7 @@ export type AgendaCopy = {
     lead: string;
   };
   form: AgendaFormCopy;
+  cancel: AgendaCancelCopy;
   call: {
     headingLines: string[];
     lead: string;
@@ -116,10 +139,50 @@ const en: AgendaCopy = {
       text: "Your request is now in Google Calendar.",
       summaryLabel: "Request summary",
       meetingLinkLabel: "Video call link",
-      emailConfirmation: "We sent the booking details by email. The team will send the call link separately.",
+      emailConfirmation:
+        "We sent the booking details by email. The team will send the call link separately, and you can cancel the slot from that email.",
       emailWarning:
         "The booking was created, but we could not send the confirmation email. Please email patagoniacamp2027@gmail.com.",
       again: "Pick another slot",
+    },
+  },
+  cancel: {
+    title: "Cancel your video call",
+    lead: "This is the booking we sent to your inbox. Check the details and cancel it if you need to.",
+    detailsTitle: "Booking details",
+    nameLabel: "Name",
+    emailLabel: "Email",
+    dateLabel: "Date",
+    timeLabel: "Time",
+    timezoneNote: "Argentina time (UTC−3)",
+    cancelCta: "Cancel booking",
+    cancellingCta: "Cancelling…",
+    backToAgenda: "Book another slot",
+    states: {
+      active: {
+        title: "Ready to cancel",
+        text: "Cancelling frees the slot for another family. We will send you a confirmation email.",
+      },
+      cancelled: {
+        title: "Booking cancelled",
+        text: "We released the slot and sent you a confirmation email. You can book another one whenever you want.",
+      },
+      alreadyCancelled: {
+        title: "This booking is already cancelled",
+        text: "The slot was released before, so there is nothing left to cancel.",
+      },
+      expired: {
+        title: "This link expired",
+        text: "Cancellation links work for a month after the call. Write to us and we release the slot for you.",
+      },
+      invalid: {
+        title: "This link is not valid",
+        text: "The cancellation link is incomplete or was edited. Write to us and we release the slot for you.",
+      },
+      error: {
+        title: "We could not cancel the booking",
+        text: "Something failed on our side and the slot is still reserved. Please try again in a moment.",
+      },
     },
   },
   call: {
@@ -284,10 +347,50 @@ const es: AgendaCopy = {
       text: "Tu pedido ya está en Google Calendar.",
       summaryLabel: "Resumen del pedido",
       meetingLinkLabel: "Enlace de la videollamada",
-      emailConfirmation: "Te enviamos los detalles por email. El equipo te enviará el enlace de la videollamada por separado.",
+      emailConfirmation:
+        "Te enviamos los detalles por email. El equipo te enviará el enlace de la videollamada por separado, y podés cancelar el turno desde ese email.",
       emailWarning:
         "La reserva se creó, pero no pudimos enviar el email de confirmación. Escribinos a patagoniacamp2027@gmail.com.",
       again: "Elegir otro turno",
+    },
+  },
+  cancel: {
+    title: "Cancelar tu videollamada",
+    lead: "Esta es la reserva que te enviamos por email. Revisá los datos y cancelala si la necesitás.",
+    detailsTitle: "Datos de la reserva",
+    nameLabel: "Nombre",
+    emailLabel: "Email",
+    dateLabel: "Fecha",
+    timeLabel: "Horario",
+    timezoneNote: "Horarios de Argentina (UTC−3)",
+    cancelCta: "Cancelar la reserva",
+    cancellingCta: "Cancelando…",
+    backToAgenda: "Pedir otro turno",
+    states: {
+      active: {
+        title: "Todo listo para cancelar",
+        text: "Al cancelar, el turno queda disponible para otra familia. Te mandamos un email de confirmación.",
+      },
+      cancelled: {
+        title: "Reserva cancelada",
+        text: "Liberamos el turno y te mandamos un email de confirmación. Cuando quieras podés pedir otro.",
+      },
+      alreadyCancelled: {
+        title: "Esta reserva ya estaba cancelada",
+        text: "El turno se liberó antes, así que no queda nada por cancelar.",
+      },
+      expired: {
+        title: "Este link venció",
+        text: "Los links de cancelación funcionan hasta un mes después de la llamada. Escribinos y te liberamos el turno.",
+      },
+      invalid: {
+        title: "Este link no es válido",
+        text: "El link de cancelación está incompleto o fue modificado. Escribinos y te liberamos el turno.",
+      },
+      error: {
+        title: "No pudimos cancelar la reserva",
+        text: "Falló algo de nuestro lado y el turno sigue reservado. Probá de nuevo en un momento.",
+      },
     },
   },
   call: {
