@@ -56,9 +56,10 @@ export function SiteHeader() {
         "site-header fixed inset-x-0 top-0 z-50 w-full isolate",
         isOverHero && "site-header--over-hero",
         isScrolled && "site-header--scrolled",
+        isOpen && "site-header--menu-open",
       )}
     >
-      <Container className="flex h-20 items-center justify-between gap-5 xl:gap-8">
+      <Container className="site-header__bar flex h-20 items-center justify-between gap-5 xl:gap-8">
         <BrandLockup ariaLabel={dictionary.nav.primaryLabel} priority variant="header" />
 
         <nav className="hidden min-w-0 flex-1 items-center justify-end gap-1 xl:flex" aria-label={dictionary.nav.primaryNavLabel}>
@@ -104,7 +105,7 @@ export function SiteHeader() {
         {isOpen ? (
           <motion.div
             id="mobile-navigation"
-            className={cn("site-menu", isOverHero && "site-menu--over-hero")}
+            className="site-menu site-menu--floating"
             initial={shouldReduceMotion ? false : { opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={shouldReduceMotion ? undefined : { opacity: 0, y: -12 }}

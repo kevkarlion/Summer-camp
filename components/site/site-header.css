@@ -154,17 +154,29 @@
   margin-top: 1.75rem;
 }
 
-/* The open menu on the Home page: a transparent panel that lets the hero
-   video play through it. The scrim fades out towards the bottom so the
-   footage stays visible while the items keep their contrast. */
+/* The open menu floats over the page: a transparent panel that lets the
+   hero video, or the page behind it, show through. The scrim is strong where
+   the items live and fades out towards the bottom, so the content stays
+   visible while the navigation keeps its contrast. */
 @media (max-width: 1279px) {
-  .site-menu--over-hero {
+  /* The open menu makes the header as tall as the screen, so its own green
+     background would paint behind the transparent panel. The colour moves to
+     the bar and the panel lets the page through. */
+  .site-header--menu-open {
+    background: transparent;
+  }
+
+  .site-header--menu-open .site-header__bar {
+    background: var(--home-nav-field);
+  }
+
+  .site-menu--floating {
     position: relative;
     min-height: calc(100svh - 5rem - var(--home-safe-top));
     background: transparent;
   }
 
-  .site-menu--over-hero::before {
+  .site-menu--floating::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -172,18 +184,19 @@
     pointer-events: none;
     background: linear-gradient(
       to bottom,
-      rgba(7, 12, 22, 0.72) 0%,
-      rgba(7, 12, 22, 0.38) 60%,
-      rgba(7, 12, 22, 0.12) 100%
+      rgba(7, 12, 22, 0.84) 0%,
+      rgba(7, 12, 22, 0.72) 40%,
+      rgba(7, 12, 22, 0.52) 75%,
+      rgba(7, 12, 22, 0.38) 100%
     );
   }
 
-  .site-menu--over-hero > * {
+  .site-menu--floating > * {
     position: relative;
     z-index: 1;
   }
 
-  .site-menu--over-hero .site-menu__link {
+  .site-menu--floating .site-menu__link {
     text-shadow: 0 2px 10px rgba(7, 12, 22, 0.9), 0 1px 2px rgba(7, 12, 22, 0.8);
   }
 }
