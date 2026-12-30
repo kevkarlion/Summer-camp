@@ -77,7 +77,7 @@ export function CancelBookingView({
 
   return (
     <main id="main-content" className="agenda-page">
-      <section className="agenda-desk" aria-labelledby="cancel-title">
+      <section className="agenda-desk agenda-desk--offset" aria-labelledby="cancel-title">
         <div className="site-wrap">
           <div className="agenda-sheet">
             <h1 id="cancel-title" className="site-display agenda-sheet__title">
@@ -134,7 +134,7 @@ export function CancelBookingView({
               <p className="agenda-stub__text">{copy.states[currentState].text}</p>
             </div>
 
-            <Link className="site-text-link agenda-cancel__link" href="/agenda">
+            <Link className="agenda-cancel__link" href="/agenda">
               {copy.backToAgenda}
             </Link>
           </div>
