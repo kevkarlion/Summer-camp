@@ -14,6 +14,10 @@ import { cn } from "@/lib/utils";
 export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  // The menu keeps its floating look while it animates away. Dropping the
+  // state on the click would bring the green header back under the panel that
+  // is still on screen, and the menu would flash green on its way out.
+  const [isMenuVisible, setIsMenuVisible] = useState(false);
   const pathname = usePathname();
   const shouldReduceMotion = useReducedMotion();
   const { dictionary } = useLanguage();
@@ -21,17 +25,22 @@ export function SiteHeader() {
 
   const closeMenu = () => setIsOpen(false);
 
+  const openMenu = () => {
+    setIsMenuVisible(true);
+    setIsOpen(true);
+  };
+
   // The open menu floats over the Home hero video, so the hero copy steps
-  // aside while the menu is open instead of reading through it.
+  // aside while the menu is on screen instead of reading through it.
   useEffect(() => {
-    if (!isOpen) {
+    if (!isMenuVisible) {
       return;
     }
 
     document.body.classList.add("menu-open");
 
     return () => document.body.classList.remove("menu-open");
-  }, [isOpen]);
+  }, [isMenuVisible]);
 
   // The Home hero video runs under the navigation bar on the sizes where the
   // menu collapses. The bar starts transparent and becomes solid as soon as
@@ -56,7 +65,7 @@ export function SiteHeader() {
         "site-header fixed inset-x-0 top-0 z-50 w-full isolate",
         isOverHero && "site-header--over-hero",
         isScrolled && "site-header--scrolled",
-        isOpen && "site-header--menu-open",
+        isMenuVisible && "site-header--menu-open",
       )}
     >
       <Container className="site-header__bar flex h-20 items-center justify-between gap-5 xl:gap-8">
@@ -95,13 +104,13 @@ export function SiteHeader() {
           aria-label={isOpen ? dictionary.nav.closeMenu : dictionary.nav.openMenu}
           aria-expanded={isOpen}
           aria-controls="mobile-navigation"
-          onClick={() => setIsOpen((current) => !current)}
+          onClick={() => (isOpen ? closeMenu() : openMenu())}
         >
           {isOpen ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
         </button>
       </Container>
 
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={() => setIsMenuVisible(false)}>
         {isOpen ? (
           <motion.div
             id="mobile-navigation"

@@ -170,6 +170,11 @@
     background: var(--home-nav-field);
   }
 
+  /* The bar hands the colour back without a jump when the menu goes away. */
+  .site-header__bar {
+    transition: background-color 240ms ease;
+  }
+
   .site-menu--floating {
     position: relative;
     min-height: calc(100svh - 5rem - var(--home-safe-top));
