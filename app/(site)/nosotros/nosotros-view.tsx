@@ -3,6 +3,7 @@
 import Image from "next/image";
 
 import { useLanguage } from "@/components/home/LanguageProvider";
+import { IMAGE_BLUR_DATA_URL } from "@/components/image/placeholder";
 import { Reveal } from "@/components/motion/Reveal";
 
 import { nosotrosCopy } from "./copy";
@@ -32,6 +33,8 @@ export function NosotrosView() {
               alt={copy.hero.image.alt}
               fill
               priority
+              placeholder="blur"
+              blurDataURL={IMAGE_BLUR_DATA_URL}
               sizes="(max-width: 767px) 100vw, 54vw"
               className="site-hero__image nosotros-page__hero-image"
             />

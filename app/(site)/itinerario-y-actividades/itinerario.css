@@ -11,7 +11,6 @@
   position: relative;
   min-height: 26rem;
   overflow: hidden;
-  background: var(--home-paper-deep);
 }
 
 .itinerario-lead__media img {
@@ -36,7 +35,6 @@
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: var(--home-paper-deep);
 }
 
 .itinerario-entry__media img {

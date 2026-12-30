@@ -31,7 +31,7 @@
 .programa-ingles__itinerary-intro { max-width: 58rem; margin-bottom: clamp(3rem, 7vw, 6rem); }
 .programa-ingles__itinerary-intro .programa-ingles__section-copy { max-width: 68ch; }
 .programa-ingles__residence-grid { display: grid; align-items: center; gap: clamp(3rem, 8vw, 8rem); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.programa-ingles__residence-media { position: relative; min-height: 34rem; margin: 0; overflow: hidden; background: var(--home-paper-deep); }
+.programa-ingles__residence-media { position: relative; min-height: 34rem; margin: 0; overflow: hidden; }
 .programa-ingles__cover-image { object-fit: cover; }
 .programa-ingles__residence-copy { max-width: 40rem; }
 .programa-ingles__residence-badge { display: inline-block; margin: 0 0 1.5rem; padding: 0.5rem 0.75rem; border-radius: 0.2rem; background: var(--home-forest); color: var(--home-paper-ink); font-family: Arial, Helvetica, sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0; line-height: 1.4; }
@@ -57,7 +57,7 @@
 .day-timeline__stop { position: relative; z-index: 1; display: flex; grid-column: 1; grid-row: 1; justify-content: center; padding-top: 0.35rem; }
 .day-timeline__dot { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--home-lake); }
 .day-timeline__block { max-width: 42rem; grid-column: 2; grid-row: 1; padding: clamp(1.4rem, 2.6vw, 2rem); will-change: transform, opacity; }
-.day-timeline__media { position: relative; min-height: 14rem; grid-column: 2; grid-row: 2; overflow: hidden; background: var(--home-paper-deep); }
+.day-timeline__media { position: relative; min-height: 14rem; grid-column: 2; grid-row: 2; overflow: hidden; }
 .day-timeline__media img { object-fit: cover; }
 .day-timeline__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.9rem; margin: 0.7rem 0 0; }
 .day-timeline__time { color: var(--home-lake); font-family: Arial, Helvetica, sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.02em; }

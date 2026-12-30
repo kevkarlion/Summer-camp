@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+
+import { IMAGE_BLUR_DATA_URL } from "@/components/image/placeholder";
 import Link from "next/link";
 import { ArrowRight, Backpack, FileText, Footprints, Shirt } from "lucide-react";
 
@@ -39,6 +41,8 @@ export function FamiliasView() {
               src={copy.hero.image.src}
               alt={copy.hero.image.alt}
               fill
+              placeholder="blur"
+              blurDataURL={IMAGE_BLUR_DATA_URL}
               priority
               sizes="(max-width: 767px) 100vw, 54vw"
               className="site-hero__image"
@@ -61,6 +65,8 @@ export function FamiliasView() {
                       src={photo.src}
                       alt={photo.alt}
                       fill
+                      placeholder="blur"
+                      blurDataURL={IMAGE_BLUR_DATA_URL}
                       sizes="(max-width: 767px) 100vw, 44vw"
                       className="object-cover"
                     />

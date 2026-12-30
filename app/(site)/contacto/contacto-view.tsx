@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+
+import { IMAGE_BLUR_DATA_URL } from "@/components/image/placeholder";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -36,6 +38,8 @@ export function ContactoView() {
               src={copy.hero.image.src}
               alt={copy.hero.image.alt}
               fill
+              placeholder="blur"
+              blurDataURL={IMAGE_BLUR_DATA_URL}
               priority
               sizes="(max-width: 767px) 100vw, 54vw"
               className="site-hero__image"
@@ -92,6 +96,8 @@ export function ContactoView() {
                       src={photo.src}
                       alt={photo.alt}
                       fill
+                      placeholder="blur"
+                      blurDataURL={IMAGE_BLUR_DATA_URL}
                       sizes="(max-width: 767px) 100vw, 33vw"
                       className="object-cover"
                     />

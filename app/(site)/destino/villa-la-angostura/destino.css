@@ -13,7 +13,6 @@
 .destino-figure__media {
   position: relative;
   overflow: hidden;
-  background: var(--home-paper-deep);
 }
 
 .destino-figure__media img {

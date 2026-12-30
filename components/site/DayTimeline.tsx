@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+
+import { IMAGE_BLUR_DATA_URL } from "@/components/image/placeholder";
 import { useEffect, useRef } from "react";
 
 import { useLanguage } from "@/components/home/LanguageProvider";
@@ -174,6 +176,8 @@ export function DayTimeline() {
                 src={block.src}
                 alt={block.alt}
                 fill
+                placeholder="blur"
+                blurDataURL={IMAGE_BLUR_DATA_URL}
                 sizes="(max-width: 899px) 100vw, 38vw"
                 className="object-cover"
               />

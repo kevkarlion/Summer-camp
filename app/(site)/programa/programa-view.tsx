@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+
+import { IMAGE_BLUR_DATA_URL } from "@/components/image/placeholder";
 import Link from "next/link";
 import { ArrowRight, Compass, MessageCircle, Users } from "lucide-react";
 
@@ -51,6 +53,8 @@ export function ProgramaView() {
               src={copy.hero.image.src}
               alt={copy.hero.image.alt}
               fill
+              placeholder="blur"
+              blurDataURL={IMAGE_BLUR_DATA_URL}
               priority
               sizes="(max-width: 767px) 100vw, 54vw"
               className="site-hero__image"
@@ -139,6 +143,8 @@ export function ProgramaView() {
                       src={activity.photo.src}
                       alt={activity.photo.alt}
                       fill
+                      placeholder="blur"
+                      blurDataURL={IMAGE_BLUR_DATA_URL}
                       sizes="(max-width: 899px) 100vw, 34vw"
                       className="object-cover"
                     />
@@ -184,6 +190,8 @@ export function ProgramaView() {
                   src={copy.band.photo.src}
                   alt={copy.band.photo.alt}
                   fill
+                  placeholder="blur"
+                  blurDataURL={IMAGE_BLUR_DATA_URL}
                   sizes="(max-width: 899px) 100vw, 42vw"
                   className="object-cover"
                 />
@@ -239,6 +247,8 @@ export function ProgramaView() {
                 : "Real camp photograph: a close-up of a campfire with flames and sparks rising at night"
             }
             fill
+            placeholder="blur"
+            blurDataURL={IMAGE_BLUR_DATA_URL}
             sizes="(max-width: 767px) 100vw, 92vw"
             className="object-cover"
           />

@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+
+import { IMAGE_BLUR_DATA_URL } from "@/components/image/placeholder";
 import Link from "next/link";
 
 import { VideoCallBooking } from "@/components/forms/VideoCallBooking";
@@ -22,6 +24,8 @@ export function AgendaView() {
             src={copy.hero.image.src}
             alt=""
             fill
+            placeholder="blur"
+            blurDataURL={IMAGE_BLUR_DATA_URL}
             priority
             sizes="100vw"
             className="agenda-hero__image"

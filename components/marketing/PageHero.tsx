@@ -1,4 +1,6 @@
 import Image from "next/image";
+
+import { IMAGE_BLUR_DATA_URL } from "@/components/image/placeholder";
 import type { ReactNode } from "react";
 
 const facts = [
@@ -25,6 +27,8 @@ export function PageHero({ eyebrow, title, description, image, imageAlt, childre
           src={image}
           alt={imageAlt}
           fill
+          placeholder="blur"
+          blurDataURL={IMAGE_BLUR_DATA_URL}
           priority
           sizes="100vw"
           className="site-hero__image"

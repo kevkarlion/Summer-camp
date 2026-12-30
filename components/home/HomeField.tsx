@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+
+import { IMAGE_BLUR_DATA_URL } from "@/components/image/placeholder";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -61,6 +63,8 @@ export function HomeField() {
                       src={photo.src}
                       alt={photo.alt}
                       fill
+                      placeholder="blur"
+                      blurDataURL={IMAGE_BLUR_DATA_URL}
                       sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 42vw"
                       className="object-cover"
                     />

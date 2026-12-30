@@ -18,12 +18,8 @@
 }
 
 /* The founder portrait is nearly square. The photo is shown whole on every
-   size, the same way the desktop shows it: the frame keeps the paper field
-   around it instead of cropping the person. */
-.nosotros-page__hero-media {
-  background: var(--home-paper);
-}
-
+   size: the frame takes the ratio of the photograph, so it fills it without
+   a band of colour and without cropping the person. */
 .nosotros-page__hero-image {
   object-fit: contain;
   object-position: center;
@@ -99,7 +95,7 @@
   .nosotros-page__hero-media {
     width: min(100%, 28rem);
     min-height: 0;
-    aspect-ratio: 1;
+    aspect-ratio: 2560 / 2510;
     margin-inline: auto;
   }
 }
@@ -128,7 +124,7 @@
 
   .nosotros-page__hero-media {
     min-height: 0;
-    aspect-ratio: 1;
+    aspect-ratio: 2560 / 2510;
   }
 }
 
@@ -168,7 +164,6 @@
     min-height: calc(100svh - var(--home-header-h));
     aspect-ratio: auto;
     margin-inline: 0;
-    background: var(--home-paper);
   }
 
   .nosotros-page__hero-image {

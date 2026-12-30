@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+
+import { IMAGE_BLUR_DATA_URL } from "@/components/image/placeholder";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -48,6 +50,8 @@ export function ResidenciaView() {
                 src={copy.hero.image.src}
                 alt={copy.hero.image.alt}
                 fill
+                placeholder="blur"
+                blurDataURL={IMAGE_BLUR_DATA_URL}
                 priority
                 sizes="(max-width: 767px) 100vw, 54vw"
                 className="site-hero__image"
@@ -75,6 +79,8 @@ export function ResidenciaView() {
                   src={copy.property.image.src}
                   alt={copy.property.image.alt}
                   fill
+                  placeholder="blur"
+                  blurDataURL={IMAGE_BLUR_DATA_URL}
                   sizes="(max-width: 899px) 100vw, 50vw"
                   className="object-cover"
                 />
@@ -121,6 +127,8 @@ export function ResidenciaView() {
                           src={image.src}
                           alt={image.alt}
                           fill
+                          placeholder="blur"
+                          blurDataURL={IMAGE_BLUR_DATA_URL}
                           sizes="(max-width: 899px) 100vw, (max-width: 1279px) 50vw, 34vw"
                           className="object-cover"
                         />
@@ -168,6 +176,8 @@ export function ResidenciaView() {
                       src={photo.src}
                       alt={photo.alt}
                       fill
+                      placeholder="blur"
+                      blurDataURL={IMAGE_BLUR_DATA_URL}
                       sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
                       className="object-cover"
                     />

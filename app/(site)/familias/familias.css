@@ -257,7 +257,6 @@
   position: relative;
   min-height: clamp(20rem, 34vw, 28rem);
   overflow: hidden;
-  background: var(--home-paper-deep);
 }
 
 .familias-page__photo-band-figure figcaption {
