@@ -21,6 +21,18 @@ export function SiteHeader() {
 
   const closeMenu = () => setIsOpen(false);
 
+  // The open menu floats over the Home hero video, so the hero copy steps
+  // aside while the menu is open instead of reading through it.
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    document.body.classList.add("menu-open");
+
+    return () => document.body.classList.remove("menu-open");
+  }, [isOpen]);
+
   // The Home hero video runs under the navigation bar on the sizes where the
   // menu collapses. The bar starts transparent and becomes solid as soon as
   // the page moves, so the copy never slides under a floating header.
@@ -92,7 +104,7 @@ export function SiteHeader() {
         {isOpen ? (
           <motion.div
             id="mobile-navigation"
-            className="site-menu"
+            className={cn("site-menu", isOverHero && "site-menu--over-hero")}
             initial={shouldReduceMotion ? false : { opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={shouldReduceMotion ? undefined : { opacity: 0, y: -12 }}
