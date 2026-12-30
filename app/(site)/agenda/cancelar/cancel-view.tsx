@@ -1,6 +1,6 @@
 "use client";
 
-import { LoaderCircle } from "lucide-react";
+import { ArrowRight, LoaderCircle } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -136,6 +136,7 @@ export function CancelBookingView({
 
             <Link className="agenda-cancel__link" href="/agenda">
               {copy.backToAgenda}
+              <ArrowRight aria-hidden="true" size={18} strokeWidth={2.5} />
             </Link>
           </div>
         </div>

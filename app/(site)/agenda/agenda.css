@@ -161,9 +161,11 @@
 
 /* The cancellation page opens with the sheet, so it has to clear the fixed
    header itself. The token is the header height (80px) plus the iOS safe
-   area, the same on mobile and on desktop. */
+   area, the same on mobile and on desktop. The sheet starts exactly where
+   the header ends, the way the other paper pages do it, so no band of desk
+   colour shows under the navigation bar. */
 .agenda-desk--offset {
-  padding-top: calc(var(--home-header-h) + clamp(1.5rem, 4vw, 3rem));
+  padding-top: var(--home-header-h);
 }
 
 /* Slots: the printed sheet of available calls. */
@@ -1050,31 +1052,44 @@
   margin-top: 0;
 }
 
+/* The way back to the agenda: a gold trail marker, so the way out of the
+   cancellation sheet reads as a step forward, not as an exit. */
 .agenda-cancel__link {
   display: inline-flex;
-  min-height: 3rem;
+  min-height: 3.25rem;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
   margin-top: 1.75rem;
-  padding: 0.75rem 1.15rem;
-  border: 1px solid var(--home-nav-field);
+  padding: 0.85rem 1.4rem;
+  border: 0;
   border-radius: 0.2rem;
-  background: transparent;
-  color: var(--home-nav-field);
+  background: var(--home-nav-gold);
+  color: var(--home-ink);
   font-size: 0.95rem;
   font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
-  transition: background-color 180ms ease, color 180ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 12px 26px -16px color-mix(in srgb, var(--home-ink) 70%, transparent);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .agenda-cancel__link:hover,
 .agenda-cancel__link:focus-visible {
-  background: var(--home-nav-field);
-  color: var(--home-paper-ink);
+  background: color-mix(in srgb, var(--home-nav-gold) 82%, white);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 30px -16px color-mix(in srgb, var(--home-ink) 75%, transparent);
 }
 
 .agenda-cancel__link:active {
-  transform: scale(0.98);
+  transform: translateY(0);
+}
+
+.agenda-cancel__link svg {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.agenda-cancel__link:hover svg,
+.agenda-cancel__link:focus-visible svg {
+  transform: translateX(3px);
 }
