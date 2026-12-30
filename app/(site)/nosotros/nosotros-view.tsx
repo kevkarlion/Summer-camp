@@ -59,6 +59,28 @@ export function NosotrosView() {
           </Reveal>
         </div>
       </section>
+
+      <section
+        className="site-section site-section--lake nosotros-page__camp"
+        aria-labelledby="nosotros-camp-title"
+      >
+        <div className="site-wrap nosotros-page__biography-layout">
+          <Reveal className="nosotros-page__biography-intro">
+            <div>
+              <h2 id="nosotros-camp-title" className="site-heading">
+                {copy.camp.heading}
+              </h2>
+            </div>
+          </Reveal>
+          <Reveal className="nosotros-page__biography-copy" delay={0.1}>
+            <div className="nosotros-page__biography-body">
+              {copy.camp.paragraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
     </main>
   );
 }

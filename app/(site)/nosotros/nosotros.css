@@ -45,6 +45,17 @@
   margin-bottom: 0;
 }
 
+/* The camp story closes the page on the lake colour, the place the camp
+   lives in. The band needs light text: the ink colour on the lake sits at
+   3.2:1, below the contrast a paragraph of copy needs. */
+.nosotros-page__camp {
+  color: var(--home-paper-ink);
+}
+
+.nosotros-page__camp .nosotros-page__biography-intro h2 {
+  color: var(--home-paper-ink);
+}
+
 @media (min-width: 1024px) {
   .nosotros-page__biography-layout {
     display: grid;
