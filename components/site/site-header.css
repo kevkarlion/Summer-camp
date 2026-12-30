@@ -1,6 +1,61 @@
 /* Header chrome and the mobile menu, in the canonical field-notebook system. */
 .site-header {
   background: var(--home-nav-field);
+  transition: background-color 240ms ease;
+}
+
+/* The Home hero video runs under the navigation bar on the sizes where the
+   menu collapses: the bar starts transparent over the footage, with a scrim
+   that keeps the logo and the menu button legible, and turns solid as soon
+   as the page scrolls so the copy never slides under a floating header. */
+@media (max-width: 1279px) {
+  .site-header--over-hero {
+    background: transparent;
+  }
+
+  .site-header--over-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(7, 12, 22, 0.66) 0%,
+      rgba(7, 12, 22, 0.3) 55%,
+      rgba(7, 12, 22, 0) 100%
+    );
+    transition: opacity 240ms ease;
+  }
+
+  .site-header--scrolled {
+    background: var(--home-nav-field);
+  }
+
+  .site-header--scrolled::before {
+    opacity: 0;
+  }
+
+  /* Over the footage the menu button needs a darker chip of its own. */
+  .site-header--over-hero .site-header__toggle {
+    background: rgba(7, 12, 22, 0.34);
+  }
+
+  .site-header--over-hero .site-header__toggle:hover,
+  .site-header--over-hero .site-header__toggle:focus-visible {
+    background: rgba(7, 12, 22, 0.5);
+  }
+}
+
+/* A visitor who asked for less transparency gets the solid bar. */
+@media (max-width: 1279px) and (prefers-reduced-transparency: reduce) {
+  .site-header--over-hero {
+    background: var(--home-nav-field);
+  }
+
+  .site-header--over-hero::before {
+    opacity: 0;
+  }
 }
 
 .site-header__toggle {

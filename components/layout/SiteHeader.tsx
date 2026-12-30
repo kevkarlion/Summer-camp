@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LanguageSwitcher } from "@/components/home/LanguageSwitcher";
 import { useLanguage } from "@/components/home/LanguageProvider";
 import { BrandLockup } from "@/components/layout/BrandLockup";
@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
   const shouldReduceMotion = useReducedMotion();
   const { dictionary } = useLanguage();
@@ -20,8 +21,31 @@ export function SiteHeader() {
 
   const closeMenu = () => setIsOpen(false);
 
+  // The Home hero video runs under the navigation bar on the sizes where the
+  // menu collapses. The bar starts transparent and becomes solid as soon as
+  // the page moves, so the copy never slides under a floating header.
+  useEffect(() => {
+    const onScroll = () => {
+      const next = window.scrollY > 40;
+      setIsScrolled((current) => (current === next ? current : next));
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const isOverHero = pathname === "/";
+
   return (
-    <header className="site-header fixed inset-x-0 top-0 z-50 w-full isolate bg-nav-field">
+    <header
+      className={cn(
+        "site-header fixed inset-x-0 top-0 z-50 w-full isolate",
+        isOverHero && "site-header--over-hero",
+        isScrolled && "site-header--scrolled",
+      )}
+    >
       <Container className="flex h-20 items-center justify-between gap-5 xl:gap-8">
         <BrandLockup ariaLabel={dictionary.nav.primaryLabel} priority variant="header" />
 
