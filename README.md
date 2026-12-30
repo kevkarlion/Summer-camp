@@ -125,6 +125,21 @@ vercel env add BOOKING_CANCEL_SECRET production
 
 La cuenta de servicio necesita permiso **Make changes to events** sobre el calendario para poder borrar eventos, no solo crearlos. Google devuelve los eventos ya borrados con `status: "cancelled"` en lugar de un `404`, así que la lectura del evento trata ese estado como "la reserva ya no existe".
 
+### A qué URL apuntan los links del email
+
+Los links de los emails (cancelación y agenda) se arman con `resolveSiteOrigin(request)`:
+
+- En desarrollo local mandan al origen que sirvió la reserva (`http://localhost:3000`), así el link funciona sin tocar nada.
+- En cualquier otro caso mandan al dominio configurado en `NEXT_PUBLIC_SITE_URL`. Un `Host` manipulado no puede desviar el link: un host que no sea local siempre cae en el dominio configurado.
+
+`NEXT_PUBLIC_SITE_URL` tiene que apuntar a una URL pública real. Si el dominio final todavía no resuelve DNS, usá la URL de producción de Vercel hasta que el dominio esté apuntando:
+
+```bash
+vercel env add NEXT_PUBLIC_SITE_URL production
+```
+
+Esa variable también define las URLs canónicas, el sitemap y las etiquetas Open Graph, así que debe ser la misma que la gente visita.
+
 Las APIs de calendario también tienen límites WAF por IP: 5 reservas cada 10 minutos y 60 consultas de disponibilidad por minuto.
 
 ## SEO

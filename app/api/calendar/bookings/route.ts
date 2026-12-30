@@ -16,7 +16,7 @@ import {
   queryFreeBusy,
 } from "@/lib/google-calendar";
 import { sendEmail } from "@/lib/send-email";
-import { siteConfig } from "@/lib/site";
+import { resolveSiteOrigin } from "@/lib/site";
 
 export const runtime = "nodejs";
 
@@ -178,7 +178,7 @@ export async function POST(request: Request) {
         },
         getCancellationExpiry(booking.date, booking.time),
       );
-      cancelUrl = buildCancellationUrl(token, siteConfig.url);
+      cancelUrl = buildCancellationUrl(token, resolveSiteOrigin(request));
     } catch (error) {
       console.error(
         "Booking cancellation link failed:",

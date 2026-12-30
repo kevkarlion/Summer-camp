@@ -5,7 +5,7 @@ import {
 import { buildBookingCancellationEmail } from "@/lib/booking-emails";
 import { deleteCalendarEvent, GoogleCalendarError } from "@/lib/google-calendar";
 import { sendEmail } from "@/lib/send-email";
-import { siteConfig } from "@/lib/site";
+import { resolveSiteOrigin } from "@/lib/site";
 
 export const runtime = "nodejs";
 
@@ -21,8 +21,8 @@ function jsonResponse(
   });
 }
 
-async function sendCancellationEmail(booking: CancellationBooking) {
-  const agendaUrl = `${siteConfig.url.replace(/\/+$/, "")}/agenda`;
+async function sendCancellationEmail(booking: CancellationBooking, request: Request) {
+  const agendaUrl = `${resolveSiteOrigin(request).replace(/\/+$/, "")}/agenda`;
   const email = buildBookingCancellationEmail(booking, { agendaUrl });
 
   await sendEmail({
@@ -73,7 +73,7 @@ export async function POST(request: Request) {
 
     let emailSent = false;
     try {
-      await sendCancellationEmail(booking);
+      await sendCancellationEmail(booking, request);
       emailSent = true;
     } catch (error) {
       console.error(
