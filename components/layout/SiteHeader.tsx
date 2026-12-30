@@ -13,7 +13,6 @@ import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   // The menu keeps its floating look while it animates away. Dropping the
   // state on the click would bring the green header back under the panel that
   // is still on screen, and the menu would flash green on its way out.
@@ -42,29 +41,10 @@ export function SiteHeader() {
     return () => document.body.classList.remove("menu-open");
   }, [isMenuVisible]);
 
-  // The Home hero video runs under the navigation bar on the sizes where the
-  // menu collapses. The bar starts transparent and becomes solid as soon as
-  // the page moves, so the copy never slides under a floating header.
-  useEffect(() => {
-    const onScroll = () => {
-      const next = window.scrollY > 40;
-      setIsScrolled((current) => (current === next ? current : next));
-    };
-
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const isOverHero = pathname === "/";
-
   return (
     <header
       className={cn(
         "site-header fixed inset-x-0 top-0 z-50 w-full isolate",
-        isOverHero && "site-header--over-hero",
-        isScrolled && "site-header--scrolled",
         isMenuVisible && "site-header--menu-open",
       )}
     >

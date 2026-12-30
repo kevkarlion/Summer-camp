@@ -10,18 +10,10 @@
 
 .home-hero__media {
   position: absolute;
-  /* The footage runs the full height: on the sizes where the menu collapses
-     the navigation floats over it as a transparent layer. */
-  inset: 0;
+  /* The fixed header sits over the top of the hero, so the video starts right
+     below it instead of running underneath the navigation. */
+  inset: var(--home-header-h) 0 0 0;
   margin: 0;
-}
-
-/* On the wide layout the navigation keeps its solid bar, so the video starts
-   right below it instead of running underneath. */
-@media (min-width: 1280px) {
-  .home-hero__media {
-    inset: var(--home-header-h) 0 0 0;
-  }
 }
 
 .home-hero__image,
