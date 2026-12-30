@@ -25,27 +25,13 @@
   object-position: center;
 }
 
+/* The heading carries the full story title, so it needs a size that lets it
+   breathe instead of breaking into a column of five words. */
 .nosotros-page__biography-intro h2 {
-  max-width: 8ch;
+  max-width: 20ch;
+  font-size: clamp(1.75rem, 8vw, 2.25rem);
+  line-height: 1.05;
   text-wrap: balance;
-}
-
-.nosotros-page__biography-context {
-  max-width: 24ch;
-  margin: 1.5rem 0 0;
-  color: var(--home-muted);
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.nosotros-page__biography-lead {
-  max-width: 34ch;
-  margin: 0 0 clamp(2rem, 4vw, 3.25rem);
-  font-size: clamp(1.3rem, 1.8vw, 1.6rem);
-  font-weight: 600;
-  line-height: 1.42;
-  text-wrap: pretty;
 }
 
 .nosotros-page__biography-body p {
@@ -74,8 +60,8 @@
   }
 
   .nosotros-page__biography-intro h2 {
-    max-width: 7ch;
-    font-size: clamp(3.5rem, 5.4vw, 5.5rem);
+    max-width: 15ch;
+    font-size: clamp(2rem, 2.8vw, 2.75rem);
   }
 
   .nosotros-page__biography-copy {
@@ -106,16 +92,8 @@
   }
 
   .nosotros-page__biography-intro h2 {
-    max-width: 8ch;
-    font-size: clamp(2.75rem, 12vw, 4rem);
-  }
-
-  .nosotros-page__biography-context {
-    margin-top: 1rem;
-  }
-
-  .nosotros-page__biography-lead {
-    margin-top: 2rem;
+    max-width: 18ch;
+    font-size: clamp(2rem, 5vw, 2.5rem);
   }
 
   .nosotros-page__hero-media-reveal {
@@ -145,7 +123,8 @@
   }
 
   .nosotros-page__biography-intro h2 {
-    font-size: clamp(3rem, 7vw, 4rem);
+    max-width: 16ch;
+    font-size: clamp(2rem, 4.4vw, 2.5rem);
   }
 
   .nosotros-page__biography-copy {

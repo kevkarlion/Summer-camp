@@ -12,7 +12,6 @@ export type NosotrosCopy = {
   };
   biography: {
     heading: string;
-    subheading: string;
     paragraphs: string[];
   };
 };
@@ -24,7 +23,7 @@ const en: NosotrosCopy = {
       "The story behind Patagonia Summer Camp and Hernán Paulitti: English in Escobar and Bologna, study trips to Ireland and England, Lapland at -35 °C and El Chaltén.",
   },
   hero: {
-    titleLines: ["From Lapland", "to the Patagonia"],
+    titleLines: ["About Hernán"],
     lead: "Hi, I am Hernán Paulitti, founder of Patagonia Summer Camp, and I am glad you are here.",
     image: {
       src: "/camp-media/hernan-bajo-las-auroras.webp",
@@ -33,7 +32,6 @@ const en: NosotrosCopy = {
   },
   biography: {
     heading: "The story behind Patagonia Summer Camp",
-    subheading: "About Hernán",
     paragraphs: [
       "In 2011, Hernán studied English at the Instituto de Formación Docente y Técnica N° 55 in Escobar, Buenos Aires. He then taught English in Argentina for many years.",
       "Later, he moved to Bologna, Italy, where he studied Italian at Academya Lingue and worked with Italian design and technology companies, teaching English to architects, designers, operators and other professionals.",
@@ -54,7 +52,7 @@ const es: NosotrosCopy = {
       "La historia detrás de Patagonia Summer Camp y de Hernán Paulitti: inglés en Escobar y Bolonia, viajes de estudio a Irlanda e Inglaterra, Laponia a -35 °C y El Chaltén.",
   },
   hero: {
-    titleLines: ["De Laponia", "a la Patagonia"],
+    titleLines: ["Sobre Hernán"],
     lead: "Hola, soy Hernán Paulitti, fundador de Patagonia Summer Camp, y me alegra que estés acá.",
     image: {
       src: "/camp-media/hernan-bajo-las-auroras.webp",
@@ -63,7 +61,6 @@ const es: NosotrosCopy = {
   },
   biography: {
     heading: "La historia detrás de Patagonia Summer Camp",
-    subheading: "Sobre Hernán",
     paragraphs: [
       "En 2011, Hernán estudió inglés en el Instituto de Formación Docente y Técnica N° 55 de Escobar, Buenos Aires. Después enseñó inglés en Argentina durante muchos años.",
       "Más adelante, se mudó a Bolonia, Italia, donde estudió italiano en Academya Lingue y trabajó con empresas italianas de diseño y tecnología, enseñando inglés a arquitectos, diseñadores, operadores y otros profesionales.",

@@ -11,7 +11,6 @@ import { nosotrosCopy } from "./copy";
 export function NosotrosView() {
   const { language } = useLanguage();
   const copy = nosotrosCopy[language];
-  const [openingParagraph, ...storyParagraphs] = copy.biography.paragraphs;
 
   return (
     <main id="main-content" className="nosotros-page">
@@ -47,19 +46,15 @@ export function NosotrosView() {
           <Reveal className="nosotros-page__biography-intro">
             <div>
               <h2 id="nosotros-biography-title" className="site-heading">
-                {copy.biography.subheading}
+                {copy.biography.heading}
               </h2>
-              <p className="nosotros-page__biography-context">{copy.biography.heading}</p>
             </div>
           </Reveal>
           <Reveal className="nosotros-page__biography-copy" delay={0.1}>
-            <div>
-              <p className="nosotros-page__biography-lead">{openingParagraph}</p>
-              <div className="nosotros-page__biography-body">
-                {storyParagraphs.map((paragraph) => (
-                  <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-                ))}
-              </div>
+            <div className="nosotros-page__biography-body">
+              {copy.biography.paragraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+              ))}
             </div>
           </Reveal>
         </div>
