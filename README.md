@@ -43,6 +43,7 @@ npm run typecheck  # TypeScript sin emitir
 - `/sobre-nosotros`
 - `/contacto`
 - `/agenda`
+- `/agenda/cancelar`
 
 ## Contacto por correo
 
@@ -92,13 +93,37 @@ GOOGLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\
 
 `GOOGLE_PRIVATE_KEY` conserva los `\n` escapados; el servidor los restaura con `.replace(/\\n/g, "\n")` antes de firmar el token. La cuenta de servicio debe estar compartida con el calendario con permiso **Make changes to events**. No se usa `calendarList.list()`: la integración apunta directamente a `GOOGLE_CALENDAR_ID`.
 
-La disponibilidad usa `freebusy.query` y la reserva crea un evento con los datos de la familia en el calendario. Los turnos se ofrecen de lunes a viernes, dentro de una ventana móvil de 365 días. Este calendario personal no anuncia tipos de conferencia compatibles (`allowedConferenceSolutionTypes` vacío), por lo que la aplicación no intenta crear un enlace automático de Meet ni invitar asistentes desde la cuenta de servicio —Google exige Domain-Wide Delegation para eso—. El evento queda en el calendario y la aplicación envía por email los datos de la reserva; el equipo comparte el enlace de la videollamada por separado. `sendUpdates=none` evita notificaciones duplicadas. Si el correo falla, la reserva sigue existiendo y la respuesta `emailSent=false` permite mostrar una advertencia honesta. Las variables se configuran en `.env.local` y en Vercel:
+La disponibilidad usa `freebusy.query` y la reserva crea un evento con los datos de la familia en el calendario. Los turnos son de 45 minutos y se ofrecen de lunes a viernes, entre las 17:00 y las 22:15 (última llamada a las 21:30), dentro de una ventana móvil de 365 días. Este calendario personal no anuncia tipos de conferencia compatibles (`allowedConferenceSolutionTypes` vacío), por lo que la aplicación no intenta crear un enlace automático de Meet ni invitar asistentes desde la cuenta de servicio —Google exige Domain-Wide Delegation para eso—. El evento queda en el calendario y la aplicación envía por email los datos de la reserva; el equipo comparte el enlace de la videollamada por separado. `sendUpdates=none` evita notificaciones duplicadas. Si el correo falla, la reserva sigue existiendo y la respuesta `emailSent=false` permite mostrar una advertencia honesta. Las variables se configuran en `.env.local` y en Vercel:
 
 ```bash
 vercel env add GOOGLE_CALENDAR_ID production
 vercel env add GOOGLE_SERVICE_ACCOUNT_EMAIL production
 vercel env add GOOGLE_PRIVATE_KEY production
 ```
+
+## Cancelar una videollamada desde el email
+
+El email de confirmación incluye un link de cancelación. El link abre `/agenda/cancelar`, muestra los datos de la reserva y exige una confirmación explícita antes de borrar el evento del calendario. Al cancelar, la aplicación borra el evento y manda un email de cancelación a la familia que reservó.
+
+El link no es un identificador: es un token firmado con HMAC-SHA256 que lleva el `eventId`, la fecha, la hora, el email y el nombre de la reserva, con una vigencia de 30 días después de la llamada. Quien tenga el link puede cancelar esa reserva y solo esa. El secreto de firma es obligatorio:
+
+```bash
+BOOKING_CANCEL_SECRET=un-valor-largo-y-aleatorio
+```
+
+Para generarlo:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+```
+
+Sin `BOOKING_CANCEL_SECRET` la reserva sigue funcionando: el email de confirmación sale sin link de cancelación y el endpoint de cancelación responde con error. La variable se define en `.env.local` (ignorada por Git) y en producción:
+
+```bash
+vercel env add BOOKING_CANCEL_SECRET production
+```
+
+La cuenta de servicio necesita permiso **Make changes to events** sobre el calendario para poder borrar eventos, no solo crearlos. Google devuelve los eventos ya borrados con `status: "cancelled"` en lugar de un `404`, así que la lectura del evento trata ese estado como "la reserva ya no existe".
 
 Las APIs de calendario también tienen límites WAF por IP: 5 reservas cada 10 minutos y 60 consultas de disponibilidad por minuto.
 

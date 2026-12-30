@@ -40,6 +40,13 @@ export type CreatedCalendarEvent = {
   hangoutLink?: string;
 };
 
+export type CalendarEventDetails = {
+  id: string;
+  summary?: string;
+  start?: string;
+  end?: string;
+};
+
 export class GoogleCalendarError extends Error {
   status: number;
 
@@ -132,8 +139,7 @@ export async function queryFreeBusy(
 
 export async function createCalendarEvent(
   booking: CalendarBooking,
-): Promise<CreatedCalendarEvent> {
-  const config = getGoogleCalendarConfig();
+): Promise<CreatedCalendarEvent> {  const config = getGoogleCalendarConfig();
   const calendarPath = encodeURIComponent(config.calendarId);
   const description = [
     "Videollamada reservada desde Patagonia Summer Camp 2027.",
@@ -170,4 +176,66 @@ export async function createCalendarEvent(
   );
 
   return event;
+}
+
+function eventPath(config: GoogleCalendarConfig, eventId: string) {
+  return `/calendars/${encodeURIComponent(config.calendarId)}/events/${encodeURIComponent(
+    eventId,
+  )}`;
+}
+
+/**
+ * Reads a single event. Returns null when the event no longer exists, which is
+ * how the cancellation page tells "already cancelled" apart from "invalid link".
+ */
+export async function getCalendarEvent(
+  eventId: string,
+): Promise<CalendarEventDetails | null> {
+  const config = getGoogleCalendarConfig();
+
+  try {
+    const event = await calendarRequest<{
+      id: string;
+      status?: string;
+      summary?: string;
+      start?: { dateTime?: string };
+      end?: { dateTime?: string };
+    }>(config, eventPath(config, eventId), { method: "GET" });
+
+    // Google keeps deleted events around with status "cancelled" instead of a 404.
+    if (event.status === "cancelled") {
+      return null;
+    }
+
+    return {
+      id: event.id,
+      summary: event.summary,
+      start: event.start?.dateTime,
+      end: event.end?.dateTime,
+    };
+  } catch (error) {
+    if (error instanceof GoogleCalendarError && (error.status === 404 || error.status === 410)) {
+      return null;
+    }
+
+    throw error;
+  }
+}
+
+/**
+ * Deletes a booking event. Returns false when the event was already gone.
+ */
+export async function deleteCalendarEvent(eventId: string): Promise<boolean> {
+  const config = getGoogleCalendarConfig();
+
+  try {
+    await calendarRequest<unknown>(config, eventPath(config, eventId), { method: "DELETE" });
+    return true;
+  } catch (error) {
+    if (error instanceof GoogleCalendarError && (error.status === 404 || error.status === 410)) {
+      return false;
+    }
+
+    throw error;
+  }
 }

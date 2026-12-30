@@ -1,4 +1,10 @@
 import {
+  buildCancellationUrl,
+  createCancellationToken,
+  getCancellationExpiry,
+} from "@/lib/booking-cancellation";
+import { buildBookingConfirmationEmail } from "@/lib/booking-emails";
+import {
   buildSlotRange,
   getBookingDateBounds,
   isWeekday,
@@ -10,6 +16,7 @@ import {
   queryFreeBusy,
 } from "@/lib/google-calendar";
 import { sendEmail } from "@/lib/send-email";
+import { siteConfig } from "@/lib/site";
 
 export const runtime = "nodejs";
 
@@ -63,15 +70,6 @@ function readOptionalText(value: unknown, maxLength: number) {
   }
 
   return readText(value, maxLength);
-}
-
-function escapeHtml(value: string) {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
 }
 
 function validatePayload(value: unknown): BookingPayload | null {
@@ -167,40 +165,36 @@ export async function POST(request: Request) {
     });
     const meetingLink = event.hangoutLink;
     let emailSent = false;
+    let cancelUrl: string | null = null;
 
     try {
-      const linkLine = meetingLink
-        ? `Enlace de la videollamada: ${meetingLink}`
-        : "El equipo te enviará el enlace de la videollamada por separado.";
-      const text = [
-        `Hola ${booking.name},`,
-        "",
-        "Tu pedido de videollamada quedó registrado.",
-        `Fecha: ${booking.date}`,
-        `Hora: ${booking.time} (Argentina, UTC−3)`,
-        `Motivo: ${booking.topic}`,
-        `Idioma: ${booking.language}`,
-        ...(booking.message ? ["", `Mensaje: ${booking.message}`] : []),
-        "",
-        linkLine,
-      ].join("\n");
-      const html = `
-        <h2>Tu videollamada quedó registrada</h2>
-        <p>Hola ${escapeHtml(booking.name)},</p>
-        <p><strong>Fecha:</strong> ${escapeHtml(booking.date)}<br>
-        <strong>Hora:</strong> ${escapeHtml(booking.time)} (Argentina, UTC−3)<br>
-        <strong>Motivo:</strong> ${escapeHtml(booking.topic)}<br>
-        <strong>Idioma:</strong> ${escapeHtml(booking.language)}</p>
-        ${booking.message ? `<p>${escapeHtml(booking.message).replaceAll("\n", "<br>")}</p>` : ""}
-        <p>${meetingLink ? `<a href="${escapeHtml(meetingLink)}">Entrar a la videollamada</a>` : "El equipo te enviará el enlace de la videollamada por separado."}</p>
-      `;
+      const token = createCancellationToken(
+        {
+          eventId: event.id,
+          date: booking.date,
+          time: booking.time,
+          email: booking.email,
+          name: booking.name,
+        },
+        getCancellationExpiry(booking.date, booking.time),
+      );
+      cancelUrl = buildCancellationUrl(token, siteConfig.url);
+    } catch (error) {
+      console.error(
+        "Booking cancellation link failed:",
+        error instanceof Error ? error.message : "Unknown error",
+      );
+    }
+
+    try {
+      const email = buildBookingConfirmationEmail(booking, { meetingLink, cancelUrl });
 
       await sendEmail({
         to: booking.email,
         replyTo: process.env.GMAIL_USER?.trim(),
-        subject: `Videollamada reservada · ${booking.date} ${booking.time}`,
-        text,
-        html,
+        subject: email.subject,
+        text: email.text,
+        html: email.html,
       });
       emailSent = true;
     } catch (error) {
