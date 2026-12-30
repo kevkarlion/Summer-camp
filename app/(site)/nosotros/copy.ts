@@ -72,7 +72,7 @@ const es: NosotrosCopy = {
     },
   },
   biography: {
-    heading: "La historia detrás de Patagonia Summer Camp",
+    heading: "El camino de Hernán",
     paragraphs: [
       "En 2011, Hernán estudió inglés en el Instituto de Formación Docente y Técnica N° 55 de Escobar, Buenos Aires. Después enseñó inglés en Argentina durante muchos años.",
       "Más adelante, se mudó a Bolonia, Italia, donde estudió italiano en Academya Lingue y trabajó con empresas italianas de diseño y tecnología, enseñando inglés a arquitectos, diseñadores, operadores y otros profesionales.",
