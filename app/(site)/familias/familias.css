@@ -273,6 +273,13 @@
   .familias-page__policies {
     grid-template-columns: 1fr;
   }
+
+  /* When the photographs stack, the band keeps only the two that carry the
+     programme: the outdoor game and the kayak. The campfire stays on the
+     wide grid, where the three of them fit side by side. */
+  .familias-page__photo-band-figure--desktop-only {
+    display: none;
+  }
 }
 
 @media (max-width: 767px) {

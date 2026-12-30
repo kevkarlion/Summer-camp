@@ -11,7 +11,7 @@ export type FamiliasCopy = {
     titleLines: string[];
     lead: string;
     image: { src: string; alt: string };
-    photos: { src: string; alt: string; caption: string }[];
+    photos: { src: string; alt: string; caption: string; desktopOnly?: boolean }[];
   };
   faq: {
     heading: string;
@@ -76,6 +76,7 @@ const en: FamiliasCopy = {
         src: "/fogata.webp",
         alt: "Real camp photograph: a close-up of a campfire with flames and sparks rising at night",
         caption: "The campfire at the end of the day.",
+        desktopOnly: true,
       },
     ],
   },
@@ -339,6 +340,7 @@ const es: FamiliasCopy = {
         src: "/fogata.webp",
         alt: "Fotografía real del campamento: primer plano de una fogata con llamas y chispas ascendiendo de noche",
         caption: "La fogata al final del día.",
+        desktopOnly: true,
       },
     ],
   },

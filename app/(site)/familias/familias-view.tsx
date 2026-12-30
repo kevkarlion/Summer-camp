@@ -52,7 +52,10 @@ export function FamiliasView() {
           <div className="site-wrap">
             <div className="familias-page__photo-band-grid">
               {copy.hero.photos.map((photo) => (
-                <figure key={photo.src} className="familias-page__photo-band-figure">
+                <figure
+                  key={photo.src}
+                  className={`familias-page__photo-band-figure${photo.desktopOnly ? " familias-page__photo-band-figure--desktop-only" : ""}`}
+                >
                   <div className="familias-page__photo-band-media">
                     <Image
                       src={photo.src}
