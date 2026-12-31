@@ -178,6 +178,11 @@
     margin-inline: 0;
   }
 
+  /* The hero text keeps the air the families page gives it under the bar. */
+  .nosotros-page .site-hero__intro {
+    padding-top: 80px;
+  }
+
   .nosotros-page__hero-image {
     object-fit: contain;
     object-position: center;
