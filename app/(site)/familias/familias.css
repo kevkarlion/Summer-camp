@@ -12,6 +12,13 @@
   display: block;
 }
 
+/* The hero text keeps the same air under the bar on the wide layout. */
+@media (min-width: 1024px) {
+  .familias-page .site-hero__intro {
+    padding-top: 80px;
+  }
+}
+
 /* Frequent questions: native disclosure, separated by space and type. */
 .familias-page__faq {
   display: grid;
