@@ -348,10 +348,6 @@
   padding: 1rem;
 }
 
-.site-fact:nth-child(odd) {
-  padding-left: 0;
-}
-
 .site-fact dt {
   color: var(--home-paper-ink);
   font-size: 0.82rem;

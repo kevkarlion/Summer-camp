@@ -38,17 +38,8 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .site-fact,
-  .site-fact:nth-child(odd) {
+  .site-fact {
     padding: 0.85rem 0.9rem;
-  }
-
-  .site-fact:first-child {
-    padding-left: 0;
-  }
-
-  .site-fact:last-child {
-    padding-right: 0;
   }
 
   .site-fact dd {
