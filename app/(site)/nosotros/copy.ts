@@ -28,7 +28,7 @@ const en: NosotrosCopy = {
       "Hernán Paulitti and the origin of Patagonia Summer Camp: English in Escobar and Bologna, study trips to Ireland and England, Lapland at -35 °C and El Chaltén.",
   },
   hero: {
-    titleLines: ["About Hernán"],
+    titleLines: ["About", "Hernán"],
     lead: "Hi, I am Hernán Paulitti, founder of Patagonia Summer Camp, and I am glad you are here.",
     image: {
       src: "/camp-media/hernan-bajo-las-auroras.webp",
@@ -66,7 +66,7 @@ const es: NosotrosCopy = {
       "Hernán Paulitti y el origen de Patagonia Summer Camp: inglés en Escobar y Bolonia, viajes de estudio a Irlanda e Inglaterra, Laponia a -35 °C y El Chaltén.",
   },
   hero: {
-    titleLines: ["Sobre Hernán"],
+    titleLines: ["Sobre", "Hernán"],
     lead: "Hola, soy Hernán Paulitti, fundador de Patagonia Summer Camp, y me alegra que estés acá.",
     image: {
       src: "/camp-media/hernan-bajo-las-auroras.webp",

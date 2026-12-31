@@ -7,6 +7,11 @@
 
 .nosotros-page__hero-title {
   max-width: 16ch;
+  /* The page is about a person: the name carries the hero, two lines of it,
+     and it takes the space the copy column would otherwise leave empty. */
+  font-size: clamp(3.5rem, 14vw, 4rem);
+  line-height: 0.88;
+  letter-spacing: -0.025em;
 }
 
 .nosotros-page .site-hero__copy {
@@ -163,13 +168,21 @@
 
 @media (min-width: 1024px) {
   .nosotros-page__hero {
-    min-height: 100svh;
+    /* The portrait sets the height of the hero. A full screen column left the
+       text floating in a void the size of the viewport. */
+    min-height: 0;
     grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  }
+
+  .nosotros-page__hero-title {
+    font-size: clamp(4.5rem, 7vw, 6rem);
   }
 
   .nosotros-page__hero-media {
     width: 100%;
-    min-height: calc(100svh - var(--home-header-h));
+    /* The portrait does not need a full screen: a shorter frame lets the data
+       panel close the column above the fold instead of under it. */
+    min-height: min(calc(100svh - var(--home-header-h)), 44rem);
     aspect-ratio: auto;
     margin-inline: 0;
   }

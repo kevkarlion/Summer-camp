@@ -19,8 +19,13 @@ export function NosotrosView() {
         <div className="site-hero__copy">
           <div className="site-hero__intro">
             <h1 id="nosotros-title" className="site-display nosotros-page__hero-title">
-              {copy.hero.titleLines.map((line) => (
-                <span key={line}>{line}</span>
+              {copy.hero.titleLines.map((line, index) => (
+                // The space keeps the name readable when the two lines are read
+                // as one string.
+                <span key={line}>
+                  {line}
+                  {index < copy.hero.titleLines.length - 1 ? " " : ""}
+                </span>
               ))}
             </h1>
             <p className="site-lead">{copy.hero.lead}</p>
